@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261208a';
+  var ASSET_VERSION = '20261209a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -152,7 +152,7 @@
     s += '<div class="card__media">' + (cover ? homePhoto(home, cover, photoAlt(ctx, home, cover, 0), opts.sizes || '(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 88vw', { small: true, eager: opts.eager }) : '<span class="card__nophoto">' + icon('home') + '</span>');
     if (tag) s += '<span class="card__tag">' + esc(tag) + '</span>';
     s += '</div>';
-    s += '<div class="card__body"><div class="card__row"><h3 class="card__name">' + esc(home.name) + '</h3>' + priceHtml(ctx, home, 'card__price') + '</div>';
+    s += '<div class="card__body"><div class="card__row"><' + (opts.h || 'h3') + ' class="card__name">' + esc(home.name) + '</' + (opts.h || 'h3') + '>' + priceHtml(ctx, home, 'card__price') + '</div>';
     s += '<p class="card__meta">' + esc(home.area) + '</p>';
     s += '<p class="card__facts">' + esc(bedsText(ctx, home) + ', ' + sleepsText(ctx, home).toLowerCase()) + '</p>';
     if (opts.summary && tx(home.summary, ctx.lang)) s += '<p class="card__sum">' + esc(tx(home.summary, ctx.lang)) + '</p>';
@@ -257,7 +257,7 @@
       s += '<section class="cine navy">\n<div class="cine__stage">\n';
       s += '<picture class="cine__media"><source media="(max-width: 700px)" srcset="assets/video/benidorm-tall-poster.jpg"><img src="assets/video/benidorm-wide-poster.jpg" width="1600" height="900" alt="' + esc(h.videoLabel) + '" fetchpriority="high"></picture>\n';
       s += '<video data-hero-video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/benidorm-wide.mp4" data-src-sm="assets/video/benidorm-tall.mp4"></video>\n<div class="cine__shade"></div>\n';
-      s += '<div class="wrap cine__in">\n<p class="eyebrow">' + esc(c.eyebrow) + '</p>\n<h1 class="hl">' + headline + '</h1>\n<p class="lead">' + esc(c.lead) + '</p>\n' + buttons + '</div>\n';
+      s += '<div class="wrap cine__in">\n<h1 class="hl">' + headline + '</h1>\n<p class="lead">' + esc(c.lead) + '</p>\n' + buttons + '</div>\n';
       s += videoToggle(ctx) + '<span class="cine__cue" aria-hidden="true">' + esc(c.scroll) + '</span>\n</div>\n' + marquee + '</section>\n';
       preloads = [{ src: 'assets/video/benidorm-wide-poster.jpg', media: '(min-width: 701px)' }, { src: 'assets/video/benidorm-tall-poster.jpg', media: '(max-width: 700px)' }];
     } else {
@@ -265,7 +265,7 @@
       var sealText = site.tagline + ' · ' + site.tagline + ' · ';
       var seal = '<div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><path id="seal-arc" fill="none" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/><text><textPath href="#seal-arc" textLength="286" lengthAdjust="spacing">' + esc(sealText) + '</textPath></text></svg><img src="assets/brand/monogram-gold.svg" width="46" height="42" alt=""></div>\n';
       s += '<section class="hero navy">\n<div class="wrap hero__in">\n';
-      s += '<div class="hero__copy">\n<p class="eyebrow">' + esc(c.eyebrow) + '</p>\n<h1 class="hl">' + headline + '</h1>\n<p class="lead">' + esc(c.lead) + '</p>\n' + buttons + '</div>\n';
+      s += '<div class="hero__copy">\n<h1 class="hl">' + headline + '</h1>\n<p class="lead">' + esc(c.lead) + '</p>\n' + buttons + '</div>\n';
       // the gold line round the whole D, with a small gold diamond set on each corner of the straight side
       var stageOpen = '<div class="hero__stage" data-tilt>\n<span class="hero__ring" aria-hidden="true"></span><i class="hero__gem hero__gem--t" aria-hidden="true"></i><i class="hero__gem hero__gem--b" aria-hidden="true"></i>\n<div class="hero__window">\n<div class="hero__media">\n';
       var stageClose = '</div>\n' + videoToggle(ctx) + '</div>\n' + seal + '</div>\n';
@@ -311,7 +311,7 @@
       for (var bN = 1; bN <= maxBeds; bN++) s += '<option value="' + bN + '">' + esc(fill(c.bedsN, { n: bN })) + '</option>';
       s += '</select></label>\n<label><span>' + esc(c.sort) + '</span><select name="sort"><option value="">' + esc(c.sortRec) + '</option><option value="low">' + esc(c.sortLow) + '</option><option value="high">' + esc(c.sortHigh) + '</option></select></label>\n';
       s += '<p class="filters__count" data-count data-one="' + esc(c.count1) + '" data-many="' + esc(c.countN) + '" aria-live="polite">' + esc(homes.length === 1 ? c.count1 : fill(c.countN, { n: homes.length })) + '</p>\n</form>\n';
-      s += '<ul class="cards cards--grid" data-cards>' + homes.map(function (x, i) { return card(ctx, x, { index: i, summary: true, eager: i < 3 }); }).join('') + '</ul>\n';
+      s += '<ul class="cards cards--grid" data-cards>' + homes.map(function (x, i) { return card(ctx, x, { index: i, summary: true, eager: i < 3, h: 'h2' }); }).join('') + '</ul>\n';
       s += '<div class="empty" data-empty hidden><p class="h3">' + esc(c.empty) + '</p><p>' + esc(c.emptyHelp) + '</p><p class="btns"><button class="btn btn--navy" type="button" data-clear>' + esc(c.clear) + '</button><a class="btn btn--ghost" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.cta) + '</a></p></div>\n';
     } else {
       s += '<div class="empty"><p class="h3">' + esc(c.none) + '</p><p class="btns"><a class="btn btn--navy" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.cta) + '</a></p></div>\n';
@@ -505,7 +505,7 @@
     s += '<li class="flow__minus"><span data-flow="feeLabel">' + esc(fill(c.flowFee, { channel: chName(CHANNELS[0]), pct: pctTxt(fee0) })) + '</span><b data-flow="fee">' + neg(feeAmt) + '</b></li>';
     s += '<li><span>' + esc(c.flowNet) + '</span><b data-flow="net">' + money(net) + '</b></li>';
     s += '<li class="flow__minus"><span>' + esc(c.flowDomia) + '</span><b data-flow="domia">' + neg(domia) + '</b></li>';
-    s += '<li class="flow__total"><span>' + esc(c.flowYou) + '</span><b data-flow="you">' + money(you) + '</b></li></ol>\n';
+    s += '<li class="flow__total"><span>' + esc(c.flowYou) + '</span><b data-flow="you" aria-live="polite">' + money(you) + '</b></li></ol>\n';
     s += '<h2 class="calc__h">' + esc(c.split) + '</h2>\n<div class="splitbar" aria-hidden="true"><span class="splitbar__you" data-split="you" style="width:' + (you / price * 100).toFixed(1) + '%"></span><span class="splitbar__domia" data-split="domia" style="width:' + (domia / price * 100).toFixed(1) + '%"></span><span class="splitbar__fee" data-split="fee" style="width:' + (feeAmt / price * 100).toFixed(1) + '%"></span><span class="splitbar__vat" data-split="vat" style="width:' + (vat / price * 100).toFixed(1) + '%"></span></div>\n';
     s += '<ul class="legend"><li class="legend__you">' + esc(c.splitYou) + ' <b data-legend="you">' + money(you) + ' (' + Math.round(you / price * 100) + '%)</b></li><li class="legend__domia">' + esc(c.splitDomia) + ' <b data-legend="domia">' + money(domia) + ' (' + Math.round(domia / price * 100) + '%)</b></li><li class="legend__fee"><span data-legend="feeName">' + esc(chName(CHANNELS[0])) + '</span> <b data-legend="fee">' + money(feeAmt) + ' (' + Math.round(feeAmt / price * 100) + '%)</b></li><li class="legend__vat">' + esc(c.splitVat) + ' <b data-legend="vat">' + money(vat) + ' (' + Math.round(vat / price * 100) + '%)</b></li></ul>\n</div>\n';
 
@@ -517,7 +517,7 @@
     s += '<div class="calc__panel">\n<h2 class="calc__h">' + esc(c.year) + '</h2>\n<div class="calc__inputs">\n';
     s += '<div class="range"><label for="c-nights">' + esc(c.nights) + '</label><output for="c-nights"><span data-out="nights">' + nights + '</span> ' + esc(c.nightsUnit) + '</output><input id="c-nights" type="range" min="4" max="28" step="1" value="' + nights + '" data-in="nights"></div>\n';
     s += '<div class="range"><label for="c-rate">' + esc(c.rate) + '</label><output for="c-rate"><span data-out="rate">' + money(rate) + '</span> ' + esc(c.rateUnit) + '</output><input id="c-rate" type="range" min="50" max="400" step="5" value="' + rate + '" data-in="rate"></div>\n</div>\n';
-    s += '<p class="annual"><span>' + esc(c.annual) + '</span><b><span data-out="annual">' + money(payout(nights * rate * 12, fee0)) + '</span> <small>' + esc(c.perYear) + '</small></b></p>\n<p class="small calc__note">' + esc(c.note) + '</p>\n</div>\n';
+    s += '<p class="annual"><span>' + esc(c.annual) + '</span><b><span data-out="annual" aria-live="polite">' + money(payout(nights * rate * 12, fee0)) + '</span> <small>' + esc(c.perYear) + '</small></b></p>\n<p class="small calc__note">' + esc(c.note) + '</p>\n</div>\n';
 
     s += '</div>\n<p class="btns calc__btns"><a class="btn btn--gold" href="' + wa(ctx, t.wa.calc) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(c.cta) + '</a><a class="btn btn--ghost" href="' + ctx.href('owners') + '">' + esc(c.back) + '</a></p>\n</div>\n</section>\n';
     return page(ctx, { title: c.title, desc: c.desc, bodyClass: 'p-calc', bar: ownersBar(ctx, t.wa.calc, '.calc__btns') }, s);

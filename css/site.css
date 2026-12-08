@@ -29,6 +29,9 @@
 /* ---------- base ---------- */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 16px)}
+::selection{background:var(--gold-light);color:var(--navy)}
+input,textarea{caret-color:var(--gold)}
+:root{accent-color:var(--gold)}
 body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--fg);background:var(--paper);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:lining-nums}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -86,7 +89,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .hdr__in{display:flex;align-items:center;gap:20px;min-height:var(--hdr)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.01em;line-height:1;color:var(--cream);white-space:nowrap}
 .brand img{width:40px;height:auto}
-@media (max-width:359px){.brand{gap:8px;font-size:1.22rem}.brand img{width:32px}.eyebrow{gap:10px;letter-spacing:.16em}.eyebrow::before{width:24px}}
+@media (max-width:359px){.brand{gap:8px;font-size:1.22rem}.brand img{width:32px}}
 .nav{display:none}
 .nav a{padding:8px 0;font-size:.925rem;text-decoration:none;color:rgba(244,239,230,.82);border-bottom:1px solid transparent}
 .nav a:hover,.nav a[aria-current]{color:#fff;border-bottom-color:var(--gold)}
@@ -137,8 +140,6 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 
 /* ---------- home: hero (the video plays inside the D-shaped window) ---------- */
 @property --ring{syntax:"<angle>";inherits:false;initial-value:360deg}
-.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(16px,2vw,26px);font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light)}
-.eyebrow::before{content:"";flex:none;width:36px;height:1px;background:var(--gold-grad);transform-origin:left}
 .hl{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,11.6vw,3.4rem);line-height:.98;letter-spacing:-.016em;color:#fff}
 .hl .ln{display:block;overflow:hidden;padding:.14em .12em .18em 0;margin-block:-.14em -.18em}
 .hl .ln > span{display:inline-block;position:relative}
@@ -205,7 +206,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 @media (prefers-reduced-motion:no-preference){
   .hero__media{animation:window-open 1.3s cubic-bezier(.2,.7,.2,1) .1s backwards}
   .hero__ring{animation:ring-draw 2.6s cubic-bezier(.65,0,.2,1) .6s both}
-  .hero__gem{animation:gem-in .6s cubic-bezier(.2,.7,.2,1.4) 1.45s both}
+  .hero__gem{animation:gem-in .6s cubic-bezier(.16,1,.3,1) 1.45s both}
   .hero__gem--b{animation-delay:2.4s}
   .seal{animation:seal-in .9s cubic-bezier(.2,.7,.2,1) 1.7s both}
   .seal svg{animation:spin 34s linear infinite}
@@ -214,8 +215,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
   .shim{animation:shine 5.6s ease-in-out 1.7s infinite alternate}
   .ln--2 .shim{animation-delay:2.2s}
   .spark{animation:twinkle 4.4s ease-in-out 2.4s infinite both}
-  .eyebrow,.hero__copy .lead,.hero__copy .btns,.cine__in .lead,.cine__in .btns{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
-  .eyebrow::before{animation:grow-x 1.1s cubic-bezier(.2,.7,.2,1) .35s both}
+  .hero__copy .lead,.hero__copy .btns,.cine__in .lead,.cine__in .btns{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) .1s forwards}
   .hero__copy .lead,.cine__in .lead{animation-delay:.7s}
   .hero__copy .btns,.cine__in .btns{animation-delay:.85s}
 @keyframes window-open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -436,6 +436,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .enq__form{display:grid;gap:12px}
 .enq__dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .enq__dates label{min-width:0}
+@media (max-width:420px){.enq__dates{grid-template-columns:minmax(0,1fr)}}
 .enq__err{font-size:.9rem;color:#FFD9C7}
 .enq__or{display:flex;align-items:center;gap:12px;font-size:.85rem;color:rgba(244,239,230,.72)}
 .enq__or::before,.enq__or::after{content:"";flex:1;border-top:1px solid rgba(225,209,185,.22)}
@@ -499,7 +500,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .rows > div{display:grid;gap:2px 24px;padding:14px 0;border-top:1px solid var(--rule)}
 .rows dt{font-weight:500}
 .rows dd{color:var(--fg-soft)}
-@media (min-width:640px){.rows > div{grid-template-columns:1fr auto}}
+@media (min-width:640px){.rows > div{grid-template-columns:minmax(11em,1fr) minmax(0,1.6fr)}}
 .legal-end{margin-top:22px;padding-top:20px;border-top:1px solid var(--rule);font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--navy)}
 .steps{counter-reset:step}
 .steps li{display:grid;grid-template-columns:56px 1fr;gap:2px 12px;padding:18px 0;border-top:1px solid var(--rule);counter-increment:step}
@@ -531,6 +532,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
 .chan input{position:absolute;opacity:0;inset:0}
 .chan label > span{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:.5em 1.05em;border:1px solid var(--rule);border-radius:999px;font-size:.92rem;font-weight:500;color:var(--fg);cursor:pointer}
 .chan small{font-size:.82em;opacity:.75}
+.chan input:checked + span small{opacity:1}
+.calc b,.calc output{font-variant-numeric:lining-nums tabular-nums}
 .chan input:checked + span{border-color:var(--gold);background:var(--gold);color:var(--navy);font-weight:600}
 .chan input:focus-visible + span{outline:2px solid var(--gold-light);outline-offset:3px}
 .flow{margin-top:26px}
@@ -640,7 +643,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
   .seal{animation:rm-fade 1s ease 1.7s both}
   .shim{animation:rm-shine 5.6s ease-in-out 1.7s infinite alternate}
   .ln--2 .shim{animation-delay:2.2s}
-  .eyebrow,.hero__copy .lead,.hero__copy .btns,.cine__in .lead,.cine__in .btns{animation:rm-fade .9s ease .1s both}
+  .hero__copy .lead,.hero__copy .btns,.cine__in .lead,.cine__in .btns{animation:rm-fade .9s ease .1s both}
   .hero__copy .lead,.cine__in .lead{animation-delay:.5s}
   .hero__copy .btns,.cine__in .btns{animation-delay:.7s}
   .js .rv{opacity:0;transition:opacity .9s ease var(--rv-d,0s)}

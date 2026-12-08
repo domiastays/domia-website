@@ -40,7 +40,7 @@
         pre: "Your", gold: "stay", post: "on the", line2: "Costa Blanca",
         lead: "Apartments looked after by people who live here. The keys, the cleaning and the help on WhatsApp all come from one local team.",
         scroll: "Scroll",
-        introTitle: "Not a listings site. A curated collection.",
+        introTitle: "Not a listings site. A curated collection.",
         introText: "Domia Stays is a boutique rental agency in Benidorm. We look after a deliberately small number of homes, each one visited, styled and maintained by our own team, so when you arrive, everything simply works.",
         introAlt: "Benidorm bay seen from the pine hills above Levante"
       },
