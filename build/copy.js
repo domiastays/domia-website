@@ -135,7 +135,7 @@
         ["Revenue", [
           ["Dynamic pricing", "AI-driven rates updated daily via PriceLabs, based on live demand, local events and competitor analysis."],
           ["Reservation management", "All bookings managed across Airbnb, Booking.com, VRBO, direct and 50+ channels. Zero double bookings."],
-          ["Monthly owner statements", "A detailed PDF: gross revenue, OTA fees, commission and net payout. Sent on the 5th each month."],
+          ["Monthly owner statements", "A detailed PDF: gross revenue, VAT, OTA fees, commission and net payout. Sent on the 5th each month."],
           ["Owner portal access", "Live calendar, bookings and an earnings dashboard, accessible 24/7 from any device."]
         ]],
         ["Guests", [
@@ -149,24 +149,26 @@
           ["Maintenance and repairs", "Local technician network. Emergency response within two hours, coordinated fully by Domia."]
         ]],
         ["Paperwork", [
-          ["Tourist registration (NRUA)", "We register your property with Turisme Comunitat Valenciana. The mandatory licence on all listings."],
-          ["SES.Hospedajes reporting", "Guest data sent automatically to Spain's Ministry of the Interior within 24h of every check-in."]
+          ["Tourist registration", "We handle your home's entry in the Comunitat Valenciana tourism register (Registro de Turismo) and show its number on every listing, as the law requires."],
+          ["SES.Hospedajes reporting", "Guest data sent automatically to Spain's Ministry of the Interior within 24h of every check-in."],
+          ["10% VAT on every stay", "Since 1 December 2026, stays of 30 nights or less carry 10% VAT. We prepare the invoice for every stay and the VAT figures for every quarter."]
         ]]
       ],
       legalTitle: "Legal and fiscal compliance",
-      legalLead: "We keep your property fully compliant with Spanish legal and fiscal requirements.",
-      legalChips: ["NRUA", "SES.Hospedajes", "IEAT", "Modelo 303", "Modelo 179", "GDPR"],
+      legalLead: "We keep your home in line with Spanish and Valencian rules, and change how we work when they change.",
+      legalChips: ["Registro de Turismo", "SES.Hospedajes", "VAT 10%", "Modelo 303", "GDPR"],
       legal: [
-        ["Tourist licence registration (NRUA)", "For each property."],
+        ["Valencian tourism registration", "For each home, renewed every five years. Its number on every listing."],
         ["Guest registration via SES.Hospedajes", "Within 24h of check-in."],
-        ["Quarterly tourist tax reporting (IEAT)", "Filed on your behalf."],
-        ["VAT declarations (Modelo 303)", "Handled every quarter."],
-        ["Annual rental income reporting (Modelo 179)", "Reported annually."]
+        ["10% VAT on stays of up to 30 nights", "In force since 1 December 2026. An invoice for every stay."],
+        ["VAT figures for Modelo 303", "Every quarter."],
+        ["Stays of up to 10 nights per guest", "The Valencian limit for a tourist let."],
+        ["No longer required", "The national NRUA number (annulled by the Supreme Court in May 2026), Modelo 179 (platforms now report to Hacienda themselves) and a tourist tax (the Comunitat Valenciana has none)."]
       ],
       legalEnd: "Fully compliant. Fully managed. Zero stress.",
       stepsTitle: "How onboarding works",
       steps: [
-        ["Property evaluation", "We assess your home and its real earning potential."],
+        ["Property evaluation", "We assess your home, what it can really earn and whether it can be registered: town rules, community approval and insurance."],
         ["Setup and preparation", "Styling, essentials, a smart lock and a full readiness check."],
         ["Listing creation", "Professional photos, copy and pricing across every platform."],
         ["Go live", "Live on Airbnb, Booking.com, VRBO and the direct site."],
@@ -264,6 +266,8 @@
         ["Do you register guests with the police?", "Yes. Spanish law requires guest registration; we handle it digitally before or at arrival, so you're fully compliant with nothing to worry about."],
         ["Is there Wi-Fi and air conditioning?", "Every home has fast Wi-Fi and air conditioning. The network name and password are in your welcome guide and displayed in the apartment."],
         ["Are pets allowed?", "Some homes are pet-friendly under the owner's rules. Ask before booking and we'll match you with the right apartment."],
+        ["Do prices include VAT?", "Yes. Since 1 December 2026, stays of 30 nights or less in Spain carry 10% VAT, and the price you see when you book already includes it."],
+        ["What is the longest stay I can book?", "Up to 10 nights: the limit for a holiday let in the Comunitat Valenciana. Planning a longer stay for work or study? Message us and we'll tell you what is possible."],
         ["How do I get support during my stay?", "WhatsApp is fastest: a real, local person answers day or night at {phone}. You can also email {email}."]
       ],
       knowTitle: "Good to know",
@@ -492,7 +496,7 @@
         ["Ingresos", [
           ["Precios dinámicos", "Tarifas ajustadas a diario con IA (PriceLabs), según la demanda, los eventos locales y la competencia."],
           ["Gestión de reservas", "Todas las reservas en Airbnb, Booking.com, VRBO, directo y más de 50 canales. Cero solapamientos."],
-          ["Informes mensuales", "Un PDF detallado: ingresos brutos, comisiones OTA, comisión y pago neto. El día 5 de cada mes."],
+          ["Informes mensuales", "Un PDF detallado: ingresos brutos, IVA, comisiones OTA, comisión y pago neto. El día 5 de cada mes."],
           ["Portal del propietario", "Calendario, reservas y panel de ingresos en vivo, 24/7 desde cualquier dispositivo."]
         ]],
         ["Huéspedes", [
@@ -506,24 +510,26 @@
           ["Mantenimiento y reparaciones", "Red de técnicos locales. Respuesta de emergencia en dos horas, coordinada por Domia."]
         ]],
         ["Trámites", [
-          ["Registro turístico (NRUA)", "Registramos tu propiedad en Turisme Comunitat Valenciana. La licencia obligatoria en todos los anuncios."],
-          ["Registro SES.Hospedajes", "Datos de huéspedes enviados automáticamente al Ministerio del Interior en 24h desde cada entrada."]
+          ["Registro turístico", "Gestionamos la inscripción de tu vivienda en el Registro de Turismo de la Comunitat Valenciana y mostramos su número en todos los anuncios, como exige la ley."],
+          ["Registro SES.Hospedajes", "Datos de huéspedes enviados automáticamente al Ministerio del Interior en 24h desde cada entrada."],
+          ["IVA del 10% en cada estancia", "Desde el 1 de diciembre de 2026, las estancias de 30 noches o menos llevan un 10% de IVA. Preparamos la factura de cada estancia y las cifras de IVA de cada trimestre."]
         ]]
       ],
       legalTitle: "Cumplimiento legal y fiscal",
-      legalLead: "Mantenemos tu propiedad totalmente al día con la normativa legal y fiscal española.",
-      legalChips: ["NRUA", "SES.Hospedajes", "IEAT", "Modelo 303", "Modelo 179", "GDPR"],
+      legalLead: "Mantenemos tu vivienda al día con la normativa española y valenciana, y adaptamos nuestro trabajo cuando cambia.",
+      legalChips: ["Registro de Turismo", "SES.Hospedajes", "IVA 10%", "Modelo 303", "GDPR"],
       legal: [
-        ["Registro de licencia turística (NRUA)", "Para cada propiedad."],
+        ["Registro de Turismo de la Comunitat Valenciana", "Para cada vivienda, renovado cada cinco años. Su número en todos los anuncios."],
         ["Registro de huéspedes vía SES.Hospedajes", "En menos de 24h desde la entrada."],
-        ["Impuesto turístico trimestral (IEAT)", "Presentado en tu nombre."],
-        ["Declaraciones de IVA (Modelo 303)", "Cada trimestre."],
-        ["Ingresos por alquiler (Modelo 179)", "Declarado anualmente."]
+        ["IVA del 10% en estancias de hasta 30 noches", "En vigor desde el 1 de diciembre de 2026. Una factura por estancia."],
+        ["Cifras de IVA para el Modelo 303", "Cada trimestre."],
+        ["Estancias de hasta 10 noches por huésped", "El límite valenciano para una vivienda turística."],
+        ["Ya no hace falta", "El número estatal NRUA (anulado por el Tribunal Supremo en mayo de 2026), el Modelo 179 (ahora son las plataformas las que informan a Hacienda) ni una tasa turística (la Comunitat Valenciana no tiene)."]
       ],
       legalEnd: "Totalmente en regla. Totalmente gestionado. Cero preocupaciones.",
       stepsTitle: "Cómo es el alta",
       steps: [
-        ["Evaluación de la propiedad", "Analizamos tu vivienda y su potencial real de ingresos."],
+        ["Evaluación de la propiedad", "Analizamos tu vivienda, lo que puede ganar de verdad y si se puede registrar: normas del municipio, aprobación de la comunidad y seguro."],
         ["Preparación", "Decoración, básicos, cerradura inteligente y puesta a punto."],
         ["Creación del anuncio", "Fotos profesionales, textos y precios en cada plataforma."],
         ["Publicación", "En Airbnb, Booking.com, VRBO y la web directa."],
@@ -621,6 +627,8 @@
         ["¿Registráis a los huéspedes ante la policía?", "Sí. La ley española exige el registro de huéspedes; lo hacemos digitalmente antes o al llegar, para que cumplas la normativa sin preocuparte de nada."],
         ["¿Hay Wi-Fi y aire acondicionado?", "Todos los alojamientos tienen Wi-Fi rápido y aire acondicionado. El nombre de la red y la contraseña están en tu guía de bienvenida y en el apartamento."],
         ["¿Se admiten mascotas?", "Algunos alojamientos admiten mascotas según las normas del propietario. Pregúntanos antes de reservar y te asignaremos el apartamento adecuado."],
+        ["¿Los precios incluyen el IVA?", "Sí. Desde el 1 de diciembre de 2026, las estancias de 30 noches o menos en España llevan un 10% de IVA, y el precio que ves al reservar ya lo incluye."],
+        ["¿Cuál es la estancia más larga que puedo reservar?", "Hasta 10 noches: el límite de las viviendas turísticas en la Comunitat Valenciana. ¿Buscas una estancia más larga por trabajo o estudios? Escríbenos y te diremos qué es posible."],
         ["¿Cómo recibo soporte durante la estancia?", "WhatsApp es lo más rápido: una persona real y local responde de día o de noche en el {phone}. También puedes escribir a {email}."]
       ],
       knowTitle: "Conviene saber",

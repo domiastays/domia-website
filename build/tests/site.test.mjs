@@ -218,7 +218,7 @@ ok('calculator: the "where the money goes" bar adds up to the whole booking', Ma
 
 // --- guest information
 await D.goto(BASE + 'guest-info.html', { waitUntil: 'load' });
-ok('guest info: seven questions, the first one open', (await D.locator('.faq details').count()) === 7 && await D.evaluate(() => document.querySelector('.faq details').open));
+ok('guest info: nine questions, the first one open', (await D.locator('.faq details').count()) === 9 && await D.evaluate(() => document.querySelector('.faq details').open));
 await D.click('.faq details:nth-child(3) summary');
 ok('guest info: a question opens when clicked', await D.evaluate(() => document.querySelector('.faq details:nth-child(3)').open) && await D.locator('.faq details:nth-child(3) p').isVisible());
 await D.click('.faq details:nth-child(3) summary');
@@ -243,7 +243,7 @@ ok('contact: phone, email and WhatsApp links are correct', (await D.getAttribute
 await D.goto(BASE + 'owners.html', { waitUntil: 'load' });
 await D.waitForTimeout(2200); // the figure counts up when it comes on screen
 ok('owners: states 20% of net revenue', (await D.textContent('.dfig')).includes('20%') && (await D.textContent('.dfig')).includes('of net revenue'));
-ok('owners: twelve services, six compliance items, five onboarding steps', (await D.locator('.svc dt').count()) === 12 && (await D.locator('.chips li').count()) === 6 && (await D.locator('.steps li').count()) === 5);
+ok('owners: thirteen services, five compliance badges, no outdated NRUA/IEAT/Modelo 179 claims, five onboarding steps', (await D.locator('.svc dt').count()) === 13 && (await D.locator('.chips li').count()) === 5 && !/IEAT|\(NRUA\)|Modelo 179\)/.test(await D.textContent('main')) && (await D.locator('.steps li').count()) === 5);
 await Promise.all([D.waitForNavigation(), D.click('.ohero a[href="owner-calculator.html"]')]);
 ok('owners: the calculator button opens the calculator', fileOf(D) === 'owner-calculator.html');
 // --- Spanish pages are fully in Spanish (brand, tagline, place names and international terms aside)
