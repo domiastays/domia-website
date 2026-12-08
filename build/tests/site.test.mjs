@@ -199,21 +199,24 @@ ok('Spanish home page: the WhatsApp message is in Spanish', esText.startsWith('H
 // --- calculator: compare the page with the formula, across channels and values
 await D.goto(BASE + 'owner-calculator.html', { waitUntil: 'load' });
 const euro = n => '€' + Math.round(n).toLocaleString('en-US');
-const fees = [['Airbnb', 3], ['Booking.com', 15], ['Direct', 0], ['VRBO', 8]];
+const fees = [['Airbnb', 15.5], ['Booking.com', 16.5], ['Direct', 3], ['VRBO', 12]];
+const payout = (p, f) => (p / 1.1 - p * f / 100) * 0.8;
 let calcOk = true, calcNote = '';
-for (const [price, nights, rate] of [[1000, 15, 150], [300, 4, 50], [4000, 28, 400], [1750, 21, 95]]) {
+for (const [price, nights, rate] of [[700, 20, 140], [300, 4, 50], [4000, 28, 400], [1750, 21, 95]]) {
   await D.evaluate(([p, n, r]) => { const set = (sel, v) => { const el = document.querySelector(sel); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }; set('[data-in=price]', p); set('[data-in=nights]', n); set('[data-in=rate]', r); }, [price, nights, rate]);
   for (let i = 0; i < fees.length; i++) {
-    await D.locator('.chan label').nth(i).click();
-    const fee = fees[i][1], feeAmt = price * fee / 100, net = price - feeAmt, domia = net * 0.2, you = net - domia;
-    const got = await D.evaluate(() => ({ price: document.querySelector('[data-flow=price]').textContent, fee: document.querySelector('[data-flow=fee]').textContent, net: document.querySelector('[data-flow=net]').textContent, domia: document.querySelector('[data-flow=domia]').textContent, you: document.querySelector('[data-flow=you]').textContent, label: document.querySelector('[data-flow=feeLabel]').textContent, annual: document.querySelector('[data-out=annual]').textContent, ch: [...document.querySelectorAll('[data-chval]')].map(e => e.textContent).join() }));
-    const want = { price: euro(price), fee: Math.round(feeAmt) === 0 ? '€0' : '−' + euro(feeAmt), net: euro(net), domia: '−' + euro(domia), you: euro(you), label: `${fees[i][0]} platform fee (${fee}%)`, annual: euro(nights * rate * 12 * (1 - fee / 100) * 0.8), ch: fees.map(f => euro((price - price * f[1] / 100) * 0.8)).join() };
+    await D.locator('.chan').nth(1).locator('label').nth(i).click();
+    const fee = fees[i][1], vat = price / 11, feeAmt = price * fee / 100, net = price - vat - feeAmt, domia = net * 0.2, you = net - domia;
+    const got = await D.evaluate(() => ({ price: document.querySelector('[data-flow=price]').textContent, vat: document.querySelector('[data-flow=vat]').textContent, fee: document.querySelector('[data-flow=fee]').textContent, net: document.querySelector('[data-flow=net]').textContent, domia: document.querySelector('[data-flow=domia]').textContent, you: document.querySelector('[data-flow=you]').textContent, label: document.querySelector('[data-flow=feeLabel]').textContent, annual: document.querySelector('[data-out=annual]').textContent, ch: [...document.querySelectorAll('[data-chval]')].map(e => e.textContent).join() }));
+    const want = { price: euro(price), vat: '−' + euro(vat), fee: '−' + euro(feeAmt), net: euro(net), domia: '−' + euro(domia), you: euro(you), label: `${fees[i][0]} platform fee (${fee}%)`, annual: euro(payout(nights * rate * 12, fee)), ch: fees.map(f => euro(payout(price, f[1]))).join() };
     if (JSON.stringify(got) !== JSON.stringify(want)) { calcOk = false; calcNote = JSON.stringify({ got, want }); }
   }
 }
-ok('calculator: every figure matches 20% of net after the platform fee, for 16 combinations', calcOk, calcNote);
-ok('calculator: channel fees are Airbnb 3%, Booking.com 15%, Direct 0%, VRBO 8%', (await D.locator('.chan input').evaluateAll(a => a.map(x => x.dataset.name + ' ' + x.dataset.fee).join())) === 'Airbnb 3,Booking.com 15,Direct 0,VRBO 8');
-const widths = await D.evaluate(() => ['you', 'domia', 'fee'].map(k => parseFloat(document.querySelector(`[data-split=${k}]`).style.width)));
+ok('calculator: every figure matches 20% of revenue without 10% VAT, after the platform fee, for 16 combinations', calcOk, calcNote);
+ok('calculator: channel fees are Airbnb 15.5%, Booking.com 16.5%, Direct 3%, VRBO 12%', (await D.locator('input[name=channel]').evaluateAll(a => a.map(x => x.dataset.name + ' ' + x.dataset.fee).join())) === 'Airbnb 15.5,Booking.com 16.5,Direct 3,VRBO 12');
+await D.locator('input[name=home]').nth(5).evaluate(el => el.closest('label').click());
+ok('calculator: a type of home sets typical figures (villa with pool: €2,250 booking, 18 nights, €320 a night)', JSON.stringify(await D.evaluate(() => ['price', 'nights', 'rate'].map(k => document.querySelector(`[data-in=${k}]`).value))) === '["2250","18","320"]' && (await D.textContent('[data-flow=you]')) === euro(payout(2250, 12)));
+const widths = await D.evaluate(() => ['you', 'domia', 'fee', 'vat'].map(k => parseFloat(document.querySelector(`[data-split=${k}]`).style.width)));
 ok('calculator: the "where the money goes" bar adds up to the whole booking', Math.abs(widths.reduce((a, b) => a + b, 0) - 100) < 0.3, widths.join('+'));
 
 // --- guest information

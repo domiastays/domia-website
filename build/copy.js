@@ -183,17 +183,18 @@
 
     calc: {
       title: "Owner earnings calculator | Domia Stays",
-      desc: "See what you would receive from a booking on Airbnb, Booking.com, VRBO or direct. Domia's commission is 20% of net revenue.",
+      desc: "See what a booking pays you on Airbnb, Booking.com, VRBO or direct, after 10% VAT and platform fees. Domia's commission is 20%.",
       crumb: "For owners",
       h1: "Owner earnings calculator",
-      lead: "See exactly what you would receive from a booking, and how it changes by channel. Domia's commission is 20% of net, after platform fees.",
-      price: "Booking price", channel: "Booking channel", direct: "Direct",
-      flowPrice: "Booking price", flowFee: "{channel} platform fee ({pct}%)", flowNet: "Net (after platform)", flowDomia: "Domia 20%", flowYou: "You receive",
-      split: "Where the money goes", splitYou: "You (owner)", splitDomia: "Domia Stays",
+      lead: "Pick your type of home and see what a booking pays you on each channel. Guests pay 10% VAT on stays of up to 30 nights; Domia's 20% is taken on revenue without VAT, after platform fees.",
+      home: "Type of home", homes: ["Studio", "1 bedroom", "2 bedrooms", "3 bedrooms", "Villa", "Villa with pool"],
+      price: "Booking price, VAT included", channel: "Booking channel", direct: "Direct",
+      flowPrice: "Guest pays", flowVat: "10% VAT, paid to Hacienda", flowFee: "{channel} platform fee ({pct}%)", flowNet: "Net revenue without VAT", flowDomia: "Domia 20%", flowYou: "You receive",
+      split: "Where the money goes", splitYou: "You (owner)", splitDomia: "Domia Stays", splitVat: "VAT",
       byChannel: "Your payout by channel",
-      year: "Estimate your year", nights: "Booked nights per month", nightsUnit: "nights", rate: "Average nightly rate", rateUnit: "/ night",
+      year: "Estimate your year", nights: "Booked nights per month", nightsUnit: "nights", rate: "Average nightly rate, VAT included", rateUnit: "/ night",
       annual: "Your estimated annual payout", perYear: "/ yr",
-      note: "Estimate only. Actual results depend on the property, season, occupancy and channel mix.",
+      note: "Estimate before your own running costs and income tax. Each type of home starts from typical Benidorm figures. Platform fees in 2026: Airbnb 15.5% (host-only fee), Booking.com about 15% plus payments, VRBO 12%, direct about 3% for card payments.",
       cta: "Get a free evaluation", back: "Back to For owners"
     },
 
@@ -544,17 +545,18 @@
 
     calc: {
       title: "Calculadora de ingresos para propietarios | Domia Stays",
-      desc: "Mira lo que recibirías por una reserva en Airbnb, Booking.com, VRBO o directa. La comisión de Domia es el 20% de los ingresos netos.",
+      desc: "Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20%.",
       crumb: "Propietarios",
       h1: "Calculadora de ingresos",
-      lead: "Mira exactamente lo que recibirías por una reserva y cómo cambia según el canal. La comisión de Domia es el 20% del neto, tras las comisiones de plataforma.",
-      price: "Precio de la reserva", channel: "Canal de reserva", direct: "Directo",
-      flowPrice: "Precio de la reserva", flowFee: "Comisión de {channel} ({pct}%)", flowNet: "Neto (tras plataforma)", flowDomia: "Domia 20%", flowYou: "Recibes",
-      split: "A dónde va el dinero", splitYou: "Tú (propietario)", splitDomia: "Domia Stays",
+      lead: "Elige tu tipo de vivienda y mira lo que te deja una reserva en cada canal. Los huéspedes pagan un 10% de IVA en estancias de hasta 30 noches; el 20% de Domia se calcula sobre los ingresos sin IVA, tras las comisiones de plataforma.",
+      home: "Tipo de vivienda", homes: ["Estudio", "1 dormitorio", "2 dormitorios", "3 dormitorios", "Villa", "Villa con piscina"],
+      price: "Precio de la reserva, IVA incluido", channel: "Canal de reserva", direct: "Directo",
+      flowPrice: "Paga el huésped", flowVat: "IVA 10%, para Hacienda", flowFee: "Comisión de {channel} ({pct}%)", flowNet: "Ingresos netos sin IVA", flowDomia: "Domia 20%", flowYou: "Recibes",
+      split: "A dónde va el dinero", splitYou: "Tú (propietario)", splitDomia: "Domia Stays", splitVat: "IVA",
       byChannel: "Tu pago según el canal",
-      year: "Estima tu año", nights: "Noches reservadas al mes", nightsUnit: "noches", rate: "Tarifa media por noche", rateUnit: "/ noche",
+      year: "Estima tu año", nights: "Noches reservadas al mes", nightsUnit: "noches", rate: "Tarifa media por noche, IVA incluido", rateUnit: "/ noche",
       annual: "Tu pago anual estimado", perYear: "/ año",
-      note: "Solo una estimación. Los resultados reales dependen de la propiedad, la temporada, la ocupación y el mix de canales.",
+      note: "Estimación antes de tus gastos y del impuesto sobre la renta. Cada tipo de vivienda parte de cifras habituales en Benidorm. Comisiones de plataforma en 2026: Airbnb 15,5% (solo al anfitrión), Booking.com en torno al 15% más pagos, VRBO 12%, directa en torno al 3% por pagos con tarjeta.",
       cta: "Solicitar evaluación gratis", back: "Volver a Propietarios"
     },
 
