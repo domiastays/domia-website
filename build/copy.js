@@ -45,7 +45,6 @@
         introAlt: "Benidorm bay seen from the pine hills above Levante"
       },
       videoLabel: "Benidorm seen from the water",
-      finder: { title: "Looking for something specific?", lead: "Choose the area, how many you are and the bedrooms you need.", area: "Area", anyArea: "Any area", guests: "Guests", anyGuests: "Any number", guestsN: "{n} or more", beds: "Bedrooms", anyBeds: "Any", bedsN: "{n} or more", go: "Show homes" },
       homesTitle: "The homes",
       homesAll: "See all {n} homes",
       includes: [
@@ -126,7 +125,7 @@
       earnNote: "Benidorm market estimates. Actual results depend on the property, season and occupancy.",
       priceTitle: "Simple, aligned pricing",
       priceText: "One clear commission. We only earn when your home earns, so filling your calendar at the best rate is our job, not your worry.",
-      pricePoints: ["One clear commission: we only earn when you earn", "No hidden fees, ever", "Full transparency: monthly reports, booking visibility, revenue tracking"],
+      pricePoints: ["No hidden fees, ever", "Full transparency: monthly reports, booking visibility, revenue tracking"],
       priceNote: "Commission is charged on net revenue, after platform fees. No setup fee, and a transparent statement every month.",
       talk: "Talk to us about your property",
       doTitle: "Everything, handled",
@@ -407,7 +406,6 @@
         introAlt: "La bahía de Benidorm vista desde los pinares sobre Levante"
       },
       videoLabel: "Benidorm visto desde el mar",
-      finder: { title: "¿Buscas algo concreto?", lead: "Elige la zona, cuántos sois y los dormitorios que necesitáis.", area: "Zona", anyArea: "Cualquier zona", guests: "Huéspedes", anyGuests: "Cualquier número", guestsN: "{n} o más", beds: "Dormitorios", anyBeds: "Cualquiera", bedsN: "{n} o más", go: "Ver alojamientos" },
       homesTitle: "Los alojamientos",
       homesAll: "Ver los {n} alojamientos",
       includes: [
@@ -488,7 +486,7 @@
       earnNote: "Estimaciones del mercado de Benidorm. Los resultados reales dependen de la propiedad, la temporada y la ocupación.",
       priceTitle: "Precios simples y alineados",
       priceText: "Una comisión clara. Solo ganamos cuando tu alojamiento gana, así que llenar tu calendario a la mejor tarifa es nuestro trabajo, no tu preocupación.",
-      pricePoints: ["Una comisión clara: solo ganamos cuando tú ganas", "Sin comisiones ocultas, nunca", "Transparencia total: informes mensuales, visibilidad de reservas y seguimiento de ingresos"],
+      pricePoints: ["Sin comisiones ocultas, nunca", "Transparencia total: informes mensuales, visibilidad de reservas y seguimiento de ingresos"],
       priceNote: "La comisión se aplica sobre los ingresos netos, tras las comisiones de plataforma. Sin cuota de alta y con un informe transparente cada mes.",
       talk: "Háblanos de tu propiedad",
       doTitle: "Todo, gestionado",

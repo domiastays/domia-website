@@ -108,16 +108,16 @@ await D.goto(BASE + 'index.html', { waitUntil: 'load' });
 await D.waitForFunction(() => { const v = document.querySelector('[data-hero-video]'); return v && v.classList.contains('is-on') && !v.paused; }, null, { timeout: 12000 }).then(() => ok('home: the hero video starts playing', true)).catch(() => ok('home: the hero video starts playing', false));
 ok('home: desktop gets the larger video', await D.evaluate(() => { const v = document.querySelector('[data-hero-video]'); return v.currentSrc.endsWith(v.dataset.src); }));
 ok('home: the headline reads "Your stay on the Costa Blanca" with the two gold phrases', await D.evaluate(() => { const h = document.querySelector('h1'); return h.textContent.replace(/\s+/g, ' ').trim() === 'Your stay on the Costa Blanca' && [...h.querySelectorAll('.shim')].map(e => e.textContent).join('|') === 'stay|Costa Blanca'; }));
-ok('home: the first screen is clean: the search sits under the homes, not in the hero', await D.evaluate(() => { const f = document.querySelector('.finder'), hero = document.querySelector('.hero, .cine'), cards = document.querySelector('.sec--homes .cards'); return !hero.contains(f) && !!(cards.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING) && f.getBoundingClientRect().top + scrollY > innerHeight; }));
+ok('home: no search form on the home page; the Homes page keeps the filters', (await D.locator('.finder, .find').count()) === 0);
 ok('home: the video plays inside the D-shaped window, with the seal carrying the exact tagline', await D.evaluate((tag) => { const w = document.querySelector('.hero__window'); if (!w) return document.querySelector('.cine') ? true : false; const r = getComputedStyle(w); const seal = document.querySelector('.seal'); return w.contains(document.querySelector('[data-hero-video]')) && parseFloat(r.borderTopRightRadius) > 100 && parseFloat(r.borderTopLeftRadius) === 0 && seal.textContent.includes(tag) && seal.querySelector('img').getAttribute('src') === 'assets/brand/monogram-gold.svg'; }, site.tagline));
 ok('home: shows the featured homes', (await D.locator('.sec--homes .card').count()) === Math.min(6, data.filter(h => h.status !== 'hidden' && h.featured !== false).length));
 const waHrefs = await D.locator('a[href^="https://wa.me/"]').evaluateAll(a => a.map(x => x.href));
 ok('home: every WhatsApp link uses the right number and a ready message', waHrefs.length >= 4 && waHrefs.every(h => h.startsWith('https://wa.me/' + site.whatsapp + '?text=')), waHrefs.length + ' links');
 const pickArea = data[Math.min(1, data.length - 1)].area;
-await D.selectOption('.finder select[name=area]', pickArea); await D.selectOption('.finder select[name=guests]', '2');
-await Promise.all([D.waitForNavigation(), D.click('.finder button')]);
+await D.goto(BASE + `properties.html?area=${encodeURIComponent(pickArea)}&guests=2`, { waitUntil: 'load' });
 const shownAfterFinder = await D.locator('.card:not([hidden]) .card__name').allTextContents();
-ok('home: the finder opens the collection already filtered', fileOf(D) === 'properties.html' && shownAfterFinder.join() === data.filter(h => h.area === pickArea && h.guests >= 2).map(h => h.name).join(), shownAfterFinder.join());
+ok('collection: a link with area and guests opens it already filtered', fileOf(D) === 'properties.html' && shownAfterFinder.join() === data.filter(h => h.area === pickArea && h.guests >= 2).map(h => h.name).join(), shownAfterFinder.join());
+ok('home pages: Google descriptions name the place and stay within 160 characters', data.every(h => { const d = fs.readFileSync(ROOT + `/properties_${h.id}.html`, 'utf8').match(/<meta name="description" content="([^"]*)"/)[1]; return d.length <= 160 && d.includes(h.area); }));
 
 // --- the collection: filters, sorting, empty state
 await D.goto(BASE + 'properties.html', { waitUntil: 'load' });

@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261209a';
+  var ASSET_VERSION = '20261209b';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -209,23 +209,9 @@
     var cine = site.heroStyle === 'cinematic';
     var featured = homes.filter(function (x) { return x.featured; }).slice(0, 6);
     if (!featured.length) featured = homes.slice(0, 6);
-    var areas = ctx.areas, maxGuests = 0, maxBeds = 0;
-    homes.forEach(function (x) { maxGuests = Math.max(maxGuests, x.guests); maxBeds = Math.max(maxBeds, x.bedrooms); });
+    var areas = ctx.areas;
 
     var buttons = '<p class="btns"><a class="btn btn--gold" href="' + ctx.href('properties') + '">' + esc(h.browse) + '</a><a class="btn btn--ghost" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.cta) + '</a></p>\n';
-
-    // The search sits under the homes, so the first screen stays clean.
-    var finder = '';
-    if (homes.length) {
-      finder += '<div class="find">\n<div class="find__head"><h3 class="h3">' + esc(h.finder.title) + '</h3><p>' + esc(h.finder.lead) + '</p></div>\n';
-      finder += '<form class="finder" action="' + ctx.href('properties') + '" method="get" aria-label="' + esc(h.finder.title) + '">\n';
-      finder += '<label class="finder__f"><span>' + esc(h.finder.area) + '</span><select name="area"><option value="">' + esc(h.finder.anyArea) + '</option>' + areas.map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('') + '</select></label>\n';
-      finder += '<label class="finder__f"><span>' + esc(h.finder.guests) + '</span><select name="guests"><option value="">' + esc(h.finder.anyGuests) + '</option>';
-      for (var gN = 2; gN <= maxGuests; gN += 2) finder += '<option value="' + gN + '">' + esc(fill(h.finder.guestsN, { n: gN })) + '</option>';
-      finder += '</select></label>\n<label class="finder__f"><span>' + esc(h.finder.beds) + '</span><select name="beds"><option value="">' + esc(h.finder.anyBeds) + '</option>';
-      for (var bN = 1; bN <= maxBeds; bN++) finder += '<option value="' + bN + '">' + esc(fill(h.finder.bedsN, { n: bN })) + '</option>';
-      finder += '</select></label>\n<button class="btn btn--navy" type="submit">' + esc(h.finder.go) + '</button>\n</form>\n</div>\n';
-    }
 
     var includesList = '<dl class="deflist">' + h.includes.map(function (it) {
       return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(fill(it[1], { from: site.checkInFrom, until: site.checkInUntil })) + '</dd></div>';
@@ -235,7 +221,7 @@
     var homesSec = '';
     if (featured.length) {
       homesSec += '<section class="sec sec--homes">\n<div class="wrap">\n<div class="sechead"><h2 class="h2">' + esc(h.homesTitle) + '</h2><a class="tlink" href="' + ctx.href('properties') + '">' + esc(fill(h.homesAll, { n: homes.length })) + icon('arrow') + '</a></div>\n';
-      homesSec += '<ul class="cards cards--rail">' + featured.map(function (x, i) { return card(ctx, x, { index: i, eager: false }); }).join('') + '</ul>\n' + finder + '</div>\n</section>\n';
+      homesSec += '<ul class="cards cards--rail">' + featured.map(function (x, i) { return card(ctx, x, { index: i, eager: false }); }).join('') + '</ul>\n</div>\n</section>\n';
     }
     var statsSec = '<section class="sec sec--stats">\n<div class="wrap">\n<dl class="stats">' + h.stats.map(function (st) { return '<div><dt data-countup>' + esc(st[0]) + '</dt><dd>' + esc(st[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
     var reviews = ctx.reviews.slice(0, 3);
@@ -410,7 +396,15 @@
     var bar = '<div class="bar" data-bar data-watch="#enquire">' + (priceHtml(ctx, home, 'bar__price') || '<span></span>') + '<a class="btn btn--gold" href="#enquire">' + esc(home.bookingUrl ? p.bookShort : p.askShort) + '</a></div>\n';
 
     var title = fill(p.title, { name: home.name, area: home.area });
-    var metaDesc = [summary, bedsText(ctx, home) + ', ' + bathsText(ctx, home).toLowerCase() + ', ' + sleepsText(ctx, home).toLowerCase() + '.', home.priceFrom ? (ctx.t.price.from + ' ' + money(home.priceFrom) + ' ' + ctx.t.price.night + '.') : ''].filter(Boolean).join(' ');
+    // Google shows about 160 characters: where it is and its size first, then as many amenities as fit, then the price
+    function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+    var metaDesc = summary + ' ' + [home.area, home.town].filter(Boolean).join(', ') + ': ' + [bedsText(ctx, home), bathsText(ctx, home), sleepsText(ctx, home)].map(function (x) { return x.toLowerCase(); }).join(', ') + '.';
+    var priceTxt = home.priceFrom ? ' ' + cap(ctx.t.price.from) + ' ' + money(home.priceFrom) + ' ' + ctx.t.price.night + '.' : '';
+    for (var amN = Math.min(3, am.length); amN > 0; amN--) {
+      var amTxt = ' ' + am.slice(0, amN).map(function (a, i) { return i ? a.label.charAt(0).toLowerCase() + a.label.slice(1) : a.label; }).join(', ') + '.';
+      if ((metaDesc + amTxt + priceTxt).length <= 160) { metaDesc += amTxt; break; }
+    }
+    metaDesc += priceTxt;
     var ld = [{
       '@context': 'https://schema.org', '@type': 'Accommodation', name: home.name, description: summary || desc,
       address: { '@type': 'PostalAddress', addressLocality: home.town || site.locality, addressRegion: site.region, addressCountry: site.country },
