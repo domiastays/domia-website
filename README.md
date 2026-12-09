@@ -36,6 +36,10 @@ Nothing goes online until you publish, so you can experiment freely.
 - A home's web address is made from its name when you first save it and never changes after that, so links you have shared keep working.
 - Leave the Spanish text empty and the Spanish pages show the English text.
 
+## The manager as an app
+
+The manager is also online, so Chrome can install it as an app in your Dock: open https://domiastays.github.io/domia-website/preview/admin/ in Chrome, then click the three dots → **Cast, save and share** → **Install Domia manager**. It works exactly like the file: it edits the website folder on your Mac, and you still publish with GitHub Desktop. When the site moves to domiastays.es the address becomes https://domiastays.es/admin/, so install it again from there.
+
 ## Publishing
 
 One-time setup: install [GitHub Desktop](https://desktop.github.com), sign in, and clone `domiastays/domia-website` to your computer. That cloned folder is the website folder the manager opens.
