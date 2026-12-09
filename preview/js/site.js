@@ -83,7 +83,7 @@
 
   /* ----- things ease in as they come on screen (with Reduce Motion they only fade, see site.css) ----- */
   if ('IntersectionObserver' in window) {
-    var revealSel = '.sechead, .find, .split__head, .split__body > *, .cards .card, .deflist > div, .stats > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__media, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details';
+    var revealSel = '.sechead, .split__head, .split__body > *, .cards .card, .deflist > div, .stats > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__media, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details';
     var revealIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting || en.boundingClientRect.bottom < 0) { en.target.classList.add('is-in'); revealIo.unobserve(en.target); }
