@@ -121,6 +121,37 @@
     $$('[data-countup]').forEach(function (el) { countIo.observe(el); });
   }
 
+  /* ----- the mouse: gold light on dark sections, cards lean toward it, buttons pull toward it (mouse only, not with Reduce Motion) ----- */
+  if (!reduceMotion && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('section.navy').forEach(function (sec) {
+      sec.classList.add('glow');
+      sec.addEventListener('pointermove', function (e) { var r = sec.getBoundingClientRect(); sec.style.setProperty('--mx', (e.clientX - r.left) + 'px'); sec.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+      sec.addEventListener('pointerleave', function () { sec.style.removeProperty('--mx'); sec.style.removeProperty('--my'); });
+    });
+    $$('.card').forEach(function (card) {
+      var media = $('.card__media', card);
+      if (!media) return;
+      card.addEventListener('pointermove', function (e) {
+        var r = media.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.classList.add('leaning');
+        media.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
+        media.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+        media.style.setProperty('--lx', (x * 100).toFixed(1) + '%');
+        media.style.setProperty('--ly', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () { card.classList.remove('leaning'); });
+    });
+    $$('.btn--gold, .btn--ghost, .btn--navy').forEach(function (btn) {
+      btn.classList.add('pull');
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.15).toFixed(1) + 'px');
+        btn.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.25).toFixed(1) + 'px');
+      });
+      btn.addEventListener('pointerleave', function () { btn.style.removeProperty('--bx'); btn.style.removeProperty('--by'); });
+    });
+  }
+
   /* ----- large photos drift slightly as the page scrolls ----- */
   var drifting = $$('[data-parallax]').map(function (sec) { return { sec: sec, img: $('img', sec) }; });
   if (drifting.length && !reduceMotion) {
