@@ -676,6 +676,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
 .band--tall{min-height:clamp(540px,80vh,840px)}
 .band__quote .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .1em .14em 0;margin:0 -.1em -.14em 0}
 .band__quote .w > span{display:inline-block}
+/* home band: text sits over the sea on the right of the photo, away from the busy skyline */
+@media (min-width:760px){.band__in{grid-template-columns:1fr minmax(0,34rem)}.band__in > *{grid-column:2}.band .band__shade{background:linear-gradient(180deg,rgba(8,20,34,.05) 30%,rgba(8,20,34,.7) 100%),linear-gradient(90deg,rgba(8,20,34,0) 45%,rgba(8,20,34,.35) 100%)}}
 .band__quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,1.15rem + 1.8vw,2.6rem);line-height:1.1;color:var(--gold-light)}
 [data-parallax] .band__img,[data-parallax] .ghero__img{top:-9%;bottom:auto;height:118%;will-change:transform}
 
