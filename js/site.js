@@ -136,8 +136,6 @@
         card.classList.add('leaning');
         media.style.setProperty('--ry', ((x - 0.5) * 7).toFixed(2) + 'deg');
         media.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
-        media.style.setProperty('--lx', (x * 100).toFixed(1) + '%');
-        media.style.setProperty('--ly', (y * 100).toFixed(1) + '%');
       });
       card.addEventListener('pointerleave', function () { card.classList.remove('leaning'); });
     });

@@ -725,12 +725,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
   .js .steps li.rv::before{opacity:.25;transform:scale(.7);transform-origin:left center;transition:opacity .8s ease calc(var(--rv-d,0s) + .3s),transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--rv-d,0s) + .3s)}
   .js .steps li.rv.is-in::before{opacity:1;transform:none}
   .js .steps li.rv.is-in::after{transform:none}
-  /* follows the mouse: a soft gold light on dark sections, cards that lean toward the pointer, buttons that pull a little */
-  .navy.glow{background-image:radial-gradient(520px circle at var(--mx,-600px) var(--my,-600px),rgba(176,133,71,.16),transparent 65%)}
+  /* follows the mouse: a soft gold light on dark sections, cards that lean toward the pointer (photo colours untouched), buttons that pull a little */
+  .navy.glow{background-image:radial-gradient(240px circle at var(--mx,-600px) var(--my,-600px),rgba(176,133,71,.08),transparent 70%)}
   .card__media{--rx:0deg;--ry:0deg}
   .card.leaning .card__media{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);transition:transform .25s ease-out,box-shadow .5s ease}
-  .card__media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(360px circle at var(--lx,50%) var(--ly,50%),rgba(255,255,255,.22),transparent 60%)}
-  .card.leaning .card__media::after{opacity:1}
   .btn.pull{transform:translate(var(--bx,0),var(--by,0));transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .2s,border-color .2s,color .2s}
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:vt-out .26s ease both}
