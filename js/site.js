@@ -81,12 +81,13 @@
     tiltBox.addEventListener('pointerleave', function () { tx = ty = 0; setTilt(); });
   }
 
-  /* ----- things ease in as they come on screen (with Reduce Motion they only fade, see site.css) ----- */
+  /* ----- things ease in each time they come on screen (with Reduce Motion they only fade, see site.css) ----- */
   if ('IntersectionObserver' in window) {
     var revealSel = '.sechead, .split__head, .split__body > *, .cards .card, .deflist > div, .stats > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__media, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details';
     var revealIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting || en.boundingClientRect.bottom < 0) { en.target.classList.add('is-in'); revealIo.unobserve(en.target); }
+        // plays again every time it comes back on screen, scrolling down or up
+        en.target.classList.toggle('is-in', en.isIntersecting);
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     $$(revealSel).forEach(function (el) {
@@ -98,13 +99,14 @@
     });
   }
 
-  /* ----- numbers count up the first time they are seen ----- */
+  /* ----- numbers count up whenever they come on screen ----- */
   if ('IntersectionObserver' in window && !reduceMotion) {
     var countIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        countIo.unobserve(en.target);
-        var el = en.target, m = /^(\D*?)(\d+)(\D*)$/.exec(el.textContent.trim());
+        if (!en.isIntersecting) return; // counts up again each time it comes back on screen
+        var el = en.target;
+        if (!el.dataset.full) el.dataset.full = el.textContent.trim(); // keep the real figure: a replay can start mid-count
+        var m = /^(\D*?)(\d+)(\D*)$/.exec(el.dataset.full);
         if (!m) return;
         var end = +m[2], t0 = null, dur = 1400;
         var step = function (t) {
