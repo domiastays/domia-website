@@ -200,7 +200,7 @@ ok('Spanish home page: the WhatsApp message is in Spanish', esText.startsWith('H
 await D.goto(BASE + 'owner-calculator.html', { waitUntil: 'load' });
 const euro = n => '€' + Math.round(n).toLocaleString('en-US');
 const fees = [['Airbnb', 15.5], ['Booking.com', 16.5], ['Direct', 3], ['VRBO', 12]];
-const payout = (p, f) => (p / 1.1 - p * f / 100) * 0.8;
+const payout = (p, f, c = 0.2) => (p / 1.1 - p * f / 100) * (1 - c);
 let calcOk = true, calcNote = '';
 for (const [price, nights, rate] of [[700, 20, 140], [300, 4, 50], [4000, 28, 400], [1750, 21, 95]]) {
   await D.evaluate(([p, n, r]) => { const set = (sel, v) => { const el = document.querySelector(sel); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }; set('[data-in=price]', p); set('[data-in=nights]', n); set('[data-in=rate]', r); }, [price, nights, rate]);
@@ -215,7 +215,7 @@ for (const [price, nights, rate] of [[700, 20, 140], [300, 4, 50], [4000, 28, 40
 ok('calculator: every figure matches 20% of revenue without 10% VAT, after the platform fee, for 16 combinations', calcOk, calcNote);
 ok('calculator: channel fees are Airbnb 15.5%, Booking.com 16.5%, Direct 3%, VRBO 12%', (await D.locator('input[name=channel]').evaluateAll(a => a.map(x => x.dataset.name + ' ' + x.dataset.fee).join())) === 'Airbnb 15.5,Booking.com 16.5,Direct 3,VRBO 12');
 await D.locator('input[name=home]').nth(5).evaluate(el => el.closest('label').click());
-ok('calculator: a type of home sets typical figures (villa with pool: €2,250 booking, 18 nights, €320 a night)', JSON.stringify(await D.evaluate(() => ['price', 'nights', 'rate'].map(k => document.querySelector(`[data-in=${k}]`).value))) === '["2250","18","320"]' && (await D.textContent('[data-flow=you]')) === euro(payout(2250, 12)));
+ok('calculator: a type of home sets typical figures (villa with pool: €2,250 booking, 18 nights, €320 a night) and the villa commission of 24%', JSON.stringify(await D.evaluate(() => ['price', 'nights', 'rate'].map(k => document.querySelector(`[data-in=${k}]`).value))) === '["2250","18","320"]' && (await D.textContent('[data-flow=you]')) === euro(payout(2250, 12, 0.24)) && (await D.textContent('[data-flow=domiaLabel]')) === 'Domia 24%');
 const widths = await D.evaluate(() => ['you', 'domia', 'fee', 'vat'].map(k => parseFloat(document.querySelector(`[data-split=${k}]`).style.width)));
 ok('calculator: the "where the money goes" bar adds up to the whole booking', Math.abs(widths.reduce((a, b) => a + b, 0) - 100) < 0.3, widths.join('+'));
 
@@ -246,7 +246,7 @@ ok('contact: phone, email and WhatsApp links are correct', (await D.getAttribute
 await D.goto(BASE + 'owners.html', { waitUntil: 'load' });
 await D.waitForTimeout(2200); // the figure counts up when it comes on screen
 ok('owners: states 20% of net revenue', (await D.textContent('.dfig')).includes('20%') && (await D.textContent('.dfig')).includes('of net revenue'));
-ok('owners: thirteen services, five compliance badges, no outdated NRUA/IEAT/Modelo 179 claims, five onboarding steps', (await D.locator('.svc dt').count()) === 13 && (await D.locator('.chips li').count()) === 5 && !/IEAT|\(NRUA\)|Modelo 179\)/.test(await D.textContent('main')) && (await D.locator('.steps li').count()) === 5);
+ok('owners: twelve services (no owner portal), five compliance badges, no outdated NRUA/IEAT/Modelo 179 claims, five onboarding steps', (await D.locator('.svc dt').count()) === 12 && (await D.locator('.chips li').count()) === 5 && !/IEAT|\(NRUA\)|Modelo 179\)/.test(await D.textContent('main')) && (await D.locator('.steps li').count()) === 5);
 await Promise.all([D.waitForNavigation(), D.click('.ohero a[href="owner-calculator.html"]')]);
 ok('owners: the calculator button opens the calculator', fileOf(D) === 'owner-calculator.html');
 // --- Spanish pages are fully in Spanish (brand, tagline, place names and international terms aside)

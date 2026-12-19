@@ -61,7 +61,7 @@
       stats: [["5 km", "of sandy beaches"], ["300+", "days of sun a year"], ["2", "bays, one old town between them"], ["45 min", "from Alicante airport"]],
       ownersTitle: "Own an apartment in Benidorm?",
       ownersText: "We manage it end to end: pricing, guests, cleaning, licences and a statement every month. You keep the income without the day-to-day.",
-      ownersFigure: "20%", ownersFigureLabel: "of net revenue, after platform fees. That is our whole commission.",
+      ownersFigure: "20%", ownersFigureLabel: "of net revenue for apartments, after platform fees (villas 24%). That is our whole commission.",
       ownersCta: "How management works", ownersCalc: "Calculate your earnings",
       reviewsTitle: "What guests say"
     },
@@ -107,12 +107,12 @@
 
     owners: {
       title: "Holiday rental management in Benidorm | Domia Stays",
-      desc: "Full management for your Benidorm apartment: pricing, guests, cleaning, licences and monthly statements. 20% of net revenue.",
+      desc: "Full management for your Benidorm apartment or villa: pricing, guests, cleaning, licences and monthly statements. 20% of net revenue for apartments, 24% for villas.",
       h1: "Your Benidorm apartment, managed from first photo to monthly payout.",
       lead: "Hand your apartment to a local team and watch it earn, without the day-to-day.",
       cta: "Get a free evaluation", calc: "Calculate your earnings",
-      figure: "20%", figureLabel: "of net revenue",
-      figureNote: "Our commission is charged after platform fees, so we only earn when your home earns.",
+      figure: "20%", figureLabel: "of net revenue for apartments",
+      figureNote: "Villas 24%. Seasonal lets of several months 15%. Always charged after platform fees, so we only earn when your home earns.",
       realityTitle: "Running it yourself",
       reality: ["Time-consuming", "Operationally complex", "Inconsistent income", "Dependent on platforms like Airbnb"],
       realityNote: "Most properties underperform through a simple lack of optimization.",
@@ -121,31 +121,30 @@
       oppNote: "The Costa Blanca short-term market is growing fast. Your property can earn significantly more than traditional renting.",
       earnTitle: "What your property could earn",
       earnLong: "Traditional long-term rent", earnLongVal: "€800–1,000", earnDomia: "With Domia Stays management", earnDomiaVal: "€1,500–2,200+",
-      perMonth: "/ month", earnUp: "Up to double your income",
+      perMonth: "/ month", earnUp: "Work out your own figures",
       earnNote: "Benidorm market estimates. Actual results depend on the property, season and occupancy.",
       priceTitle: "Simple, aligned pricing",
-      priceText: "One clear commission. We only earn when your home earns, so filling your calendar at the best rate is our job, not your worry.",
-      pricePoints: ["No hidden fees, ever", "Full transparency: monthly reports, booking visibility, revenue tracking"],
+      priceText: "A clear commission for each type of home. We only earn when your home earns, so filling your calendar at the best rate is our job, not your worry.",
+      pricePoints: ["Apartments 20%, villas 24%, seasonal lets of several months 15%, all on net revenue", "No hidden fees, ever", "Full transparency: monthly reports, booking visibility, revenue tracking"],
       priceNote: "Commission is charged on net revenue, after platform fees. No setup fee, and a transparent statement every month.",
       talk: "Talk to us about your property",
       doTitle: "Everything, handled",
-      doLead: "Everything below is included in one single management commission. No hidden extras, no surprises.",
+      doLead: "Everything below is included in the management commission. No hidden extras, no surprises.",
       groups: [
         ["Revenue", [
           ["Dynamic pricing", "AI-driven rates updated daily via PriceLabs, based on live demand, local events and competitor analysis."],
-          ["Reservation management", "All bookings managed across Airbnb, Booking.com, VRBO, direct and 50+ channels. Zero double bookings."],
-          ["Monthly owner statements", "A detailed PDF: gross revenue, VAT, OTA fees, commission and net payout. Sent on the 5th each month."],
-          ["Owner portal access", "Live calendar, bookings and an earnings dashboard, accessible 24/7 from any device."]
+          ["Reservation management", "Airbnb, Booking.com, VRBO and direct bookings in one calendar, so a night is never sold twice."],
+          ["Monthly owner statements", "Every month: gross revenue, VAT, platform fees, commission and your net payout, line by line."]
         ]],
         ["Guests", [
           ["Guest check-in and check-out", "Smart lock or local team, seven days a week. Automated arrival instructions sent 24h in advance."],
-          ["24/7 guest support", "Response under one hour in three languages. AI-assisted out-of-hours queries, five-star standard."],
-          ["Key management", "Smart locks with auto-changing codes per booking. Secure 24/7 access, no physical handover."]
+          ["Guest support", "A real person in Benidorm answers guests on WhatsApp, whatever the hour."],
+          ["Key management", "Smart lock, lockbox or a handover in person, set up to suit each home."]
         ]],
         ["The home", [
           ["Professional cleaning", "Hotel-standard protocol after every checkout. Photo-verified before each new guest arrival."],
           ["Linen and laundry", "Professional laundry included every rotation. Fresh, hotel-quality linen and towels always ready."],
-          ["Maintenance and repairs", "Local technician network. Emergency response within two hours, coordinated fully by Domia."]
+          ["Maintenance and repairs", "Trusted local technicians. We organise the repair and keep you informed."]
         ]],
         ["Paperwork", [
           ["Tourist registration", "We handle your home's entry in the Comunitat Valenciana tourism register (Registro de Turismo) and show its number on every listing, as the law requires."],
@@ -182,13 +181,13 @@
 
     calc: {
       title: "Owner earnings calculator | Domia Stays",
-      desc: "See what a booking pays you on Airbnb, Booking.com, VRBO or direct, after 10% VAT and platform fees. Domia's commission is 20%.",
+      desc: "See what a booking pays you on Airbnb, Booking.com, VRBO or direct, after 10% VAT and platform fees. Domia's commission is 20% for apartments, 24% for villas.",
       crumb: "For owners",
       h1: "Owner earnings calculator",
-      lead: "Pick your type of home and see what a booking pays you on each channel. Guests pay 10% VAT on stays of up to 30 nights; Domia's 20% is taken on revenue without VAT, after platform fees.",
+      lead: "Pick your type of home and see what a booking pays you on each channel. Guests pay 10% VAT on stays of up to 30 nights; Domia's commission (20% for apartments, 24% for villas) is taken on revenue without VAT, after platform fees.",
       home: "Type of home", homes: ["Studio", "1 bedroom", "2 bedrooms", "3 bedrooms", "Villa", "Villa with pool"],
       price: "Booking price, VAT included", channel: "Booking channel", direct: "Direct",
-      flowPrice: "Guest pays", flowVat: "10% VAT, paid to Hacienda", flowFee: "{channel} platform fee ({pct}%)", flowNet: "Net revenue without VAT", flowDomia: "Domia 20%", flowYou: "You receive",
+      flowPrice: "Guest pays", flowVat: "10% VAT, paid to Hacienda", flowFee: "{channel} platform fee ({pct}%)", flowNet: "Net revenue without VAT", flowDomia: "Domia {pct}%", flowYou: "You receive",
       split: "Where the money goes", splitYou: "You (owner)", splitDomia: "Domia Stays", splitVat: "VAT",
       byChannel: "Your payout by channel",
       year: "Estimate your year", nights: "Booked nights per month", nightsUnit: "nights", rate: "Average nightly rate, VAT included", rateUnit: "/ night",
@@ -422,7 +421,7 @@
       stats: [["5 km", "de playas de arena"], ["300+", "días de sol al año"], ["2", "bahías y un casco antiguo entre ellas"], ["45 min", "desde el aeropuerto de Alicante"]],
       ownersTitle: "¿Tienes un apartamento en Benidorm?",
       ownersText: "Lo gestionamos de principio a fin: precios, huéspedes, limpieza, licencias y un informe cada mes. Tú recibes los ingresos sin el día a día.",
-      ownersFigure: "20%", ownersFigureLabel: "de los ingresos netos, tras las comisiones de plataforma. Esa es toda nuestra comisión.",
+      ownersFigure: "20%", ownersFigureLabel: "de los ingresos netos en apartamentos, tras las comisiones de plataforma (villas 24%). Esa es toda nuestra comisión.",
       ownersCta: "Cómo funciona la gestión", ownersCalc: "Calcula tus ingresos",
       reviewsTitle: "Lo que dicen los huéspedes"
     },
@@ -468,12 +467,12 @@
 
     owners: {
       title: "Gestión de alquiler vacacional en Benidorm | Domia Stays",
-      desc: "Gestión integral de tu apartamento en Benidorm: precios, huéspedes, limpieza, licencias e informes mensuales. 20% de los ingresos netos.",
+      desc: "Gestión integral de tu apartamento o villa en Benidorm: precios, huéspedes, limpieza, licencias e informes mensuales. 20% de los ingresos netos en apartamentos, 24% en villas.",
       h1: "Tu apartamento en Benidorm, gestionado desde la primera foto hasta el pago mensual.",
       lead: "Confía tu apartamento a un equipo local y déjalo rentar, sin el día a día.",
       cta: "Solicitar evaluación gratis", calc: "Calcula tus ingresos",
-      figure: "20%", figureLabel: "de los ingresos netos",
-      figureNote: "Nuestra comisión se aplica tras las comisiones de plataforma, así que solo ganamos cuando tu alojamiento gana.",
+      figure: "20%", figureLabel: "de los ingresos netos en apartamentos",
+      figureNote: "Villas 24%. Alquileres de temporada de varios meses 15%. Siempre tras las comisiones de plataforma, así que solo ganamos cuando tu alojamiento gana.",
       realityTitle: "Gestionarlo tú mismo",
       reality: ["Consume mucho tiempo", "Operativamente complejo", "Ingresos irregulares", "Dependiente de plataformas como Airbnb"],
       realityNote: "La mayoría rinde por debajo de su potencial por falta de optimización.",
@@ -482,31 +481,30 @@
       oppNote: "El mercado de corta estancia en la Costa Blanca crece rápido. Tu propiedad puede rentar mucho más que con el alquiler tradicional.",
       earnTitle: "Lo que tu propiedad podría rentar",
       earnLong: "Alquiler tradicional de larga estancia", earnLongVal: "€800–1,000", earnDomia: "Con gestión de Domia Stays", earnDomiaVal: "€1,500–2,200+",
-      perMonth: "/ mes", earnUp: "Hasta el doble de ingresos",
+      perMonth: "/ mes", earnUp: "Calcula tus propias cifras",
       earnNote: "Estimaciones del mercado de Benidorm. Los resultados reales dependen de la propiedad, la temporada y la ocupación.",
       priceTitle: "Precios simples y alineados",
-      priceText: "Una comisión clara. Solo ganamos cuando tu alojamiento gana, así que llenar tu calendario a la mejor tarifa es nuestro trabajo, no tu preocupación.",
-      pricePoints: ["Sin comisiones ocultas, nunca", "Transparencia total: informes mensuales, visibilidad de reservas y seguimiento de ingresos"],
+      priceText: "Una comisión clara para cada tipo de vivienda. Solo ganamos cuando tu alojamiento gana, así que llenar tu calendario a la mejor tarifa es nuestro trabajo, no tu preocupación.",
+      pricePoints: ["Apartamentos 20%, villas 24%, alquileres de temporada de varios meses 15%, siempre sobre ingresos netos", "Sin comisiones ocultas, nunca", "Transparencia total: informes mensuales, visibilidad de reservas y seguimiento de ingresos"],
       priceNote: "La comisión se aplica sobre los ingresos netos, tras las comisiones de plataforma. Sin cuota de alta y con un informe transparente cada mes.",
       talk: "Háblanos de tu propiedad",
       doTitle: "Todo, gestionado",
-      doLead: "Todo lo siguiente está incluido en una única comisión de gestión. Sin extras ocultos, sin sorpresas.",
+      doLead: "Todo lo siguiente está incluido en la comisión de gestión. Sin extras ocultos, sin sorpresas.",
       groups: [
         ["Ingresos", [
           ["Precios dinámicos", "Tarifas ajustadas a diario con IA (PriceLabs), según la demanda, los eventos locales y la competencia."],
-          ["Gestión de reservas", "Todas las reservas en Airbnb, Booking.com, VRBO, directo y más de 50 canales. Cero solapamientos."],
-          ["Informes mensuales", "Un PDF detallado: ingresos brutos, IVA, comisiones OTA, comisión y pago neto. El día 5 de cada mes."],
-          ["Portal del propietario", "Calendario, reservas y panel de ingresos en vivo, 24/7 desde cualquier dispositivo."]
+          ["Gestión de reservas", "Las reservas de Airbnb, Booking.com, VRBO y directas en un solo calendario, para que ninguna noche se venda dos veces."],
+          ["Informes mensuales", "Cada mes: ingresos brutos, IVA, comisiones de plataforma, comisión y tu pago neto, línea por línea."]
         ]],
         ["Huéspedes", [
           ["Entrada y salida de huéspedes", "Cerradura inteligente o equipo local, siete días a la semana. Instrucciones de llegada automáticas 24h antes."],
-          ["Soporte 24/7", "Respuesta en menos de una hora en tres idiomas. Consultas fuera de horario asistidas por IA."],
-          ["Gestión de llaves", "Cerraduras inteligentes con códigos que cambian por reserva. Acceso seguro 24/7, sin entrega de llaves."]
+          ["Atención a huéspedes", "Una persona real en Benidorm responde por WhatsApp, a cualquier hora."],
+          ["Gestión de llaves", "Cerradura inteligente, caja de llaves o entrega en persona, según cada vivienda."]
         ]],
         ["La vivienda", [
           ["Limpieza profesional", "Protocolo de nivel hotel tras cada salida. Verificada con fotos antes de cada llegada."],
           ["Lencería y lavandería", "Lavandería profesional en cada rotación. Ropa de cama y toallas de calidad hotelera siempre listas."],
-          ["Mantenimiento y reparaciones", "Red de técnicos locales. Respuesta de emergencia en dos horas, coordinada por Domia."]
+          ["Mantenimiento y reparaciones", "Técnicos locales de confianza. Organizamos la reparación y te mantenemos informado."]
         ]],
         ["Trámites", [
           ["Registro turístico", "Gestionamos la inscripción de tu vivienda en el Registro de Turismo de la Comunitat Valenciana y mostramos su número en todos los anuncios, como exige la ley."],
@@ -543,13 +541,13 @@
 
     calc: {
       title: "Calculadora de ingresos para propietarios | Domia Stays",
-      desc: "Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20%.",
+      desc: "Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20% en apartamentos y el 24% en villas.",
       crumb: "Propietarios",
       h1: "Calculadora de ingresos",
-      lead: "Elige tu tipo de vivienda y mira lo que te deja una reserva en cada canal. Los huéspedes pagan un 10% de IVA en estancias de hasta 30 noches; el 20% de Domia se calcula sobre los ingresos sin IVA, tras las comisiones de plataforma.",
+      lead: "Elige tu tipo de vivienda y mira lo que te deja una reserva en cada canal. Los huéspedes pagan un 10% de IVA en estancias de hasta 30 noches; la comisión de Domia (20% en apartamentos, 24% en villas) se calcula sobre los ingresos sin IVA, tras las comisiones de plataforma.",
       home: "Tipo de vivienda", homes: ["Estudio", "1 dormitorio", "2 dormitorios", "3 dormitorios", "Villa", "Villa con piscina"],
       price: "Precio de la reserva, IVA incluido", channel: "Canal de reserva", direct: "Directo",
-      flowPrice: "Paga el huésped", flowVat: "IVA 10%, para Hacienda", flowFee: "Comisión de {channel} ({pct}%)", flowNet: "Ingresos netos sin IVA", flowDomia: "Domia 20%", flowYou: "Recibes",
+      flowPrice: "Paga el huésped", flowVat: "IVA 10%, para Hacienda", flowFee: "Comisión de {channel} ({pct}%)", flowNet: "Ingresos netos sin IVA", flowDomia: "Domia {pct}%", flowYou: "Recibes",
       split: "A dónde va el dinero", splitYou: "Tú (propietario)", splitDomia: "Domia Stays", splitVat: "IVA",
       byChannel: "Tu pago según el canal",
       year: "Estima tu año", nights: "Noches reservadas al mes", nightsUnit: "noches", rate: "Tarifa media por noche, IVA incluido", rateUnit: "/ noche",

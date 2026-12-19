@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261209b';
+  var ASSET_VERSION = '20261219a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -19,9 +19,10 @@
   // 2026 platform fees, as in Domia's owner calculator: Airbnb host-only fee, Booking.com 15% plus payments, VRBO, card fees on direct
   var CHANNELS = [['Airbnb', 15.5], ['Booking.com', 16.5], ['direct', 3], ['VRBO', 12]];
   // typical Benidorm nightly rate (VAT included), occupancy % and nights per stay, studio to villa with pool, from the same calculator
-  var HOMES = [[95, 65, 5], [115, 65, 5], [140, 65, 5], [185, 65, 6], [240, 60, 7], [320, 60, 7]];
+  // [typical nightly rate, occupancy %, nights per booking, Domia commission %]: villas 24%, apartments 20%
+  var HOMES = [[95, 65, 5, 20], [115, 65, 5, 20], [140, 65, 5, 20], [185, 65, 6, 20], [240, 60, 7, 24], [320, 60, 7, 24]];
 
-  /* "Domia Stays S.L." already ends with a full stop: never print two */
+  /* "Domia Stays Group S.L." already ends with a full stop: never print two */
   function sentence(x) { x = String(x || '').trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
   function siteImg(name, alt, sizes, opts) {
     opts = opts || {};
@@ -465,7 +466,16 @@
 
     s += '<section class="sec navy oend">\n<div class="wrap closing__in">\n<h2 class="h2">' + esc(o.endTitle) + '</h2>\n<div class="closing__side"><p class="lead">' + esc(o.endText) + '</p><p class="btns"><a class="btn btn--gold" href="' + wa(ctx, t.wa.evaluation) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(o.endCta) + '</a><a class="btn btn--ghost" href="' + ctx.href('owner-calculator') + '">' + esc(o.calc) + '</a></p></div>\n</div>\n</section>\n';
 
-    return page(ctx, { title: o.title, desc: o.desc, bodyClass: 'p-owners', bar: ownersBar(ctx, t.wa.evaluation, '.ohero .btns, .oend .btns') }, s);
+    var site = ctx.site;
+    // tells search engines and AI answers what the management service is, where, and from whom
+    var ld = [{
+      '@context': 'https://schema.org', '@type': 'Service', name: o.title.split(' | ')[0], serviceType: 'Holiday rental management',
+      description: o.desc, areaServed: 'Benidorm, Costa Blanca, Spain',
+      provider: { '@type': 'LocalBusiness', name: site.name, legalName: site.registeredName || site.legalName, telephone: String(site.phone).replace(/\s/g, ''), email: site.email,
+        address: { '@type': 'PostalAddress', addressLocality: site.locality, postalCode: site.postalCode, addressRegion: site.region, addressCountry: site.country } }
+    }];
+    if (site.url) { ld[0].url = L.abs(site, ctx.file); ld[0].provider.url = L.abs(site, 'index.html'); }
+    return page(ctx, { title: o.title, desc: o.desc, bodyClass: 'p-owners', jsonld: ld, bar: ownersBar(ctx, t.wa.evaluation, '.ohero .btns, .oend .btns') }, s);
   }
 
   function calculator(ctx) {
@@ -474,20 +484,21 @@
     var st = start(HOMES[2]), price = st.price, nights = st.nights, rate = st.rate;
     function chName(x) { return x[0] === 'direct' ? c.direct : x[0]; }
     function pctTxt(n) { return ctx.lang === 'es' ? String(n).replace('.', ',') : String(n); }
-    // guests pay 10% VAT inside the price; the platform fee is on the full price; Domia's 20% is on what is left without VAT
-    function payout(p, fee) { return (p / 1.1 - p * fee / 100) * 0.8; }
-    var fee0 = CHANNELS[0][1], vat = price / 11, feeAmt = price * fee0 / 100, net = price - vat - feeAmt, domia = net * 0.2, you = net - domia;
+    // guests pay 10% VAT inside the price; the platform fee is on the full price; Domia's commission is on what is left without VAT
+    var com = HOMES[2][3] / 100;
+    function payout(p, fee) { return (p / 1.1 - p * fee / 100) * (1 - com); }
+    var fee0 = CHANNELS[0][1], vat = price / 11, feeAmt = price * fee0 / 100, net = price - vat - feeAmt, domia = net * com, you = net - domia;
     function neg(n) { return Math.round(n) === 0 ? '€0' : '−' + money(n); }
 
     s += '<section class="calc navy">\n<div class="wrap">\n';
     s += '<nav class="crumbs" aria-label="' + (ctx.lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb') + '"><a href="' + ctx.href('owners') + '">' + esc(c.crumb) + '</a><span aria-hidden="true">/</span><span>' + esc(c.h1) + '</span></nav>\n';
     s += '<h1 class="h1">' + esc(c.h1) + '</h1>\n<p class="lead phead__lead">' + esc(c.lead) + '</p>\n';
-    s += '<div class="calc__grid" data-calc data-fee-label="' + esc(c.flowFee) + '">\n';
+    s += '<div class="calc__grid" data-calc data-fee-label="' + esc(c.flowFee) + '" data-domia-label="' + esc(c.flowDomia) + '">\n';
 
     s += '<div class="calc__panel calc__panel--main">\n<div class="calc__inputs">\n';
     s += '<fieldset class="chan"><legend>' + esc(c.home) + '</legend><div class="chan__opts">' + HOMES.map(function (h, i) {
       var v = start(h);
-      return '<label><input type="radio" name="home" value="' + i + '" data-price="' + v.price + '" data-nights="' + v.nights + '" data-rate="' + v.rate + '"' + (i === 2 ? ' checked' : '') + '><span>' + esc(c.homes[i]) + '</span></label>';
+      return '<label><input type="radio" name="home" value="' + i + '" data-price="' + v.price + '" data-nights="' + v.nights + '" data-rate="' + v.rate + '" data-com="' + h[3] + '"' + (i === 2 ? ' checked' : '') + '><span>' + esc(c.homes[i]) + '</span></label>';
     }).join('') + '</div></fieldset>\n';
     s += '<div class="range"><label for="c-price">' + esc(c.price) + '</label><output for="c-price" data-out="price">' + money(price) + '</output><input id="c-price" type="range" min="300" max="4000" step="50" value="' + price + '" data-in="price"></div>\n';
     s += '<fieldset class="chan"><legend>' + esc(c.channel) + '</legend><div class="chan__opts">' + CHANNELS.map(function (x, i) {
@@ -498,14 +509,14 @@
     s += '<li class="flow__minus"><span>' + esc(c.flowVat) + '</span><b data-flow="vat">' + neg(vat) + '</b></li>';
     s += '<li class="flow__minus"><span data-flow="feeLabel">' + esc(fill(c.flowFee, { channel: chName(CHANNELS[0]), pct: pctTxt(fee0) })) + '</span><b data-flow="fee">' + neg(feeAmt) + '</b></li>';
     s += '<li><span>' + esc(c.flowNet) + '</span><b data-flow="net">' + money(net) + '</b></li>';
-    s += '<li class="flow__minus"><span>' + esc(c.flowDomia) + '</span><b data-flow="domia">' + neg(domia) + '</b></li>';
+    s += '<li class="flow__minus"><span data-flow="domiaLabel">' + esc(fill(c.flowDomia, { pct: HOMES[2][3] })) + '</span><b data-flow="domia">' + neg(domia) + '</b></li>';
     s += '<li class="flow__total"><span>' + esc(c.flowYou) + '</span><b data-flow="you" aria-live="polite">' + money(you) + '</b></li></ol>\n';
     s += '<h2 class="calc__h">' + esc(c.split) + '</h2>\n<div class="splitbar" aria-hidden="true"><span class="splitbar__you" data-split="you" style="width:' + (you / price * 100).toFixed(1) + '%"></span><span class="splitbar__domia" data-split="domia" style="width:' + (domia / price * 100).toFixed(1) + '%"></span><span class="splitbar__fee" data-split="fee" style="width:' + (feeAmt / price * 100).toFixed(1) + '%"></span><span class="splitbar__vat" data-split="vat" style="width:' + (vat / price * 100).toFixed(1) + '%"></span></div>\n';
     s += '<ul class="legend"><li class="legend__you">' + esc(c.splitYou) + ' <b data-legend="you">' + money(you) + ' (' + Math.round(you / price * 100) + '%)</b></li><li class="legend__domia">' + esc(c.splitDomia) + ' <b data-legend="domia">' + money(domia) + ' (' + Math.round(domia / price * 100) + '%)</b></li><li class="legend__fee"><span data-legend="feeName">' + esc(chName(CHANNELS[0])) + '</span> <b data-legend="fee">' + money(feeAmt) + ' (' + Math.round(feeAmt / price * 100) + '%)</b></li><li class="legend__vat">' + esc(c.splitVat) + ' <b data-legend="vat">' + money(vat) + ' (' + Math.round(vat / price * 100) + '%)</b></li></ul>\n</div>\n';
 
     s += '<div class="calc__panel">\n<h2 class="calc__h">' + esc(c.byChannel) + '</h2>\n<ul class="chbars">' + CHANNELS.map(function (x, i) {
       var v = payout(price, x[1]);
-      return '<li><span>' + esc(chName(x)) + '</span><div class="chbars__track"><span data-chbar="' + i + '" style="width:' + (v / (price / 1.1 * 0.8) * 100).toFixed(1) + '%"></span></div><b data-chval="' + i + '">' + money(v) + '</b></li>';
+      return '<li><span>' + esc(chName(x)) + '</span><div class="chbars__track"><span data-chbar="' + i + '" style="width:' + (v / (price / 1.1 * (1 - com)) * 100).toFixed(1) + '%"></span></div><b data-chval="' + i + '">' + money(v) + '</b></li>';
     }).join('') + '</ul>\n</div>\n';
 
     s += '<div class="calc__panel">\n<h2 class="calc__h">' + esc(c.year) + '</h2>\n<div class="calc__inputs">\n';

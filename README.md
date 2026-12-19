@@ -1,6 +1,6 @@
 # Domia Stays website
 
-The website of Domia Stays (Domia Stays S.L.): holiday homes in Benidorm, in English and Spanish.
+The website of Domia Stays (Domia Stays Group S.L.): holiday homes in Benidorm, in English and Spanish.
 
 It is a plain static site. No server, no database, no monthly platform. GitHub Pages serves the files in this folder as they are.
 

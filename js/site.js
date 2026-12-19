@@ -299,11 +299,15 @@
     var put = function (sel, text) { var el = $(sel, calc); if (el) el.textContent = text; };
     var wide = function (sel, part) { var el = $(sel, calc); if (el) el.style.width = (Math.max(0, Math.min(1, part)) * 100).toFixed(1) + '%'; };
     var pct = function (part) { return ' (' + Math.round(part * 100) + '%)'; };
-    // 10% VAT is inside the guest price; the platform fee is on the full price; Domia's 20% is on what is left without VAT
-    var payout = function (p, f) { return (p / 1.1 - p * f / 100) * 0.8; };
+    // 10% VAT is inside the guest price; the platform fee is on the full price; Domia's commission (20% apartments, 24% villas) is on what is left without VAT
+    var com = 0.2;
+    var payout = function (p, f) { return (p / 1.1 - p * f / 100) * (1 - com); };
     var renderCalc = function () {
       var ch = radios.filter(function (r) { return r.checked; })[0] || radios[0];
-      var fee = +ch.dataset.fee, price = +priceIn.value, vat = price / 11, feeAmt = price * fee / 100, net = price - vat - feeAmt, domia = net * 0.2, you = net - domia;
+      var home = $('input[name=home]:checked', calc);
+      com = (home ? +home.dataset.com : 20) / 100;
+      var fee = +ch.dataset.fee, price = +priceIn.value, vat = price / 11, feeAmt = price * fee / 100, net = price - vat - feeAmt, domia = net * com, you = net - domia;
+      put('[data-flow=domiaLabel]', calc.dataset.domiaLabel.replace('{pct}', Math.round(com * 100)));
       put('[data-out=price]', euro(price));
       put('[data-flow=price]', euro(price));
       put('[data-flow=vat]', minus(vat));
@@ -320,7 +324,7 @@
       put('[data-legend=vat]', euro(vat) + pct(vat / price));
       radios.forEach(function (r, i) {
         var v = payout(price, +r.dataset.fee);
-        wide('[data-chbar="' + i + '"]', v / (price / 1.1 * 0.8));
+        wide('[data-chbar="' + i + '"]', v / (price / 1.1 * (1 - com)));
         put('[data-chval="' + i + '"]', euro(v));
       });
       put('[data-out=nights]', nightsIn.value);
