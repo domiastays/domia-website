@@ -83,7 +83,7 @@
 
   /* ----- things ease in each time they come on screen (with Reduce Motion they only fade, see site.css) ----- */
   if ('IntersectionObserver' in window) {
-    var revealSel = '.sechead, .split__head, .split__body > *, .cards .card, .deflist > div, .stats > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__media, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details';
+    var revealSel = '.sechead, .split__head, .split__body > *, .cards .card, .deflist > div, .stats > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__media, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details, .earn, .steps li';
     var revealIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         // plays again every time it comes back on screen, scrolling down or up
@@ -129,7 +129,8 @@
         var r = d.sec.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) return;
         var p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
-        d.img.style.transform = 'translate3d(0,' + (p * -0.08 * r.height).toFixed(1) + 'px,0)';
+        // drifts with the scroll and zooms in a little as it reaches the middle of the screen
+        d.img.style.transform = 'translate3d(0,' + (p * -0.08 * r.height).toFixed(1) + 'px,0) scale(' + (1 + 0.06 * (1 - Math.min(1, Math.abs(p)))).toFixed(3) + ')';
       });
     });
     addEventListener('scroll', drift, { passive: true });

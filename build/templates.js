@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261219c';
+  var ASSET_VERSION = '20261219d';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -151,6 +151,8 @@
     s += '<li class="card" data-area="' + esc(home.area) + '" data-guests="' + home.guests + '" data-beds="' + home.bedrooms + '" data-price="' + home.priceFrom + '" data-order="' + opts.index + '">';
     s += '<a class="card__link" href="' + ctx.homeHref(home) + '">';
     s += '<div class="card__media">' + (cover ? homePhoto(home, cover, photoAlt(ctx, home, cover, 0), opts.sizes || '(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 88vw', { small: true, eager: opts.eager }) : '<span class="card__nophoto">' + icon('home') + '</span>');
+    // a second photo that fades in when the pointer rests on the card (decorative: the cover already has the description)
+    if (cover && home.photos[1]) s += homePhoto(home, home.photos[1], '', opts.sizes || '(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 88vw', { small: true, cls: 'card__alt' });
     if (tag) s += '<span class="card__tag">' + esc(tag) + '</span>';
     s += '</div>';
     s += '<div class="card__body"><div class="card__row"><' + (opts.h || 'h3') + ' class="card__name">' + esc(home.name) + '</' + (opts.h || 'h3') + '>' + priceHtml(ctx, home, 'card__price') + '</div>';
