@@ -224,7 +224,7 @@
     var buttons = '<p class="btns"><a class="btn btn--gold" href="' + ctx.href('properties') + '">' + esc(h.browse) + '</a><a class="btn btn--ghost" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.cta) + '</a></p>\n';
 
     var includesList = '<dl class="deflist">' + h.includes.map(function (it) {
-      return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(fill(it[1], { from: site.checkInFrom, until: site.checkInUntil })) + '</dd></div>';
+      return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(fill(it[1], { from: site.checkInFrom })) + '</dd></div>';
     }).join('') + '</dl>';
     var guestLink = '<a class="tlink" href="' + ctx.href('guest-info') + '">' + esc(h.includesMore) + icon('arrow') + '</a>';
 
@@ -361,7 +361,7 @@
     if (am.length) s += '<h2 class="h3">' + esc(p.inside) + '</h2>\n<ul class="amen">' + am.map(function (a) { return '<li>' + icon(a.icon) + esc(a.label) + '</li>'; }).join('') + '</ul>\n';
 
     s += '<h2 class="h3">' + esc(p.know) + '</h2>\n<dl class="know">';
-    s += '<div><dt>' + esc(p.checkIn) + '</dt><dd>' + esc(fill(p.checkInVal, { from: site.checkInFrom, until: site.checkInUntil })) + '</dd></div>';
+    s += '<div><dt>' + esc(p.checkIn) + '</dt><dd>' + esc(fill(p.checkInVal, { from: site.checkInFrom })) + '</dd></div>';
     s += '<div><dt>' + esc(p.checkOut) + '</dt><dd>' + esc(fill(p.checkOutVal, { out: site.checkOutBy })) + '</dd></div>';
     if (home.minNights) s += '<div><dt>' + esc(p.minStay) + '</dt><dd>' + esc(fill(home.minNights === 1 ? p.nights1 : p.nightsN, { n: home.minNights })) + '</dd></div>';
     s += '<div><dt>' + esc(p.rules) + '</dt><dd>' + esc(p.rulesVal) + '</dd></div>';
@@ -582,7 +582,7 @@
 
   function guest(ctx) {
     var t = ctx.t, q = t.guest, site = ctx.site, s = '';
-    var vars = { from: site.checkInFrom, until: site.checkInUntil, out: site.checkOutBy, phone: site.phone, email: site.email };
+    var vars = { from: site.checkInFrom, out: site.checkOutBy, phone: site.phone, email: site.email };
     s += pageHead(ctx, { h1: q.h1, lead: q.lead });
     s += '<section class="sec sec--flush">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(q.everyTitle) + '</h2></div>\n<dl class="deflist split__body">' + q.every.map(function (it) { return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
     s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(q.faqTitle) + '</h2></div>\n<div class="faq split__body">' + q.faq.map(function (it, i) {

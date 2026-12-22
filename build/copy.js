@@ -48,7 +48,7 @@
       homesTitle: "The homes",
       homesAll: "See all {n} homes",
       includes: [
-        ["An easy arrival", "Check-in is from {from} to {until}, by smart lock, lockbox or with one of us at the door. Arriving outside those hours? Tell us and we will do our best to arrange it."],
+        ["An easy arrival", "Check-in is from {from}, by smart lock, lockbox or with one of us at the door. Need to arrive earlier? Tell us and we will do our best to arrange it."],
         ["A home that is ready", "Cleaned to a hotel standard before every arrival, with fresh linen and towels waiting."],
         ["Local help", "A real person in Benidorm answers on WhatsApp."],
         ["Extras on request", "Airport transfers, groceries and experiences, arranged before you land."]
@@ -87,7 +87,7 @@
       about: "About this home",
       inside: "What's inside",
       know: "Good to know",
-      checkIn: "Check-in", checkInVal: "{from} to {until}", checkOut: "Check-out", checkOutVal: "by {out}",
+      checkIn: "Check-in", checkInVal: "from {from}", checkOut: "Check-out", checkOutVal: "by {out}",
       minStay: "Minimum stay", nights1: "{n} night", nightsN: "{n} nights",
       licence: "Tourist licence",
       rules: "House rules", rulesVal: "No parties, and quiet hours as set by the building.",
@@ -260,7 +260,7 @@
       ],
       faqTitle: "Frequently asked",
       faq: [
-        ["What are check-in and check-out times?", "Check-in is between {from} and {until}, and check-out is by {out}. Arriving outside those hours? Message us on WhatsApp and we'll do our best to arrange it."],
+        ["What are check-in and check-out times?", "Check-in is from {from}, and check-out is by {out}. Need to arrive earlier? Message us on WhatsApp and we'll do our best to arrange it."],
         ["How do I collect the keys?", "Most homes have a smart lock or a lockbox with a code we send before arrival; for some we meet you in person. You'll get clear directions and everything you need the day before check-in."],
         ["Is a deposit required?", "A refundable security deposit and ID are required at check-in under Spanish law. The deposit is returned after check-out, once the home is confirmed in good order (usually within a few days)."],
         ["Do you register guests with the police?", "Yes. Spanish law requires guest registration; we handle it digitally before or at arrival, so you're fully compliant with nothing to worry about."],
@@ -409,7 +409,7 @@
       homesTitle: "Los alojamientos",
       homesAll: "Ver los {n} alojamientos",
       includes: [
-        ["Una llegada sencilla", "La entrada es de {from} a {until}, con cerradura inteligente, caja de seguridad o uno de nosotros en la puerta. ¿Llegas fuera de ese horario? Dínoslo y haremos lo posible por organizarlo."],
+        ["Una llegada sencilla", "La entrada es a partir de las {from}, con cerradura inteligente, caja de seguridad o uno de nosotros en la puerta. ¿Necesitas llegar antes? Dínoslo y haremos lo posible por organizarlo."],
         ["Un alojamiento listo", "Limpieza de nivel hotel antes de cada llegada, con ropa de cama y toallas recién puestas."],
         ["Ayuda local", "Una persona real en Benidorm responde por WhatsApp."],
         ["Extras si los pides", "Traslados al aeropuerto, compra y experiencias, organizados antes de que aterrices."]
@@ -448,7 +448,7 @@
       about: "Sobre el alojamiento",
       inside: "Qué incluye",
       know: "Conviene saber",
-      checkIn: "Entrada", checkInVal: "de {from} a {until}", checkOut: "Salida", checkOutVal: "hasta las {out}",
+      checkIn: "Entrada", checkInVal: "desde las {from}", checkOut: "Salida", checkOutVal: "hasta las {out}",
       minStay: "Estancia mínima", nights1: "{n} noche", nightsN: "{n} noches",
       licence: "Licencia turística",
       rules: "Normas", rulesVal: "Sin fiestas y respetando el horario de descanso del edificio.",
@@ -621,7 +621,7 @@
       ],
       faqTitle: "Preguntas frecuentes",
       faq: [
-        ["¿Cuáles son los horarios de entrada y salida?", "La entrada es entre las {from} y las {until}, y la salida hasta las {out}. ¿Llegas fuera de ese horario? Escríbenos por WhatsApp y haremos lo posible por organizarlo."],
+        ["¿Cuáles son los horarios de entrada y salida?", "La entrada es a partir de las {from}, y la salida hasta las {out}. ¿Necesitas llegar antes? Escríbenos por WhatsApp y haremos lo posible por organizarlo."],
         ["¿Cómo recojo las llaves?", "La mayoría de los alojamientos tienen cerradura inteligente o caja de seguridad con un código que enviamos antes de la llegada; en algunos te recibimos en persona. Recibirás instrucciones claras el día antes de la entrada."],
         ["¿Se requiere una fianza?", "Se requiere una fianza reembolsable y un documento de identidad en la entrada, conforme a la ley española. La fianza se devuelve tras la salida, una vez comprobado que el alojamiento queda en buen estado (normalmente en pocos días)."],
         ["¿Registráis a los huéspedes ante la policía?", "Sí. La ley española exige el registro de huéspedes; lo hacemos digitalmente antes o al llegar, para que cumplas la normativa sin preocuparte de nada."],
@@ -770,7 +770,7 @@
       homesTitle: "Locuințele",
       homesAll: "Vezi toate cele {n} locuințe",
       includes: [
-        ["O sosire ușoară", "Check-in între {from} și {until}, cu yală inteligentă, cutie de chei sau cu unul dintre noi la ușă. Ajungi în afara acestui interval? Spune-ne și facem tot posibilul să găsim o soluție."],
+        ["O sosire ușoară", "Check-in de la {from}, cu yală inteligentă, cutie de chei sau cu unul dintre noi la ușă. Vrei să ajungi mai devreme? Spune-ne și facem tot posibilul să găsim o soluție."],
         ["O locuință pregătită", "Curățată la standard de hotel înainte de fiecare sosire, cu lenjerie și prosoape curate."],
         ["Ajutor local", "O persoană reală din Benidorm îți răspunde pe WhatsApp."],
         ["Extra, la cerere", "Transfer de la aeroport, cumpărături și experiențe, organizate înainte să aterizezi."]
@@ -809,7 +809,7 @@
       about: "Despre această locuință",
       inside: "Ce găsești înăuntru",
       know: "Bine de știut",
-      checkIn: "Check-in", checkInVal: "{from} – {until}", checkOut: "Check-out", checkOutVal: "până la {out}",
+      checkIn: "Check-in", checkInVal: "de la {from}", checkOut: "Check-out", checkOutVal: "până la {out}",
       minStay: "Sejur minim", nights1: "{n} noapte", nightsN: "{n} nopți",
       licence: "Licență turistică",
       rules: "Regulile casei", rulesVal: "Fără petreceri, iar orele de liniște sunt cele stabilite de clădire.",
@@ -982,7 +982,7 @@
       ],
       faqTitle: "Întrebări frecvente",
       faq: [
-        ["Care sunt orele de check-in și check-out?", "Check-in între {from} și {until}, iar check-out până la {out}. Ajungi în afara acestui interval? Scrie-ne pe WhatsApp și facem tot posibilul să găsim o soluție."],
+        ["Care sunt orele de check-in și check-out?", "Check-in de la {from}, iar check-out până la {out}. Vrei să ajungi mai devreme? Scrie-ne pe WhatsApp și facem tot posibilul să găsim o soluție."],
         ["Cum primesc cheile?", "Majoritatea locuințelor au yală inteligentă sau cutie de chei cu un cod pe care ți-l trimitem înainte de sosire; la unele te întâmpinăm personal. Primești indicații clare și tot ce îți trebuie cu o zi înainte de check-in."],
         ["Este necesară o garanție?", "Legea spaniolă cere o garanție returnabilă și un act de identitate la check-in. Garanția se returnează după check-out, după ce confirmăm că locuința este în ordine (de obicei în câteva zile)."],
         ["Îi înregistrați pe oaspeți la poliție?", "Da. Legea spaniolă cere înregistrarea oaspeților; ne ocupăm digital de ea înainte sau la sosire, ca totul să fie în regulă fără nicio grijă pentru tine."],

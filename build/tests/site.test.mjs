@@ -231,7 +231,7 @@ await D.click('.faq details:nth-child(3) summary');
 ok('guest info: a question opens when clicked', await D.evaluate(() => document.querySelector('.faq details:nth-child(3)').open) && await D.locator('.faq details:nth-child(3) p').isVisible());
 await D.click('.faq details:nth-child(3) summary');
 ok('guest info: and closes again', !(await D.evaluate(() => document.querySelector('.faq details:nth-child(3)').open)));
-ok('guest info: check-in and check-out times come from the settings', (await D.textContent('.faq')).includes(`between ${site.checkInFrom} and ${site.checkInUntil}`) && (await D.textContent('.faq')).includes(`by ${site.checkOutBy}`));
+ok('guest info: check-in and check-out times come from the settings', (await D.textContent('.faq')).includes(`from ${site.checkInFrom}`) && (await D.textContent('.faq')).includes(`by ${site.checkOutBy}`));
 
 // --- contact form
 await D.goto(BASE + 'contact.html', { waitUntil: 'load' });
