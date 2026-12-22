@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261221a';
+  var ASSET_VERSION = '20261222a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -450,9 +450,7 @@
     s += '<p class="dfig"><b data-countup>' + esc(o.figure) + '</b><span>' + esc(o.figureLabel) + '</span><small>' + esc(o.figureNote) + '</small></p>\n</div>\n</section>\n';
 
     s += '<section class="sec">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.earnTitle) + '</h2></div>\n<div class="split__body">\n';
-    s += '<div class="earn"><div class="earn__row"><p>' + esc(o.earnLong) + '</p><div class="earn__bar earn__bar--low"><span></span></div><p class="earn__val"><b>' + esc(o.earnLongVal) + '</b> ' + esc(o.perMonth) + '</p></div>';
-    s += '<div class="earn__row"><p>' + esc(o.earnDomia) + '</p><div class="earn__bar earn__bar--high"><span></span></div><p class="earn__val"><b>' + esc(o.earnDomiaVal) + '</b> ' + esc(o.perMonth) + '</p></div></div>\n';
-    s += '<p class="earn__up">' + esc(o.earnUp) + '</p>\n<p class="small muted">' + esc(o.earnNote) + '</p>\n<p class="btns"><a class="btn btn--navy" href="' + ctx.href('owner-calculator') + '">' + esc(o.calc) + '</a></p>\n</div>\n</div>\n</section>\n';
+    s += '<p class="lead">' + esc(o.earnNote) + '</p>\n<p class="btns"><a class="btn btn--navy" href="' + ctx.href('owner-calculator') + '">' + esc(o.calc) + '</a></p>\n</div>\n</div>\n</section>\n';
 
     s += '<section class="sec sec--line">\n<div class="wrap cmp">\n';
     s += '<div class="cmp__col"><h2 class="h3">' + esc(o.realityTitle) + '</h2><ul class="ticks ticks--minus">' + o.reality.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="small muted">' + esc(o.realityNote) + '</p></div>\n';
