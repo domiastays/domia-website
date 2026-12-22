@@ -76,6 +76,8 @@ button{cursor:pointer}
 .tlink:hover{text-decoration-thickness:2px}
 .tlink .ic{width:1em;height:1em;color:var(--gold)}
 .pill{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:.12em .8em;font-size:.82rem;font-weight:500;color:var(--navy);background:var(--white)}
+.pill--example{border-color:var(--gold);color:var(--gold-dark,#8A6633)}
+.hhead__example{margin-top:10px;max-width:60ch;font-size:.9rem;color:var(--fg-soft)}
 
 /* ---------- forms ---------- */
 input[type=text],input[type=date],select,textarea{width:100%;min-width:0;min-height:48px;padding:.6em .8em;border:1px solid rgba(15,39,64,.24);border-radius:10px;background:var(--white);color:var(--ink)}

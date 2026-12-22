@@ -17,15 +17,18 @@
       "minNights": 0,
       "tag": {
         "en": "Sea front",
-        "es": "Primera línea"
+        "es": "Primera línea",
+        "ro": "La malul mării"
       },
       "summary": {
         "en": "Front-line views over the golden crescent of Levante.",
-        "es": "Vistas en primera línea sobre la media luna dorada de Levante."
+        "es": "Vistas en primera línea sobre la media luna dorada de Levante.",
+        "ro": "Vedere din prima linie spre golful auriu Levante."
       },
       "description": {
         "en": "A bright, sea-facing apartment on Levante beach, with the bay filling every window and the promenade at your door. Wake to the water, walk to a hundred restaurants, and come home to a calm, elegant space designed for four.",
-        "es": "Un apartamento luminoso frente al mar en la playa de Levante, con la bahía en cada ventana y el paseo a tu puerta. Despierta con el agua, camina hasta cien restaurantes y regresa a un espacio sereno y elegante para cuatro."
+        "es": "Un apartamento luminoso frente al mar en la playa de Levante, con la bahía en cada ventana y el paseo a tu puerta. Despierta con el agua, camina hasta cien restaurantes y regresa a un espacio sereno y elegante para cuatro.",
+        "ro": "Un apartament luminos, cu fața spre mare, pe plaja Levante, cu golful în fiecare fereastră și promenada la ușă. Te trezești cu marea în față, ai o sută de restaurante la câțiva pași și te întorci într-un spațiu calm și elegant, gândit pentru patru persoane."
       },
       "amenities": [
         "sea-view",
@@ -42,7 +45,8 @@
           "h": 1448,
           "alt": {
             "en": "Glazed terrace with rattan seating and a sea view",
-            "es": "Terraza acristalada con sofás de ratán y vistas al mar"
+            "es": "Terraza acristalada con sofás de ratán y vistas al mar",
+            "ro": "Terasă închisă cu mobilier din ratan și vedere la mare"
           }
         },
         {
@@ -51,7 +55,8 @@
           "h": 1448,
           "alt": {
             "en": "Living room with dining table and sofa",
-            "es": "Salón con mesa de comedor y sofá"
+            "es": "Salón con mesa de comedor y sofá",
+            "ro": "Living cu masă și canapea"
           }
         },
         {
@@ -60,7 +65,8 @@
           "h": 1448,
           "alt": {
             "en": "Double bedroom with fresh linen and towels",
-            "es": "Dormitorio doble con ropa de cama y toallas"
+            "es": "Dormitorio doble con ropa de cama y toallas",
+            "ro": "Dormitor dublu cu lenjerie și prosoape curate"
           }
         },
         {
@@ -69,14 +75,16 @@
           "h": 1448,
           "alt": {
             "en": "Fitted kitchen",
-            "es": "Cocina equipada"
+            "es": "Cocina equipada",
+            "ro": "Bucătărie mobilată"
           }
         }
       ],
       "licence": "",
       "bookingUrl": "",
       "airbnbUrl": "",
-      "bookingComUrl": ""
+      "bookingComUrl": "",
+      "example": true
     },
     {
       "id": "casa-poniente",
@@ -94,15 +102,18 @@
       "minNights": 0,
       "tag": {
         "en": "Terrace",
-        "es": "Terraza"
+        "es": "Terraza",
+        "ro": "Terasă"
       },
       "summary": {
         "en": "Sunset-facing living with a wraparound terrace.",
-        "es": "Salón orientado al atardecer con terraza envolvente."
+        "es": "Salón orientado al atardecer con terraza envolvente.",
+        "ro": "Spațiu orientat spre apus, cu terasă de jur împrejur."
       },
       "description": {
         "en": "Space to breathe on the quieter Poniente side. Three bedrooms, a generous living room and a wraparound terrace made for long dinners as the sun drops behind the bay.",
-        "es": "Espacio para respirar en la tranquila zona de Poniente. Tres dormitorios, un amplio salón y una terraza envolvente hecha para largas cenas mientras el sol cae tras la bahía."
+        "es": "Espacio para respirar en la tranquila zona de Poniente. Tres dormitorios, un amplio salón y una terraza envolvente hecha para largas cenas mientras el sol cae tras la bahía.",
+        "ro": "Spațiu de respirat pe partea mai liniștită, Poniente. Trei dormitoare, un living generos și o terasă de jur împrejur, făcută pentru cine lungi în timp ce soarele apune după golf."
       },
       "amenities": [
         "terrace",
@@ -119,7 +130,8 @@
           "h": 1448,
           "alt": {
             "en": "Glazed terrace lounge with a corner sofa and open views",
-            "es": "Terraza acristalada con sofá y vistas despejadas"
+            "es": "Terraza acristalada con sofá y vistas despejadas",
+            "ro": "Terasă închisă cu canapea de colț și priveliște deschisă"
           }
         },
         {
@@ -128,7 +140,8 @@
           "h": 1448,
           "alt": {
             "en": "Open-plan living room with breakfast bar",
-            "es": "Salón abierto con barra de desayuno"
+            "es": "Salón abierto con barra de desayuno",
+            "ro": "Living deschis cu bar"
           }
         },
         {
@@ -137,7 +150,8 @@
           "h": 1448,
           "alt": {
             "en": "Double bedroom",
-            "es": "Dormitorio doble"
+            "es": "Dormitorio doble",
+            "ro": "Dormitor dublu"
           }
         },
         {
@@ -146,14 +160,16 @@
           "h": 1448,
           "alt": {
             "en": "Terrace dining table with a view of the skyline",
-            "es": "Mesa de comedor en la terraza con vistas al skyline"
+            "es": "Mesa de comedor en la terraza con vistas al skyline",
+            "ro": "Masă pe terasă cu vedere spre orizontul orașului"
           }
         }
       ],
       "licence": "",
       "bookingUrl": "",
       "airbnbUrl": "",
-      "bookingComUrl": ""
+      "bookingComUrl": "",
+      "example": true
     },
     {
       "id": "estudio-casco-antiguo",
@@ -171,15 +187,18 @@
       "minNights": 0,
       "tag": {
         "en": "Bolthole",
-        "es": "Refugio"
+        "es": "Refugio",
+        "ro": "Refugiu"
       },
       "summary": {
         "en": "A romantic studio steps from the plaza and tapas.",
-        "es": "Un estudio romántico a pasos de la plaza y las tapas."
+        "es": "Un estudio romántico a pasos de la plaza y las tapas.",
+        "ro": "O garsonieră romantică la câțiva pași de piață și de tapas."
       },
       "description": {
         "en": "A charming studio in the heart of the old town, whitewashed lanes, tapas bars and the Balcón del Mediterráneo all on your doorstep. The perfect bolthole for two.",
-        "es": "Un estudio con encanto en el corazón del casco antiguo: calles encaladas, bares de tapas y el Balcón del Mediterráneo a un paso. El refugio perfecto para dos."
+        "es": "Un estudio con encanto en el corazón del casco antiguo: calles encaladas, bares de tapas y el Balcón del Mediterráneo a un paso. El refugio perfecto para dos.",
+        "ro": "O garsonieră fermecătoare în inima orașului vechi: străduțe albe, baruri de tapas și Balcón del Mediterráneo, toate la ușă. Refugiul perfect pentru doi."
       },
       "amenities": [
         "central",
@@ -195,7 +214,8 @@
           "h": 1200,
           "alt": {
             "en": "Living room with corner sofa and balcony",
-            "es": "Salón con sofá rinconero y balcón"
+            "es": "Salón con sofá rinconero y balcón",
+            "ro": "Living cu canapea de colț și balcon"
           }
         },
         {
@@ -204,7 +224,8 @@
           "h": 1066,
           "alt": {
             "en": "Double bedroom",
-            "es": "Dormitorio doble"
+            "es": "Dormitorio doble",
+            "ro": "Dormitor dublu"
           }
         },
         {
@@ -213,14 +234,16 @@
           "h": 1200,
           "alt": {
             "en": "Wooden fitted kitchen",
-            "es": "Cocina de madera equipada"
+            "es": "Cocina de madera equipada",
+            "ro": "Bucătărie mobilată din lemn"
           }
         }
       ],
       "licence": "",
       "bookingUrl": "",
       "airbnbUrl": "",
-      "bookingComUrl": ""
+      "bookingComUrl": "",
+      "example": true
     },
     {
       "id": "suite-rincon-de-loix",
@@ -238,15 +261,18 @@
       "minNights": 0,
       "tag": {
         "en": "Resort pool",
-        "es": "Piscina resort"
+        "es": "Piscina resort",
+        "ro": "Piscină de complex"
       },
       "summary": {
         "en": "Bright rooms, resort pool, minutes to the sand.",
-        "es": "Habitaciones luminosas, piscina resort, a minutos de la arena."
+        "es": "Habitaciones luminosas, piscina resort, a minutos de la arena.",
+        "ro": "Camere luminoase, piscina complexului, la câteva minute de plajă."
       },
       "description": {
         "en": "Restful and bright, in a resort complex with a large pool and gardens, five minutes on foot to the far, calmer end of Levante beach. Great value for families and groups.",
-        "es": "Tranquilo y luminoso, en un complejo con gran piscina y jardines, a cinco minutos a pie del extremo más sereno de la playa de Levante. Excelente relación calidad-precio para familias y grupos."
+        "es": "Tranquilo y luminoso, en un complejo con gran piscina y jardines, a cinco minutos a pie del extremo más sereno de la playa de Levante. Excelente relación calidad-precio para familias y grupos.",
+        "ro": "Liniștit și luminos, într-un complex cu piscină mare și grădini, la cinci minute de mers pe jos de capătul mai calm al plajei Levante. Un raport foarte bun calitate-preț pentru familii și grupuri."
       },
       "amenities": [
         "pool-shared",
@@ -263,7 +289,8 @@
           "h": 1200,
           "alt": {
             "en": "Living room with sofa and coffee table",
-            "es": "Salón con sofá y mesa de centro"
+            "es": "Salón con sofá y mesa de centro",
+            "ro": "Living cu canapea și măsuță de cafea"
           }
         },
         {
@@ -272,7 +299,8 @@
           "h": 1200,
           "alt": {
             "en": "Kitchen and dining table",
-            "es": "Cocina con mesa de comedor"
+            "es": "Cocina con mesa de comedor",
+            "ro": "Bucătărie și masă"
           }
         },
         {
@@ -281,7 +309,8 @@
           "h": 1200,
           "alt": {
             "en": "Double bedroom",
-            "es": "Dormitorio doble"
+            "es": "Dormitorio doble",
+            "ro": "Dormitor dublu"
           }
         },
         {
@@ -290,14 +319,16 @@
           "h": 1200,
           "alt": {
             "en": "Shared pool and gardens",
-            "es": "Piscina comunitaria y jardines"
+            "es": "Piscina comunitaria y jardines",
+            "ro": "Piscină comună și grădini"
           }
         }
       ],
       "licence": "",
       "bookingUrl": "",
       "airbnbUrl": "",
-      "bookingComUrl": ""
+      "bookingComUrl": "",
+      "example": true
     },
     {
       "id": "atico-sierra-cortina",
@@ -315,15 +346,18 @@
       "minNights": 0,
       "tag": {
         "en": "Penthouse",
-        "es": "Ático"
+        "es": "Ático",
+        "ro": "Penthouse"
       },
       "summary": {
         "en": "Golf-side calm with skyline panoramas.",
-        "es": "Calma junto al golf con panorámicas del skyline."
+        "es": "Calma junto al golf con panorámicas del skyline.",
+        "ro": "Liniște lângă golf, cu panoramă spre oraș."
       },
       "description": {
         "en": "A generous penthouse above the town on the Sierra Cortina hillside, golf, quiet and space, with panoramic views across the Benidorm skyline to the sea. For those who want room to spread out.",
-        "es": "Un amplio ático sobre la ciudad en la ladera de Sierra Cortina: golf, tranquilidad y espacio, con vistas panorámicas del skyline de Benidorm hasta el mar. Para quienes buscan amplitud."
+        "es": "Un amplio ático sobre la ciudad en la ladera de Sierra Cortina: golf, tranquilidad y espacio, con vistas panorámicas del skyline de Benidorm hasta el mar. Para quienes buscan amplitud.",
+        "ro": "Un penthouse generos deasupra orașului, pe dealul Sierra Cortina: golf, liniște și spațiu, cu vedere panoramică peste clădirile din Benidorm până la mare. Pentru cei care vor loc din belșug."
       },
       "amenities": [
         "sea-view",
@@ -340,7 +374,8 @@
           "h": 1450,
           "alt": {
             "en": "Living room with sofa and dining area",
-            "es": "Salón con sofá y zona de comedor"
+            "es": "Salón con sofá y zona de comedor",
+            "ro": "Living cu canapea și zonă de luat masa"
           }
         },
         {
@@ -349,7 +384,8 @@
           "h": 1448,
           "alt": {
             "en": "Double bedroom",
-            "es": "Dormitorio doble"
+            "es": "Dormitorio doble",
+            "ro": "Dormitor dublu"
           }
         },
         {
@@ -358,7 +394,8 @@
           "h": 1450,
           "alt": {
             "en": "Kitchen with dining table",
-            "es": "Cocina con mesa de comedor"
+            "es": "Cocina con mesa de comedor",
+            "ro": "Bucătărie cu masă"
           }
         },
         {
@@ -367,14 +404,16 @@
           "h": 1450,
           "alt": {
             "en": "View from the balcony over the pool",
-            "es": "Vista desde el balcón sobre la piscina"
+            "es": "Vista desde el balcón sobre la piscina",
+            "ro": "Vedere de pe balcon spre piscină"
           }
         }
       ],
       "licence": "",
       "bookingUrl": "",
       "airbnbUrl": "",
-      "bookingComUrl": ""
+      "bookingComUrl": "",
+      "example": true
     },
     {
       "id": "balcon-del-mar",
@@ -392,15 +431,18 @@
       "minNights": 0,
       "tag": {
         "en": "Quiet cove",
-        "es": "Cala tranquila"
+        "es": "Cala tranquila",
+        "ro": "Golf liniștit"
       },
       "summary": {
         "en": "A sheltered cove and a terrace for long dinners.",
-        "es": "Una cala protegida y una terraza para largas cenas."
+        "es": "Una cala protegida y una terraza para largas cenas.",
+        "ro": "Un golf adăpostit și o terasă pentru cine lungi."
       },
       "description": {
         "en": "Just around the headland in Cala de Finestrat, a sheltered cove, calmer water and a terrace built for dinners that run well past sunset. Benidorm's energy is a short drive; the calm is yours.",
-        "es": "A la vuelta del cabo, en la Cala de Finestrat: una cala protegida, aguas más tranquilas y una terraza para cenas que se alargan más allá del atardecer. La energía de Benidorm queda a un paso; la calma es tuya."
+        "es": "A la vuelta del cabo, en la Cala de Finestrat: una cala protegida, aguas más tranquilas y una terraza para cenas que se alargan más allá del atardecer. La energía de Benidorm queda a un paso; la calma es tuya.",
+        "ro": "Imediat după promontoriu, în Cala de Finestrat: un golf adăpostit, apă mai calmă și o terasă făcută pentru cine care țin mult după apus. Energia din Benidorm e la câteva minute cu mașina; liniștea e a ta."
       },
       "amenities": [
         "sea-view",
@@ -417,7 +459,8 @@
           "h": 1448,
           "alt": {
             "en": "Living room with sofa, dining table and balcony",
-            "es": "Salón con sofá, mesa de comedor y balcón"
+            "es": "Salón con sofá, mesa de comedor y balcón",
+            "ro": "Living cu canapea, masă și balcon"
           }
         },
         {
@@ -426,7 +469,8 @@
           "h": 1448,
           "alt": {
             "en": "Double bedroom with balcony door",
-            "es": "Dormitorio doble con salida al balcón"
+            "es": "Dormitorio doble con salida al balcón",
+            "ro": "Dormitor dublu cu ușă spre balcon"
           }
         },
         {
@@ -435,7 +479,8 @@
           "h": 1448,
           "alt": {
             "en": "Kitchen and dining area",
-            "es": "Cocina y zona de comedor"
+            "es": "Cocina y zona de comedor",
+            "ro": "Bucătărie și zonă de luat masa"
           }
         },
         {
@@ -444,14 +489,16 @@
           "h": 1448,
           "alt": {
             "en": "Balcony with table and chairs",
-            "es": "Balcón con mesa y sillas"
+            "es": "Balcón con mesa y sillas",
+            "ro": "Balcon cu masă și scaune"
           }
         }
       ],
       "licence": "",
       "bookingUrl": "",
       "airbnbUrl": "",
-      "bookingComUrl": ""
+      "bookingComUrl": "",
+      "example": true
     }
   ]
 }

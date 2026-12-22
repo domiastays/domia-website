@@ -1,6 +1,6 @@
 # Notes for AI assistants working on this repository
 
-This is the Domia Stays website: a static site, English and Spanish, served by GitHub Pages from `main`.
+This is the Domia Stays website: a static site, English, Spanish and Romanian, served by GitHub Pages from `main`.
 It is **domiastays.es**. **domiastays.com** is a separate Lodgify booking site that is not in this repository; link to it, never copy it.
 Read `README.md` first. The owner is not a developer and manages homes with `admin/index.html`.
 
@@ -11,11 +11,11 @@ Read `README.md` first. The owner is not a developer and manages homes with `adm
 - Generator: `build/lib.js` (helpers, icons, amenity list), `build/copy.js` (all non-listing text, EN and ES), `build/templates.js` (HTML of every page), `build/generate.js` (assembles the files). Plain scripts that attach to `globalThis`, so the same code runs in Node and in the property manager. Keep them free of Node-only or browser-only APIs and of ES module syntax (the manager loads them with `<script>` from `file://`).
 - Rebuild: `node build/cli.mjs`. Commit the generated pages together with the change that caused them.
 - Design: `css/site.css`, behaviour: `js/site.js`. Bump `ASSET_VERSION` in `build/templates.js` when either changes.
-- URLs are stable: `name.html` and `name.es.html`, homes are `properties_<id>.html`. Keep every link relative. The site must work at a domain root, under `/domia-website/`, and opened from disk.
+- URLs are stable: `name.html`, `name.es.html` and `name.ro.html`, homes are `properties_<id>.html`. Keep every link relative. The site must work at a domain root, under `/domia-website/`, and opened from disk.
 
 ## Before you finish a change
 
-Run both tests (`build/tests/README.md`). They cover every link, both languages, phone and desktop, the forms, the calculator and the property manager.
+Run both tests (`build/tests/README.md`). They cover every link, all three languages, phone and desktop, the forms, the calculator and the property manager.
 
 ## Rules that come from the business
 

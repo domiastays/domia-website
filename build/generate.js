@@ -62,7 +62,7 @@
       });
     });
 
-    var alt404 = { en: 'index.html', es: 'index.es.html' };
+    var alt404 = { en: 'index.html', es: 'index.es.html', ro: 'index.ro.html' };
     files['404.html'] = T.notFound(ctxFor('en', '404', '404.html', alt404, ''));
 
     // robots.txt and sitemap.xml
@@ -71,7 +71,7 @@
       robots += '\nSitemap: ' + L.abs(site, 'sitemap.xml') + '\n';
       var urls = [];
       pageKeys.forEach(function (key) { urls.push(function (l) { return L.pageFile(key, l); }); });
-      homes.forEach(function (h) { urls.push(function (l) { return L.homeFile(h.id, l); }); });
+      homes.filter(function (h) { return !h.example; }).forEach(function (h) { urls.push(function (l) { return L.homeFile(h.id, l); }); });
       var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
       urls.forEach(function (fn) {
         L.LANGS.forEach(function (lang) {

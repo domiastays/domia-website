@@ -5,11 +5,17 @@
 (function (g) {
   'use strict';
 
-  var LANGS = ['en', 'es'];
+  var LANGS = ['en', 'es', 'ro'];
 
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Only web links go into an href; anything else (javascript:, data:) is dropped.
+  function webUrl(s) {
+    s = String(s || '').trim();
+    return /^https?:\/\/[^\s]+$/i.test(s) ? s : '';
   }
 
   // Text in a given language, falling back to English, then to any language that has it.
@@ -33,7 +39,7 @@
   }
 
   // Site text changed in the property manager (Texts tab) is kept in content/texts.json as
-  // { "en": { "home.h1": "…" }, "es": { … } }, each key the path of a sentence in build/copy.js.
+  // { "en": { "home.h1": "…" }, "es": { … }, "ro": { … } }, each key the path of a sentence in build/copy.js.
   // applyTexts lays those changes over the built-in text. Only existing sentences can change:
   // unknown paths, empty values and the locked ones (names that link pages and photos) are ignored.
   var TEXT_LOCKED = /^benidorm\.areas\.\d+\.(key|img)$|^benidorm\.pics\.\d+\.0$/;
@@ -59,7 +65,7 @@
     return '€' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
-  // File names. English pages are name.html, Spanish pages are name.es.html (the URLs the site has always used).
+  // File names. English pages are name.html, Spanish name.es.html, Romanian name.ro.html.
   function pageFile(key, lang) { return key + (lang === 'en' ? '' : '.' + lang) + '.html'; }
   function homeFile(id, lang) { return 'properties_' + id + (lang === 'en' ? '' : '.' + lang) + '.html'; }
 
@@ -136,41 +142,41 @@
 
   /* ---------- amenities the Property Manager offers as tick boxes ---------- */
   var AMENITIES = [
-    { key: 'sea-view', icon: 'wave', en: 'Sea view', es: 'Vistas al mar' },
-    { key: 'beachfront', icon: 'beach', en: 'Beachfront', es: 'Primera línea de playa' },
-    { key: 'beach-5min', icon: 'beach', en: '5 min to the beach', es: 'A 5 min de la playa' },
-    { key: 'terrace', icon: 'sun', en: 'Private terrace', es: 'Terraza privada' },
-    { key: 'balcony', icon: 'balcony', en: 'Balcony', es: 'Balcón' },
-    { key: 'pool-shared', icon: 'pool', en: 'Shared pool', es: 'Piscina comunitaria' },
-    { key: 'pool-private', icon: 'pool', en: 'Private pool', es: 'Piscina privada' },
-    { key: 'garden', icon: 'leaf', en: 'Garden', es: 'Jardín' },
-    { key: 'wifi', icon: 'wifi', en: 'Fast Wi-Fi', es: 'Wi-Fi rápido' },
-    { key: 'ac', icon: 'snow', en: 'Air conditioning', es: 'Aire acondicionado' },
-    { key: 'heating', icon: 'flame', en: 'Heating', es: 'Calefacción' },
-    { key: 'lift', icon: 'lift', en: 'Lift', es: 'Ascensor' },
-    { key: 'parking', icon: 'parking', en: 'Parking', es: 'Parking' },
-    { key: 'kitchen', icon: 'kitchen', en: 'Full kitchen', es: 'Cocina equipada' },
-    { key: 'coffee', icon: 'coffee', en: 'Coffee machine', es: 'Cafetera' },
-    { key: 'washer', icon: 'washer', en: 'Washing machine', es: 'Lavadora' },
-    { key: 'dishwasher', icon: 'washer', en: 'Dishwasher', es: 'Lavavajillas' },
-    { key: 'tv', icon: 'tv', en: 'Smart TV', es: 'Smart TV' },
-    { key: 'workspace', icon: 'desk', en: 'Desk to work at', es: 'Zona de trabajo' },
-    { key: 'self-checkin', icon: 'key', en: 'Self check-in', es: 'Llegada autónoma' },
-    { key: 'central', icon: 'pin', en: 'Central location', es: 'Ubicación céntrica' },
-    { key: 'family', icon: 'cot', en: 'Cot and high chair', es: 'Cuna y trona' },
-    { key: 'pets', icon: 'paw', en: 'Pets welcome', es: 'Admite mascotas' },
-    { key: 'gym', icon: 'gym', en: 'Gym', es: 'Gimnasio' },
-    { key: 'step-free', icon: 'check', en: 'Step-free access', es: 'Acceso sin escalones' }
+    { key: 'sea-view', icon: 'wave', en: 'Sea view', es: 'Vistas al mar', ro: 'Vedere la mare' },
+    { key: 'beachfront', icon: 'beach', en: 'Beachfront', es: 'Primera línea de playa', ro: 'Pe malul mării' },
+    { key: 'beach-5min', icon: 'beach', en: '5 min to the beach', es: 'A 5 min de la playa', ro: 'La 5 min de plajă' },
+    { key: 'terrace', icon: 'sun', en: 'Private terrace', es: 'Terraza privada', ro: 'Terasă privată' },
+    { key: 'balcony', icon: 'balcony', en: 'Balcony', es: 'Balcón', ro: 'Balcon' },
+    { key: 'pool-shared', icon: 'pool', en: 'Shared pool', es: 'Piscina comunitaria', ro: 'Piscină comună' },
+    { key: 'pool-private', icon: 'pool', en: 'Private pool', es: 'Piscina privada', ro: 'Piscină privată' },
+    { key: 'garden', icon: 'leaf', en: 'Garden', es: 'Jardín', ro: 'Grădină' },
+    { key: 'wifi', icon: 'wifi', en: 'Fast Wi-Fi', es: 'Wi-Fi rápido', ro: 'Wi-Fi rapid' },
+    { key: 'ac', icon: 'snow', en: 'Air conditioning', es: 'Aire acondicionado', ro: 'Aer condiționat' },
+    { key: 'heating', icon: 'flame', en: 'Heating', es: 'Calefacción', ro: 'Încălzire' },
+    { key: 'lift', icon: 'lift', en: 'Lift', es: 'Ascensor', ro: 'Lift' },
+    { key: 'parking', icon: 'parking', en: 'Parking', es: 'Parking', ro: 'Parcare' },
+    { key: 'kitchen', icon: 'kitchen', en: 'Full kitchen', es: 'Cocina equipada', ro: 'Bucătărie complet utilată' },
+    { key: 'coffee', icon: 'coffee', en: 'Coffee machine', es: 'Cafetera', ro: 'Espressor' },
+    { key: 'washer', icon: 'washer', en: 'Washing machine', es: 'Lavadora', ro: 'Mașină de spălat' },
+    { key: 'dishwasher', icon: 'washer', en: 'Dishwasher', es: 'Lavavajillas', ro: 'Mașină de spălat vase' },
+    { key: 'tv', icon: 'tv', en: 'Smart TV', es: 'Smart TV', ro: 'Smart TV' },
+    { key: 'workspace', icon: 'desk', en: 'Desk to work at', es: 'Zona de trabajo', ro: 'Birou de lucru' },
+    { key: 'self-checkin', icon: 'key', en: 'Self check-in', es: 'Llegada autónoma', ro: 'Check-in independent' },
+    { key: 'central', icon: 'pin', en: 'Central location', es: 'Ubicación céntrica', ro: 'Locație centrală' },
+    { key: 'family', icon: 'cot', en: 'Cot and high chair', es: 'Cuna y trona', ro: 'Pătuț și scaun de masă' },
+    { key: 'pets', icon: 'paw', en: 'Pets welcome', es: 'Admite mascotas', ro: 'Animale acceptate' },
+    { key: 'gym', icon: 'gym', en: 'Gym', es: 'Gimnasio', ro: 'Sală de fitness' },
+    { key: 'step-free', icon: 'check', en: 'Step-free access', es: 'Acceso sin escalones', ro: 'Acces fără trepte' }
   ];
   var AMENITY_BY_KEY = {};
   AMENITIES.forEach(function (a) { AMENITY_BY_KEY[a.key] = a; });
 
   var HOME_TYPES = [
-    { key: 'apartment', en: 'Apartment', es: 'Apartamento' },
-    { key: 'studio', en: 'Studio', es: 'Estudio' },
-    { key: 'penthouse', en: 'Penthouse', es: 'Ático' },
-    { key: 'house', en: 'House', es: 'Casa' },
-    { key: 'villa', en: 'Villa', es: 'Villa' }
+    { key: 'apartment', en: 'Apartment', es: 'Apartamento', ro: 'Apartament' },
+    { key: 'studio', en: 'Studio', es: 'Estudio', ro: 'Garsonieră' },
+    { key: 'penthouse', en: 'Penthouse', es: 'Ático', ro: 'Penthouse' },
+    { key: 'house', en: 'House', es: 'Casa', ro: 'Casă' },
+    { key: 'villa', en: 'Villa', es: 'Villa', ro: 'Vilă' }
   ];
 
   // The amenities of a home as [{icon, label}] in one language.
@@ -228,7 +234,7 @@
     pageFile: pageFile, homeFile: homeFile, photoSmall: photoSmall, photoPath: photoPath,
     waLink: waLink, telLink: telLink, mapsLink: mapsLink, abs: abs, icon: icon,
     AMENITIES: AMENITIES, AMENITY_BY_KEY: AMENITY_BY_KEY, HOME_TYPES: HOME_TYPES,
-    amenityList: amenityList, cleanHome: cleanHome, checkHome: checkHome
+    amenityList: amenityList, cleanHome: cleanHome, webUrl: webUrl, checkHome: checkHome
   };
   g.DomiaLib = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

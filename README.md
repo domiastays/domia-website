@@ -1,6 +1,6 @@
 # Domia Stays website
 
-The website of Domia Stays (Domia Stays Group S.L.): holiday homes in Benidorm, in English and Spanish.
+The website of Domia Stays (Domia Stays Group S.L.): holiday homes in Benidorm, in English, Spanish and Romanian.
 
 It is a plain static site. No server, no database, no monthly platform. GitHub Pages serves the files in this folder as they are.
 
@@ -23,7 +23,7 @@ It is a plain static site. No server, no database, no monthly platform. GitHub P
 1. Open the file `admin/index.html` from this folder in **Google Chrome** or **Edge** on a computer. Double-clicking it is enough.
 2. Click **Open the website folder** and choose this folder (`domia-website`). Allow Chrome to edit it.
 3. Add or edit a home: name, area, price, photos, description, what's inside, licence number.
-4. Click **Save**. The manager resizes the photos and rewrites every page in both languages.
+4. Click **Save**. The manager resizes the photos and rewrites every page in all three languages.
 5. Publish (next section).
 
 Nothing goes online until you publish, so you can experiment freely.
@@ -32,7 +32,8 @@ Nothing goes online until you publish, so you can experiment freely.
 - **Delete** removes the home and its photos for good.
 - The order of the list is the order on the site. The first six "show on the home page" homes appear on the home page.
 - A home's web address is made from its name when you first save it and never changes after that, so links you have shared keep working.
-- Leave the Spanish text empty and the Spanish pages show the English text.
+- Leave the Spanish or Romanian text empty and those pages show the English text.
+- **Real home or example?** Sample homes are set to *Example*: they show an "Example" label and Google is told not to list them. Set a real home to *Real home*.
 
 ## The manager as an app
 
@@ -70,7 +71,7 @@ Source: [GitHub's guide to custom domains](https://docs.github.com/en/pages/conf
 
 ```
 index.html, properties.html, …      the pages (generated, do not edit by hand)
-properties_<home>.html              one page per home, plus .es.html for Spanish
+properties_<home>.html              one page per home, plus .es.html (Spanish) and .ro.html (Romanian)
 content/properties.json             every home: text, price, photos, licence
 content/site.json                   phone, email, web address, check-in times, company details
 content/reviews.json                guest reviews
@@ -90,5 +91,5 @@ The pages are generated from `content/` by the code in `build/`. Editing a gener
 - Rebuild from a terminal: `node build/cli.mjs` (Node 18+, no dependencies).
 - The generator is plain JavaScript that runs both in Node and in the browser. The manager loads the same four files with `<script>` tags.
 - Tests: `build/tests/README.md`.
-- English pages are `name.html`, Spanish pages are `name.es.html`. All links are relative, so the site works at a domain root, under `/domia-website/` and straight from the folder.
+- English pages are `name.html`, Spanish pages are `name.es.html`, Romanian pages are `name.ro.html`. All links are relative, so the site works at a domain root, under `/domia-website/` and straight from the folder.
 - Bump `ASSET_VERSION` in `build/templates.js` when `css/site.css` or `js/site.js` change.

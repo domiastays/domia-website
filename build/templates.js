@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261219f';
+  var ASSET_VERSION = '20261221a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -22,6 +22,13 @@
   // [typical nightly rate, occupancy %, nights per booking, Domia commission %]: villas 24%, apartments 20%
   var HOMES = [[95, 65, 5, 20], [115, 65, 5, 20], [140, 65, 5, 20], [185, 65, 6, 20], [240, 60, 7, 24], [320, 60, 7, 24]];
 
+  // what changes with the language besides the words in build/copy.js
+  var LOC = {
+    en: { og: 'en_GB', date: 'en-GB', country: 'Spain', crumbs: 'Breadcrumb', comma: false },
+    es: { og: 'es_ES', date: 'es-ES', country: 'España', crumbs: 'Ruta de navegación', comma: true },
+    ro: { og: 'ro_RO', date: 'ro-RO', country: 'Spania', crumbs: 'Fir de navigare', comma: true }
+  };
+  function loc(ctx) { return LOC[ctx.lang] || LOC.en; }
   /* "Domia Stays Group S.L." already ends with a full stop: never print two */
   function sentence(x) { x = String(x || '').trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
   function siteImg(name, alt, sizes, opts) {
@@ -73,7 +80,7 @@
     }
     s += '<meta property="og:type" content="website">\n<meta property="og:site_name" content="' + esc(site.name) + '">\n';
     s += '<meta property="og:title" content="' + esc(o.title) + '">\n<meta property="og:description" content="' + esc(o.desc || '') + '">\n';
-    s += '<meta property="og:locale" content="' + (ctx.lang === 'es' ? 'es_ES' : 'en_GB') + '">\n';
+    s += '<meta property="og:locale" content="' + loc(ctx).og + '">\n';
     if (canonical) s += '<meta property="og:url" content="' + esc(canonical) + '">\n';
     s += '<meta property="og:image" content="' + esc(L.abs(site, ogImage) || ogImage) + '">\n<meta name="twitter:card" content="summary_large_image">\n';
     s += '<meta name="theme-color" content="#0F2740">\n';
@@ -122,9 +129,9 @@
     s += '<div class="ftr__col ftr__contact"><h2>' + esc(t.footer.contact) + '</h2><ul>';
     s += '<li><a href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(site.phone) + '</a></li>';
     s += '<li><a href="mailto:' + esc(site.email) + '">' + icon('mail') + esc(site.email) + '</a></li>';
-    s += '<li><span>' + icon('pin') + esc(site.locality + ', ' + site.postalCode + ', ' + (ctx.lang === 'es' ? 'España' : 'Spain')) + '</span></li>';
+    s += '<li><span>' + icon('pin') + esc(site.locality + ', ' + site.postalCode + ', ' + loc(ctx).country) + '</span></li>';
     [['instagram', 'Instagram'], ['facebook', 'Facebook']].forEach(function (x) {
-      if (site[x[0]]) s += '<li><a href="' + esc(site[x[0]]) + '" target="_blank" rel="noopener">' + icon('external') + x[1] + '</a></li>';
+      if (L.webUrl(site[x[0]])) s += '<li><a href="' + esc(L.webUrl(site[x[0]])) + '" target="_blank" rel="noopener">' + icon('external') + x[1] + '</a></li>';
     });
     s += '</ul></div>\n</div>\n';
     s += '<div class="ftr__bar"><span>© ' + ctx.year + ' ' + esc(sentence(site.legalName)) + ' ' + esc(t.footer.rights) + '.</span><span class="ftr__legal"><a href="' + ctx.href('legal') + '">' + esc(t.footer.legal) + '</a><a href="' + ctx.href('privacy') + '">' + esc(t.footer.privacy) + '</a></span><span class="ftr__tag">' + esc(site.tagline) + '</span></div>\n';
@@ -147,7 +154,7 @@
   function card(ctx, home, opts) {
     opts = opts || {};
     var cover = home.photos[0], s = '';
-    var tag = tx(home.tag, ctx.lang);
+    var tag = home.example ? ctx.t.homes.exampleTag : tx(home.tag, ctx.lang);
     s += '<li class="card" data-area="' + esc(home.area) + '" data-guests="' + home.guests + '" data-beds="' + home.bedrooms + '" data-price="' + home.priceFrom + '" data-order="' + opts.index + '">';
     s += '<a class="card__link" href="' + ctx.homeHref(home) + '">';
     s += '<div class="card__media">' + (cover ? homePhoto(home, cover, photoAlt(ctx, home, cover, 0), opts.sizes || '(min-width: 1000px) 30vw, (min-width: 640px) 46vw, 88vw', { small: true, eager: opts.eager }) : '<span class="card__nophoto">' + icon('home') + '</span>');
@@ -185,7 +192,7 @@
 
   function pageHead(ctx, o) {
     var s = '<section class="phead' + (o.navy ? ' navy' : '') + '">\n<div class="wrap">\n';
-    if (o.crumb) s += '<nav class="crumbs" aria-label="' + (ctx.lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb') + '"><a href="' + o.crumb.href + '">' + esc(o.crumb.label) + '</a><span aria-hidden="true">/</span><span>' + esc(o.crumbHere) + '</span></nav>\n';
+    if (o.crumb) s += '<nav class="crumbs" aria-label="' + loc(ctx).crumbs + '"><a href="' + o.crumb.href + '">' + esc(o.crumb.label) + '</a><span aria-hidden="true">/</span><span>' + esc(o.crumbHere) + '</span></nav>\n';
     s += '<h1 class="h1">' + esc(o.h1) + '</h1>\n' + (o.lead ? '<p class="lead phead__lead">' + esc(o.lead) + '</p>\n' : '') + (o.extra || '') + '</div>\n</section>\n';
     return s;
   }
@@ -307,7 +314,7 @@
     }
     s += '</div>\n</section>\n' + closing(ctx);
     var ld = [];
-    if (ctx.site.url && homes.length) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: homes.map(function (x, i) { return { '@type': 'ListItem', position: i + 1, name: x.name, url: L.abs(ctx.site, L.homeFile(x.id, ctx.lang)) }; }) });
+    if (ctx.site.url && homes.some(function (x) { return !x.example; })) ld.push({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: homes.filter(function (x) { return !x.example; }).map(function (x, i) { return { '@type': 'ListItem', position: i + 1, name: x.name, url: L.abs(ctx.site, L.homeFile(x.id, ctx.lang)) }; }) });
     return page(ctx, { title: c.title, desc: c.desc, bodyClass: 'p-homes', jsonld: ld }, s);
   }
 
@@ -316,13 +323,13 @@
   function homePage(ctx, home) {
     var t = ctx.t, p = t.homePage, site = ctx.site, s = '';
     var n = home.photos.length, shown = Math.min(n, 5);
-    var summary = tx(home.summary, ctx.lang), desc = tx(home.description, ctx.lang), tag = tx(home.tag, ctx.lang);
+    var summary = tx(home.summary, ctx.lang), desc = tx(home.description, ctx.lang), tag = home.example ? t.homes.exampleTag : tx(home.tag, ctx.lang);
     var where = [home.area, home.town].filter(Boolean).join(', ');
     var waText = fill(t.wa.home, { name: home.name, area: home.area });
 
     s += '<section class="hhead">\n<div class="wrap">\n';
-    s += '<nav class="crumbs" aria-label="' + (ctx.lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb') + '"><a href="' + ctx.href('properties') + '">' + esc(p.crumb) + '</a><span aria-hidden="true">/</span><span>' + esc(home.name) + '</span></nav>\n';
-    s += '<div class="hhead__row"><div><h1 class="h1">' + esc(home.name) + '</h1><p class="hhead__where">' + icon('pin') + esc(where) + (tag ? '<span class="pill">' + esc(tag) + '</span>' : '') + '</p></div></div>\n';
+    s += '<nav class="crumbs" aria-label="' + loc(ctx).crumbs + '"><a href="' + ctx.href('properties') + '">' + esc(p.crumb) + '</a><span aria-hidden="true">/</span><span>' + esc(home.name) + '</span></nav>\n';
+    s += '<div class="hhead__row"><div><h1 class="h1">' + esc(home.name) + '</h1><p class="hhead__where">' + icon('pin') + esc(where) + (tag ? '<span class="pill' + (home.example ? ' pill--example' : '') + '">' + esc(tag) + '</span>' : '') + '</p>' + (home.example ? '<p class="hhead__example">' + esc(p.example) + '</p>' : '') + '</div></div>\n';
     if (n) {
       s += '<div class="gal gal--' + shown + '" data-gallery aria-label="' + esc(fill(p.photos, { name: home.name })) + '">\n<div class="gal__track" data-gal-track>\n';
       home.photos.forEach(function (ph, i) {
@@ -370,8 +377,8 @@
 
     // enquiry card
     s += '<aside class="enq" id="enquire" aria-label="' + esc(p.enquire) + '">\n' + priceHtml(ctx, home, 'enq__price') + '\n';
-    if (home.bookingUrl) s += '<a class="btn btn--gold btn--block" href="' + esc(home.bookingUrl) + '" target="_blank" rel="noopener">' + esc(p.book) + icon('external') + '</a>\n<p class="enq__or">' + esc(p.orAsk) + '</p>\n';
-    s += '<form class="enq__form" action="' + esc(L.waLink(site, '')) + '" method="get" target="_blank" data-enquiry data-wa="' + esc(L.waLink(site, '')) + '" data-msg="' + esc(fill(p.msg, { name: home.name, area: home.area })) + '" data-msg-dates="' + esc(p.msgDates) + '" data-msg-guests="' + esc(p.msgGuests) + '" data-msg-end="' + esc(p.msgEnd) + '" data-error="' + esc(p.dateError) + '" data-locale="' + (ctx.lang === 'es' ? 'es-ES' : 'en-GB') + '">\n';
+    if (L.webUrl(home.bookingUrl)) s += '<a class="btn btn--gold btn--block" href="' + esc(L.webUrl(home.bookingUrl)) + '" target="_blank" rel="noopener">' + esc(p.book) + icon('external') + '</a>\n<p class="enq__or">' + esc(p.orAsk) + '</p>\n';
+    s += '<form class="enq__form" action="' + esc(L.waLink(site, '')) + '" method="get" target="_blank" data-enquiry data-wa="' + esc(L.waLink(site, '')) + '" data-msg="' + esc(fill(p.msg, { name: home.name, area: home.area })) + '" data-msg-dates="' + esc(p.msgDates) + '" data-msg-guests="' + esc(p.msgGuests) + '" data-msg-end="' + esc(p.msgEnd) + '" data-error="' + esc(p.dateError) + '" data-locale="' + loc(ctx).date + '">\n';
     s += '<input type="hidden" name="text" value="' + esc(waText) + '">\n';
     s += '<div class="enq__dates"><label><span>' + esc(p.arrive) + '</span><input type="date" name="in" data-skip></label><label><span>' + esc(p.depart) + '</span><input type="date" name="out" data-skip></label></div>\n';
     s += '<label><span>' + esc(p.guests) + '</span><select name="guests" data-skip>';
@@ -381,8 +388,8 @@
     s += '<p class="enq__note">' + esc(p.note) + ' ' + privacyLine(ctx) + '</p>\n<p class="enq__note">' + esc(p.rate) + '</p>\n';
     s += '<ul class="enq__alt">';
     s += '<li><a href="mailto:' + esc(site.email) + '?subject=' + encodeURIComponent(fill(p.emailSubject, { name: home.name })) + '">' + esc(p.email) + '</a></li>';
-    if (home.airbnbUrl) s += '<li><a href="' + esc(home.airbnbUrl) + '" target="_blank" rel="noopener">' + esc(p.onAirbnb) + icon('external') + '</a></li>';
-    if (home.bookingComUrl) s += '<li><a href="' + esc(home.bookingComUrl) + '" target="_blank" rel="noopener">' + esc(p.onBooking) + icon('external') + '</a></li>';
+    if (L.webUrl(home.airbnbUrl)) s += '<li><a href="' + esc(L.webUrl(home.airbnbUrl)) + '" target="_blank" rel="noopener">' + esc(p.onAirbnb) + icon('external') + '</a></li>';
+    if (L.webUrl(home.bookingComUrl)) s += '<li><a href="' + esc(L.webUrl(home.bookingComUrl)) + '" target="_blank" rel="noopener">' + esc(p.onBooking) + icon('external') + '</a></li>';
     s += '</ul>\n</aside>\n</div>\n</section>\n';
 
     var others = ctx.homes.filter(function (x) { return x.id !== home.id; });
@@ -425,7 +432,8 @@
         { '@type': 'ListItem', position: 2, name: home.name, item: L.abs(site, L.homeFile(home.id, ctx.lang)) }] });
     }
     var cover = home.photos[0];
-    return page(ctx, { title: title, desc: metaDesc.slice(0, 300), bodyClass: 'p-home-detail', jsonld: ld, bar: bar,
+    // an example home is kept out of Google and out of the structured data until it is a real listing
+    return page(ctx, { title: title, desc: metaDesc.slice(0, 300), bodyClass: 'p-home-detail', jsonld: home.example ? [] : ld, noindex: !!home.example, bar: bar,
       image: cover ? L.photoPath(home, cover) : null,
       preloadImage: cover ? { src: L.photoPath(home, cover), srcset: L.photoPath(home, cover, true) + ' ' + Math.min(800, cover.w || 800) + 'w, ' + L.photoPath(home, cover) + ' ' + (cover.w || 1600) + 'w', sizes: '(min-width: 900px) 56vw, 88vw' } : null }, s);
   }
@@ -485,7 +493,7 @@
     function start(h) { return { price: Math.round(h[0] * h[2] / 50) * 50, nights: Math.round(h[1] / 100 * 30.4), rate: h[0] }; }
     var st = start(HOMES[2]), price = st.price, nights = st.nights, rate = st.rate;
     function chName(x) { return x[0] === 'direct' ? c.direct : x[0]; }
-    function pctTxt(n) { return ctx.lang === 'es' ? String(n).replace('.', ',') : String(n); }
+    function pctTxt(n) { return loc(ctx).comma ? String(n).replace('.', ',') : String(n); }
     // guests pay 10% VAT inside the price; the platform fee is on the full price; Domia's commission is on what is left without VAT
     var com = HOMES[2][3] / 100;
     function payout(p, fee) { return (p / 1.1 - p * fee / 100) * (1 - com); }
@@ -493,7 +501,7 @@
     function neg(n) { return Math.round(n) === 0 ? '€0' : '−' + money(n); }
 
     s += '<section class="calc navy">\n<div class="wrap">\n';
-    s += '<nav class="crumbs" aria-label="' + (ctx.lang === 'es' ? 'Ruta de navegación' : 'Breadcrumb') + '"><a href="' + ctx.href('owners') + '">' + esc(c.crumb) + '</a><span aria-hidden="true">/</span><span>' + esc(c.h1) + '</span></nav>\n';
+    s += '<nav class="crumbs" aria-label="' + loc(ctx).crumbs + '"><a href="' + ctx.href('owners') + '">' + esc(c.crumb) + '</a><span aria-hidden="true">/</span><span>' + esc(c.h1) + '</span></nav>\n';
     s += '<h1 class="h1">' + esc(c.h1) + '</h1>\n<p class="lead phead__lead">' + esc(c.lead) + '</p>\n';
     s += '<div class="calc__grid" data-calc data-fee-label="' + esc(c.flowFee) + '" data-domia-label="' + esc(c.flowDomia) + '">\n';
 
@@ -597,7 +605,7 @@
     s += '<li><a href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + '<span><small>' + esc(c.waLabel) + '</small><b>' + esc(site.phone) + '</b></span></a></li>';
     s += '<li><a href="mailto:' + esc(site.email) + '">' + icon('mail') + '<span><small>' + esc(c.emailLabel) + '</small><b>' + esc(site.email) + '</b></span></a></li>';
     s += '<li><a href="' + esc(L.telLink(site)) + '">' + icon('phone') + '<span><small>' + esc(c.phoneLabel) + '</small><b>' + esc(site.phone) + '</b></span></a></li>';
-    s += '<li><div>' + icon('pin') + '<span><small>' + esc(c.based) + '</small><b>' + esc(site.locality + ', ' + site.postalCode + ', ' + (ctx.lang === 'es' ? 'España' : 'Spain')) + '</b></span></div></li>';
+    s += '<li><div>' + icon('pin') + '<span><small>' + esc(c.based) + '</small><b>' + esc(site.locality + ', ' + site.postalCode + ', ' + loc(ctx).country) + '</b></span></div></li>';
     s += '</ul>\n<p class="contact__owner">' + esc(c.owner) + ' <a class="tlink" href="' + ctx.href('owners') + '">' + esc(c.ownerLink) + icon('arrow') + '</a></p>\n</div>\n';
     s += '<form class="form" action="' + esc(L.waLink(site, '')) + '" method="get" target="_blank" data-contact data-wa="' + esc(L.waLink(site, '')) + '" data-email="' + esc(site.email) + '" data-subject="' + esc(c.subject) + '" data-intro="' + esc(c.msgIntro) + '" data-l-name="' + esc(c.msgName) + '" data-l-dates="' + esc(c.msgDates) + '" data-l-guests="' + esc(c.msgGuests) + '" data-l-looking="' + esc(c.msgLooking) + '">\n<h2 class="h3">' + esc(c.formTitle) + '</h2>\n';
     s += '<input type="hidden" name="text" value="' + esc(c.msgIntro) + '">\n';
@@ -623,7 +631,7 @@
     var name = (site.registeredName || site.legalName) + (forming ? ' (' + l.inFormation + ')' : '');
     var rows = [[f.company, esc(name)], [f.trade, esc(site.name)]];
     if (site.taxId) rows.push([f.taxId, esc(site.taxId) + (forming ? ' (' + esc(l.provisional) + ')' : '')]);
-    if (site.registeredAddress) rows.push([f.address, esc(site.registeredAddress) + ', ' + (ctx.lang === 'es' ? 'España' : 'Spain')]);
+    if (site.registeredAddress) rows.push([f.address, esc(site.registeredAddress) + ', ' + loc(ctx).country]);
     rows.push([f.email, '<a href="mailto:' + esc(site.email) + '">' + esc(site.email) + '</a>']);
     rows.push([f.phone, '<a href="' + esc(L.telLink(site)) + '">' + esc(site.phone) + '</a>']);
     rows.push([f.registry, forming ? esc(l.registryPending) : esc(site.registryDetails)]);

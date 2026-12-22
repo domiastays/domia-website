@@ -164,7 +164,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   var e = L.esc;
   var view = $('#view');
 
-  var state = { root: null, site: null, homes: [], reviews: [], texts: { en: {}, es: {} }, textsFile: false, textGroup: 'home', textFind: '', dirty: false, tab: 'homes', editing: null, draft: null, removedIds: [], urls: {}, errors: {} };
+  var state = { root: null, site: null, homes: [], reviews: [], texts: { en: {}, es: {}, ro: {} }, textsFile: false, textGroup: 'home', textFind: '', dirty: false, tab: 'homes', editing: null, draft: null, removedIds: [], urls: {}, errors: {} };
 
   /* ---------------- small helpers ---------------- */
   function toast(msg, bad) {
@@ -246,8 +246,8 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     var r = { reviews: [] };
     try { r = JSON.parse(await fs.readText('content/reviews.json')); } catch (x) { /* optional */ }
     state.reviews = r.reviews || [];
-    state.texts = { en: {}, es: {} }; state.textsFile = false;
-    try { var tj = JSON.parse(await fs.readText('content/texts.json')); state.texts = { en: tj.en || {}, es: tj.es || {} }; state.textsFile = true; } catch (x) { /* no changed text yet */ }
+    state.texts = { en: {}, es: {}, ro: {} }; state.textsFile = false;
+    try { var tj = JSON.parse(await fs.readText('content/texts.json')); state.texts = { en: tj.en || {}, es: tj.es || {}, ro: tj.ro || {} }; state.textsFile = true; } catch (x) { /* no changed text yet */ }
     state.dirty = false; state.removedIds = []; state.urls = {}; state.editing = null; state.draft = null; state.tab = 'homes';
     try { await idb('readwrite', function (s) { return s.put(handle, 'dir'); }); } catch (x) { /* remembering the folder is a convenience */ }
     render();
@@ -268,7 +268,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     var large = await render(Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), 0.84);
     var small = await render(Math.min(1, 800 / large.w) * (large.w / bmp.width), 0.8);
     if (bmp.close) bmp.close();
-    return { file: null, w: large.w, h: large.h, alt: { en: '', es: '' }, _blob: large.blob, _blobSm: small.blob, _url: URL.createObjectURL(small.blob) };
+    return { file: null, w: large.w, h: large.h, alt: { en: '', es: '', ro: '' }, _blob: large.blob, _blobSm: small.blob, _url: URL.createObjectURL(small.blob) };
   }
   async function addPhotos(files) {
     var list = [].slice.call(files).filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name); });
@@ -315,8 +315,8 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       await fs.write('content/site.json', JSON.stringify(site, null, 2));
       await fs.write('content/properties.json', JSON.stringify(props, null, 2));
       await fs.write('content/reviews.json', JSON.stringify(revs, null, 2));
-      var texts = { version: 1, en: sortKeys(state.texts.en), es: sortKeys(state.texts.es) };
-      if (state.textsFile || Object.keys(texts.en).length || Object.keys(texts.es).length) { await fs.write('content/texts.json', JSON.stringify(texts, null, 2)); state.textsFile = true; }
+      var texts = { version: 1, en: sortKeys(state.texts.en), es: sortKeys(state.texts.es), ro: sortKeys(state.texts.ro) };
+      if (state.textsFile || Object.keys(texts.en).length || Object.keys(texts.es).length || Object.keys(texts.ro).length) { await fs.write('content/texts.json', JSON.stringify(texts, null, 2)); state.textsFile = true; }
       // 3. pages
       var out = Build.generate({ site: site, properties: props, reviews: revs, texts: texts });
       var changed = 0, names = Object.keys(out.files);
@@ -453,7 +453,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   function renderEditor() {
     var d = state.draft, isNew = state.editing === -1;
     var areas = []; state.homes.forEach(function (x) { if (x.area && areas.indexOf(x.area) < 0) areas.push(x.area); });
-    var extras = { en: (d.amenitiesExtra || []).map(function (x) { return x.en || ''; }).join('\n'), es: (d.amenitiesExtra || []).map(function (x) { return x.es || ''; }).join('\n') };
+    var extras = { en: (d.amenitiesExtra || []).map(function (x) { return x.en || ''; }).join('\n'), es: (d.amenitiesExtra || []).map(function (x) { return x.es || ''; }).join('\n'), ro: (d.amenitiesExtra || []).map(function (x) { return x.ro || ''; }).join('\n') };
     var h = '<form id="editor" class="stack" novalidate><div class="row between"><div><p><button class="btn btn--line btn--sm" type="button" data-act="back">← All homes</button></p><h1 style="margin-top:12px">' + (isNew ? 'Add a home' : e(d.name || 'Edit home')) + '</h1></div></div>';
     if (Object.keys(state.errors).length) h += '<p class="note note--bad">Some fields need attention before this home can be saved. They are marked in red below.</p>';
 
@@ -461,7 +461,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     h += '<label><span>Web address</span><input type="text" value="' + e('properties_' + (d.id || L.slugify(d.name) || '…') + '.html') + '" disabled id="slug-preview"><span class="hint">' + (isNew ? 'Made from the name. It stays the same after the first save, so links you share keep working.' : 'Fixed, so links you have shared keep working.') + '</span></label></div>';
     h += '<div class="g3">' + field('Area', 'area', { list: 'areas', ph: 'e.g. Playa de Levante', hint: 'Used for the area filter. Pick an existing one or type a new one.' }) + field('Town', 'town', { ph: 'Benidorm' }) + field('Type', 'type', { type: 'select', options: L.HOME_TYPES.map(function (t) { return [t.key, t.en]; }) }) + '</div>';
     h += '<datalist id="areas">' + areas.map(function (a) { return '<option value="' + e(a) + '">'; }).join('') + '</datalist>';
-    h += '<div class="g2">' + field('Shown on the website?', 'status', { type: 'select', options: [['published', 'Yes, show it'], ['hidden', 'No, keep it hidden for now']] }) + field('Show on the home page?', 'featured', { type: 'select', options: [['true', 'Yes (the first six are shown)'], ['false', 'No, only in the collection']] }) + '</div></fieldset>';
+    h += '<div class="g2">' + field('Shown on the website?', 'status', { type: 'select', options: [['published', 'Yes, show it'], ['hidden', 'No, keep it hidden for now']] }) + field('Show on the home page?', 'featured', { type: 'select', options: [['true', 'Yes (the first six are shown)'], ['false', 'No, only in the collection']] }) + '</div>' + field('Real home or example?', 'example', { type: 'select', options: [['false', 'Real home: show it to Google'], ['true', 'Example only: marked "Example" and hidden from Google']], hint: 'Use Example for sample homes while you prepare the real ones.' }) + '</fieldset>';
 
     h += '<fieldset class="card stack"><legend>Price and size</legend><div class="g4">' + field('Price from (€ per night)', 'priceFrom', { type: 'number', ph: '145' }) + field('Bedrooms', 'bedrooms', { type: 'number', hint: 'Leave empty for a studio.' }) + field('Bathrooms', 'bathrooms', { type: 'number' }) + field('Sleeps (guests)', 'guests', { type: 'number' }) + '</div><div class="g4">' + field('Size (m²)', 'size', { type: 'number' }) + field('Minimum nights', 'minNights', { type: 'number', hint: 'Optional.' }) + '</div></fieldset>';
 
@@ -469,11 +469,12 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     h += '<div class="drop" id="drop"><p><b>Drop photos here</b> or</p><label class="btn btn--line" style="cursor:pointer">Choose photos<input type="file" id="pick-photos" accept="image/*" multiple hidden></label><p class="small muted">JPG or PNG</p></div>';
     h += '<ul class="photos" id="photos"></ul>' + (state.errors.photos ? '<span class="err">' + e(state.errors.photos) + '</span>' : '') + '</fieldset>';
 
-    h += '<fieldset class="card stack"><legend>Description</legend><p class="muted">Write the English. If you leave the Spanish empty, the Spanish pages show the English text.</p><div class="g2"><div class="stack"><span class="langhead">ENGLISH</span>' + field('Short label on the photo', 'tag.en', { ph: 'e.g. Sea front', hint: 'One or two words. Optional.', lang: 'en' }) + field('One-line summary', 'summary.en', { ph: 'Front-line views over the golden crescent of Levante.', lang: 'en' }) + field('Full description', 'description.en', { type: 'textarea', rows: 7, hint: 'Leave an empty line between paragraphs.', lang: 'en' }) + '</div>';
-    h += '<div class="stack"><span class="langhead">ESPAÑOL</span>' + field('Etiqueta corta', 'tag.es', { ph: 'p. ej. Primera línea', hint: 'Una o dos palabras. Opcional.', lang: 'es' }) + field('Resumen en una línea', 'summary.es', { lang: 'es' }) + field('Descripción completa', 'description.es', { type: 'textarea', rows: 7, hint: 'Deja una línea vacía entre párrafos.', lang: 'es' }) + '</div></div></fieldset>';
+    h += '<fieldset class="card stack"><legend>Description</legend><p class="muted">Write the English. If you leave the Spanish or Romanian empty, those pages show the English text.</p><div class="g3"><div class="stack"><span class="langhead">ENGLISH</span>' + field('Short label on the photo', 'tag.en', { ph: 'e.g. Sea front', hint: 'One or two words. Optional.', lang: 'en' }) + field('One-line summary', 'summary.en', { ph: 'Front-line views over the golden crescent of Levante.', lang: 'en' }) + field('Full description', 'description.en', { type: 'textarea', rows: 7, hint: 'Leave an empty line between paragraphs.', lang: 'en' }) + '</div>';
+    h += '<div class="stack"><span class="langhead">ESPAÑOL</span>' + field('Etiqueta corta', 'tag.es', { ph: 'p. ej. Primera línea', hint: 'Una o dos palabras. Opcional.', lang: 'es' }) + field('Resumen en una línea', 'summary.es', { lang: 'es' }) + field('Descripción completa', 'description.es', { type: 'textarea', rows: 7, hint: 'Deja una línea vacía entre párrafos.', lang: 'es' }) + '</div>';
+    h += '<div class="stack"><span class="langhead">ROMÂNĂ</span>' + field('Etichetă scurtă', 'tag.ro', { ph: 'ex. Pe malul mării', hint: 'Unul sau două cuvinte. Opțional.', lang: 'ro' }) + field('Rezumat pe un rând', 'summary.ro', { lang: 'ro' }) + field('Descriere completă', 'description.ro', { type: 'textarea', rows: 7, hint: 'Lasă un rând liber între paragrafe.', lang: 'ro' }) + '</div></div></fieldset>';
 
     h += '<fieldset class="card stack"><legend>What\'s inside</legend><div class="checks">' + L.AMENITIES.map(function (a) { return '<label class="check"><input type="checkbox" data-am="' + a.key + '"' + (d.amenities.indexOf(a.key) >= 0 ? ' checked' : '') + '><span>' + e(a.en) + '</span></label>'; }).join('') + '</div>';
-    h += '<div class="g2"><label><span>Anything else (English, one per line)</span><textarea id="extra-en" rows="3" lang="en">' + e(extras.en) + '</textarea></label><label><span>Lo mismo en español (una por línea)</span><textarea id="extra-es" rows="3" lang="es">' + e(extras.es) + '</textarea><span class="hint">Same order as the English lines.</span></label></div></fieldset>';
+    h += '<div class="g3"><label><span>Anything else (English, one per line)</span><textarea id="extra-en" rows="3" lang="en">' + e(extras.en) + '</textarea></label><label><span>Lo mismo en español (una por línea)</span><textarea id="extra-es" rows="3" lang="es">' + e(extras.es) + '</textarea><span class="hint">Same order as the English lines.</span></label><label><span>Același lucru în română (câte unul pe rând)</span><textarea id="extra-ro" rows="3" lang="ro">' + e(extras.ro) + '</textarea><span class="hint">Same order as the English lines.</span></label></div></fieldset>';
 
     h += '<fieldset class="card stack"><legend>Licence and booking links</legend><div class="g2">' + field('Tourist licence number', 'licence', { ph: 'e.g. VT-123456-A', hint: 'Shown on the page of this home. Advertising a tourist home in the Comunitat Valenciana has to show its registration number.' }) + field('Book online link', 'bookingUrl', { type: 'url', ph: 'https://', hint: 'Optional. For example the Lodgify booking page of this home. Adds a "Book online" link.' }) + '</div><div class="g2">' + field('Airbnb link', 'airbnbUrl', { type: 'url', ph: 'https://', hint: 'Optional.' }) + field('Booking.com link', 'bookingComUrl', { type: 'url', ph: 'https://', hint: 'Optional.' }) + '</div></fieldset>';
 
@@ -487,7 +488,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     var d = state.draft, html = '';
     d.photos.forEach(function (p, i) {
       html += '<li class="photo"><img class="photo__img" alt="" data-ph="' + i + '"><div class="photo__bar">' + (i === 0 ? '<span class="badge">Cover</span>' : '<button class="btn btn--line btn--sm" type="button" data-act="ph-cover" data-i="' + i + '">Make cover</button>') + '<button class="btn btn--line btn--sm" type="button" data-act="ph-left" data-i="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move earlier">←</button><button class="btn btn--line btn--sm" type="button" data-act="ph-right" data-i="' + i + '"' + (i === d.photos.length - 1 ? ' disabled' : '') + ' aria-label="Move later">→</button><button class="btn btn--danger btn--sm" type="button" data-act="ph-del" data-i="' + i + '">Remove</button></div>';
-      html += '<input type="text" data-f="photos.' + i + '.alt.en" value="' + e((p.alt && p.alt.en) || '') + '" placeholder="What the photo shows (English)" aria-label="What the photo shows, English" lang="en"><input type="text" data-f="photos.' + i + '.alt.es" value="' + e((p.alt && p.alt.es) || '') + '" placeholder="Qué muestra la foto (español)" aria-label="What the photo shows, Spanish" lang="es"></li>';
+      html += '<input type="text" data-f="photos.' + i + '.alt.en" value="' + e((p.alt && p.alt.en) || '') + '" placeholder="What the photo shows (English)" aria-label="What the photo shows, English" lang="en"><input type="text" data-f="photos.' + i + '.alt.es" value="' + e((p.alt && p.alt.es) || '') + '" placeholder="Qué muestra la foto (español)" aria-label="What the photo shows, Spanish" lang="es"><input type="text" data-f="photos.' + i + '.alt.ro" value="' + e((p.alt && p.alt.ro) || '') + '" placeholder="Ce arată fotografia (română)" aria-label="What the photo shows, Romanian" lang="ro"></li>';
     });
     box.innerHTML = html;
     for (var i = 0; i < d.photos.length; i++) {
@@ -511,9 +512,10 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   function commitDraft() {
     var d = state.draft;
     d.amenitiesExtra = [];
-    var en = $('#extra-en').value.split('\n'), es = $('#extra-es').value.split('\n');
-    en.forEach(function (line, i) { if (line.trim()) d.amenitiesExtra.push({ en: line.trim(), es: (es[i] || '').trim() }); });
+    var en = $('#extra-en').value.split('\n'), es = $('#extra-es').value.split('\n'), ro = $('#extra-ro').value.split('\n');
+    en.forEach(function (line, i) { if (line.trim()) d.amenitiesExtra.push({ en: line.trim(), es: (es[i] || '').trim(), ro: (ro[i] || '').trim() }); });
     d.featured = String(d.featured) !== 'false';
+    if (String(d.example) === 'true') d.example = true; else delete d.example;
     if (state.editing === -1) d.id = L.slugify(d.name);
     if (!d.town) d.town = state.site.locality || 'Benidorm';
     var photos = d.photos;
@@ -528,7 +530,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     state.reviews.forEach(function (r, i) {
       h += '<div class="card stack" data-rev="' + i + '"><div class="g3"><label><span>Guest name</span><input type="text" data-r="author" value="' + e(r.author || '') + '" placeholder="e.g. Emma R."></label><label><span>From</span><input type="text" data-r="origin" value="' + e(r.origin || '') + '" placeholder="e.g. Manchester"></label><label><span>Where it was posted</span><select data-r="source">' + ['', 'Airbnb', 'Booking.com', 'Google', 'VRBO', 'Direct guest'].map(function (s) { return '<option' + (r.source === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label></div>';
       h += '<div class="g3"><label><span>Date</span><input type="text" data-r="date" value="' + e(r.date || '') + '" placeholder="e.g. August 2027"></label><label><span>Stars</span><select data-r="rating">' + [5, 4, 3, 2, 1].map(function (n) { return '<option' + (Number(r.rating || 5) === n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label><label><span>About which home?</span><select data-r="home"><option value="">Domia Stays in general</option>' + state.homes.map(function (x) { return '<option value="' + e(x.id) + '"' + (r.home === x.id ? ' selected' : '') + '>' + e(x.name) + '</option>'; }).join('') + '</select></label></div>';
-      h += '<div class="g2"><label><span>The review, in English</span><textarea data-r="text.en" rows="4" lang="en">' + e((r.text && r.text.en) || '') + '</textarea></label><label><span>In Spanish (optional)</span><textarea data-r="text.es" rows="4" lang="es">' + e((r.text && r.text.es) || '') + '</textarea></label></div><div class="row"><button class="btn btn--danger btn--sm" type="button" data-act="rev-del" data-i="' + i + '">Remove this review</button></div></div>';
+      h += '<div class="g3"><label><span>The review, in English</span><textarea data-r="text.en" rows="4" lang="en">' + e((r.text && r.text.en) || '') + '</textarea></label><label><span>In Spanish (optional)</span><textarea data-r="text.es" rows="4" lang="es">' + e((r.text && r.text.es) || '') + '</textarea></label><label><span>In Romanian (optional)</span><textarea data-r="text.ro" rows="4" lang="ro">' + e((r.text && r.text.ro) || '') + '</textarea></label></div><div class="row"><button class="btn btn--danger btn--sm" type="button" data-act="rev-del" data-i="' + i + '">Remove this review</button></div></div>';
     });
     h += '</div>';
     view.innerHTML = h;
@@ -599,7 +601,9 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     return list;
   }
   function textNow(lang, path) { var v = state.texts[lang][path]; return v != null && String(v).trim() ? v : getPath(COPY0[lang], path); }
-  function changed(path) { return state.texts.en[path] != null || state.texts.es[path] != null; }
+  var TLANGS = ['en', 'es', 'ro'], TLANG_NAME = { en: 'English', es: 'Español', ro: 'Română' };
+  function changed(path) { return TLANGS.some(function (l) { return state.texts[l][path] != null; }); }
+  function missingAll(path) { return TLANGS.reduce(function (a, l) { return a.concat(tokensMissing(l, path)); }, []).filter(function (t, i, a) { return a.indexOf(t) === i; }); }
   function tokensMissing(lang, path) {
     var need = String(getPath(COPY0[lang], path)).match(/\{\w+\}/g) || [], now = textNow(lang, path);
     return need.filter(function (t) { return now.indexOf(t) < 0; });
@@ -607,18 +611,18 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   function fold(x) { return String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function sortKeys(o) { var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
   function textField(path, groupName, single) {
-    var miss = tokensMissing('en', path).concat(tokensMissing('es', path));
+    var miss = missingAll(path);
     var h = '<div class="tx' + (changed(path) ? ' tx--changed' : '') + '" data-tx="' + e(path) + '"><div class="tx__top"><span class="tx__label">' + (groupName ? e(groupName) + ' › ' : '') + e(textLabel(path, single)) + '</span>';
-    h += '<button type="button" class="tx__undo" data-act="t-reset" data-path="' + e(path) + '"' + (changed(path) ? '' : ' hidden') + '>Back to the original text</button></div><div class="g2">';
-    ['en', 'es'].forEach(function (lang) {
+    h += '<button type="button" class="tx__undo" data-act="t-reset" data-path="' + e(path) + '"' + (changed(path) ? '' : ' hidden') + '>Back to the original text</button></div><div class="g3">';
+    TLANGS.forEach(function (lang) {
       var v = textNow(lang, path);
-      h += '<label><span>' + (lang === 'en' ? 'English' : 'Español') + '</span><textarea data-t="' + lang + '" data-path="' + e(path) + '" rows="' + Math.min(12, Math.max(1, Math.ceil(v.length / 58))) + '">' + e(v) + '</textarea></label>';
+      h += '<label><span>' + TLANG_NAME[lang] + '</span><textarea data-t="' + lang + '" data-path="' + e(path) + '" rows="' + Math.min(12, Math.max(1, Math.ceil(v.length / 58))) + '">' + e(v) + '</textarea></label>';
     });
     h += '</div><p class="tx__warn"' + (miss.length ? '' : ' hidden') + '>Keep ' + e(miss.join(' and ')) + ' in the text: it is filled in automatically.</p></div>';
     return h;
   }
   function renderTexts() {
-    var h = '<div class="stack"><div><h1>Texts</h1><p class="lead">Every sentence on the website, in English and Spanish, including the legal notice and the privacy policy. Change the words, click <b>Save changes</b>, then publish.</p></div>';
+    var h = '<div class="stack"><div><h1>Texts</h1><p class="lead">Every sentence on the website, in English, Spanish and Romanian, including the legal notice and the privacy policy. Change the words, click <b>Save changes</b>, then publish.</p></div>';
     h += '<div class="texts"><nav class="texts__nav" aria-label="Pages">' + TEXT_GROUPS.map(function (g) {
       var n = textPaths(g[2]).filter(changed).length;
       return '<button type="button" data-act="t-group" data-g="' + g[0] + '" aria-current="' + (state.textGroup === g[0] && !state.textFind) + '"><span>' + e(g[1]) + '</span>' + (n ? '<b title="changed">' + n + '</b>' : '') + '</button>';
@@ -634,7 +638,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     var q = fold(state.textFind.trim()), h = '';
     if (q.length >= 2) {
       var hits = [];
-      TEXT_GROUPS.forEach(function (g) { textPaths(g[2]).forEach(function (p) { if (fold(textNow('en', p)).indexOf(q) >= 0 || fold(textNow('es', p)).indexOf(q) >= 0) hits.push([p, g]); }); });
+      TEXT_GROUPS.forEach(function (g) { textPaths(g[2]).forEach(function (p) { if (TLANGS.some(function (l) { return fold(textNow(l, p)).indexOf(q) >= 0; })) hits.push([p, g]); }); });
       h = '<p class="small muted">' + (hits.length ? hits.length + (hits.length === 1 ? ' sentence contains' : ' sentences contain') + ' “' + e(state.textFind.trim()) + '”.' : 'No sentence contains “' + e(state.textFind.trim()) + '”. Try fewer words.') + '</p>';
       h += hits.slice(0, 80).map(function (x) { return textField(x[0], x[1][1], x[1][2].length === 1); }).join('');
     } else {
@@ -650,7 +654,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     fitText(el);
     var lang = el.dataset.t, path = el.dataset.path, orig = getPath(COPY0[lang], path), v = el.value;
     if (!v.trim() || v === orig) delete state.texts[lang][path]; else state.texts[lang][path] = v;
-    var box = el.closest('.tx'), miss = tokensMissing('en', path).concat(tokensMissing('es', path)), warn = box.querySelector('.tx__warn');
+    var box = el.closest('.tx'), miss = missingAll(path), warn = box.querySelector('.tx__warn');
     box.classList.toggle('tx--changed', changed(path));
     box.querySelector('.tx__undo').hidden = !changed(path);
     warn.hidden = !miss.length; warn.textContent = 'Keep ' + miss.join(' and ') + ' in the text: it is filled in automatically.';
@@ -671,7 +675,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
 
   /* ---------------- events ---------------- */
   function blankHome() {
-    return { id: '', status: 'published', featured: true, name: '', type: 'apartment', area: '', town: (state.site && state.site.locality) || 'Benidorm', priceFrom: 0, bedrooms: 0, bathrooms: 0, guests: 0, size: 0, minNights: 0, tag: { en: '', es: '' }, summary: { en: '', es: '' }, description: { en: '', es: '' }, amenities: [], amenitiesExtra: [], photos: [], licence: '', bookingUrl: '', airbnbUrl: '', bookingComUrl: '' };
+    return { id: '', status: 'published', featured: true, name: '', type: 'apartment', area: '', town: (state.site && state.site.locality) || 'Benidorm', priceFrom: 0, bedrooms: 0, bathrooms: 0, guests: 0, size: 0, minNights: 0, tag: { en: '', es: '', ro: '' }, summary: { en: '', es: '', ro: '' }, description: { en: '', es: '', ro: '' }, amenities: [], amenitiesExtra: [], photos: [], licence: '', bookingUrl: '', airbnbUrl: '', bookingComUrl: '' };
   }
   function startEdit(i) {
     state.editing = i; state.errors = {};
@@ -709,8 +713,8 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       else if (act === 'ph-cover') { state.draft.photos.unshift(state.draft.photos.splice(i, 1)[0]); markDirty(); renderPhotos(); }
       else if (act === 'ph-left' || act === 'ph-right') { var k = act === 'ph-left' ? i - 1 : i + 1; var p = state.draft.photos[i]; state.draft.photos[i] = state.draft.photos[k]; state.draft.photos[k] = p; markDirty(); renderPhotos(); }
       else if (act === 't-group') { state.textGroup = b.dataset.g; state.textFind = ''; renderTexts(); window.scrollTo(0, 0); }
-      else if (act === 't-reset') { var tp = b.dataset.path; delete state.texts.en[tp]; delete state.texts.es[tp]; markDirty(); renderTexts(); }
-      else if (act === 'rev-new') { state.reviews.push({ author: '', origin: '', source: '', date: '', rating: 5, home: '', text: { en: '', es: '' } }); markDirty(); render(); }
+      else if (act === 't-reset') { var tp = b.dataset.path; TLANGS.forEach(function (l) { delete state.texts[l][tp]; }); markDirty(); renderTexts(); }
+      else if (act === 'rev-new') { state.reviews.push({ author: '', origin: '', source: '', date: '', rating: 5, home: '', text: { en: '', es: '', ro: '' } }); markDirty(); render(); }
       else if (act === 'rev-del') { state.reviews.splice(i, 1); markDirty(); render(); }
     } catch (x) {
       if (x && x.name === 'AbortError') return;
@@ -731,7 +735,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       markDirty();
     } else if (el.dataset.s) { state.site[el.dataset.s] = el.value.trim(); markDirty(); }
     else if (el.dataset.r) { var box = el.closest('[data-rev]'); var r = state.reviews[+box.dataset.rev]; setPath(r, el.dataset.r, el.dataset.r === 'rating' ? Number(el.value) : el.value); markDirty(); }
-    else if (el.id === 'extra-en' || el.id === 'extra-es') markDirty();
+    else if (el.id === 'extra-en' || el.id === 'extra-es' || el.id === 'extra-ro') markDirty();
     else if (el.dataset.t) onTextInput(el);
     else if (el.hasAttribute('data-tfind')) { state.textFind = el.value; renderTextList(); }
   });

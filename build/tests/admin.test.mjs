@@ -29,7 +29,7 @@ const seeded = await page.evaluate(async (BASE) => {
   const props = await (await fetch(BASE + 'content/properties.json')).json();
   const files = ['content/properties.json', 'content/site.json', 'content/reviews.json', 'index.html', 'properties.html', 'sitemap.xml'];
   for (const h of props.properties) {
-    files.push('properties_' + h.id + '.html', 'properties_' + h.id + '.es.html');
+    files.push('properties_' + h.id + '.html', 'properties_' + h.id + '.es.html', 'properties_' + h.id + '.ro.html');
     for (const p of h.photos) { files.push('assets/properties/' + h.id + '/' + p.file, 'assets/properties/' + h.id + '/' + p.file.replace('.jpg', '-sm.jpg')); }
   }
   for (const f of files) await put(f, await (await fetch(BASE + f)).blob());
@@ -76,8 +76,9 @@ await page.fill('[data-f="tag.en"]', 'New');
 await page.fill('[data-f="summary.en"]', 'A test home two streets from the sand.');
 await page.fill('[data-f="description.en"]', 'First paragraph of the test home.\n\nSecond paragraph, with <b>angle brackets</b> & an ampersand.');
 await page.fill('[data-f="summary.es"]', 'Un alojamiento de prueba a dos calles de la arena.');
+await page.fill('[data-f="summary.ro"]', 'O locuință de test la două străzi de plajă.');
 await page.check('[data-am=wifi]'); await page.check('[data-am=ac]'); await page.check('[data-am="sea-view"]');
-await page.fill('#extra-en', 'Beach towels'); await page.fill('#extra-es', 'Toallas de playa');
+await page.fill('#extra-en', 'Beach towels'); await page.fill('#extra-es', 'Toallas de playa'); await page.fill('#extra-ro', 'Prosoape de plajă');
 await page.fill('[data-f=licence]', 'VT-000000-A');
 const makeJpeg = async (w, h, hue) => Buffer.from(await page.evaluate(([w, h, hue]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, `hsl(${hue} 60% 70%)`); g.addColorStop(1, `hsl(${hue + 40} 50% 35%)`); x.fillStyle = g; x.fillRect(0, 0, w, h); return c.toDataURL('image/jpeg', 0.9).split(',')[1]; }, [w, h, hue]), 'base64');
 await page.setInputFiles('#pick-photos', [{ name: 'landscape.jpg', mimeType: 'image/jpeg', buffer: await makeJpeg(3000, 1876, 200) }, { name: 'portrait.jpg', mimeType: 'image/jpeg', buffer: await makeJpeg(1086, 1448, 30) }]);
@@ -104,6 +105,8 @@ ok('its English page exists with name, price and licence', pg && pg.includes('Ca
 ok('text is escaped, not injected', pg && pg.includes('&lt;b&gt;angle brackets&lt;/b&gt; &amp; an ampersand') && !pg.includes('<b>angle brackets</b>'));
 const pgEs = await read('properties_casa-azul-test.es.html');
 ok('its Spanish page exists and falls back to English where Spanish is missing', pgEs && pgEs.includes('lang="es"') && pgEs.includes('Un alojamiento de prueba') && pgEs.includes('First paragraph of the test home.') && pgEs.includes('Toallas de playa'));
+const pgRo = await read('properties_casa-azul-test.ro.html');
+ok('its Romanian page exists with the Romanian text', pgRo && pgRo.includes('lang="ro"') && pgRo.includes('O locuință de test') && pgRo.includes('Prosoape de plajă') && JSON.parse(await read('content/properties.json')).properties.find(h => h.id === 'casa-azul-test').summary.ro === 'O locuință de test la două străzi de plajă.');
 ok('the collection lists one more home', ((await read('properties.html')).match(/class="card"/g) || []).length === P.length + 1);
 ok('the sitemap includes the new home', (await read('sitemap.xml')).includes('properties_casa-azul-test.html'));
 
@@ -151,7 +154,7 @@ await page.waitForSelector('#confirm[open]');
 await shot('04-delete.png');
 await page.click('#confirm-yes');
 await page.click('#save-all'); await saved();
-ok('deleted home: pages removed', (await read('properties_casa-azul-test.html')) === null && (await read('properties_casa-azul-test.es.html')) === null);
+ok('deleted home: pages removed', (await read('properties_casa-azul-test.html')) === null && (await read('properties_casa-azul-test.es.html')) === null && (await read('properties_casa-azul-test.ro.html')) === null);
 ok('deleted home: photo folder removed', (await ls('assets/properties/casa-azul-test')) === null);
 ok('the original homes remain, in the original order', JSON.parse(await read('content/properties.json')).properties.map(h => h.id).join() === P.map(h => h.id).join());
 

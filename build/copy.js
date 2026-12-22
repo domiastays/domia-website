@@ -1,5 +1,5 @@
 /*
- * Domia Stays website: every word that is not part of a listing, in English and Spanish.
+ * Domia Stays website: every word that is not part of a listing, in English, Spanish and Romanian.
  * Edit the text between the quotes, then rebuild (Property Manager > Save, or `node build/cli.mjs`).
  * {curly} words are filled in automatically. Keep them as they are.
  */
@@ -26,7 +26,7 @@
     },
     cta: {
       title: "Let's find your place on the bay",
-      text: "Tell us your dates and who's coming. We reply personally, usually within the hour.",
+      text: "Tell us your dates and who's coming. We reply personally, usually the same day.",
       contact: "Send us a message"
     },
 
@@ -41,7 +41,7 @@
         lead: "Apartments looked after by people who live here. The keys, the cleaning and the help on WhatsApp all come from one local team.",
         scroll: "Scroll",
         introTitle: "Not a listings site. A curated collection.",
-        introText: "Domia Stays is a boutique rental agency in Benidorm. We look after a deliberately small number of homes, each one visited, styled and maintained by our own team, so when you arrive, everything simply works.",
+        introText: "Domia Stays is a boutique rental agency in Benidorm. We look after a deliberately small number of homes, chosen on purpose, so when you arrive, everything simply works.",
         introAlt: "Benidorm bay seen from the pine hills above Levante"
       },
       videoLabel: "Benidorm seen from the water",
@@ -50,7 +50,7 @@
       includes: [
         ["An easy arrival", "Check-in is from {from} to {until}, by smart lock, lockbox or with one of us at the door. Arriving outside those hours? Tell us and we will do our best to arrange it."],
         ["A home that is ready", "Cleaned to a hotel standard before every arrival, with fresh linen and towels waiting."],
-        ["Local help, day or night", "A real person in Benidorm answers on WhatsApp, whatever the hour."],
+        ["Local help", "A real person in Benidorm answers on WhatsApp."],
         ["Extras on request", "Airport transfers, groceries and experiences, arranged before you land."]
       ],
       includesMore: "Read the guest information",
@@ -76,7 +76,8 @@
       sort: "Sort", sortRec: "Recommended", sortLow: "Price, low to high", sortHigh: "Price, high to low",
       count1: "1 home", countN: "{n} homes",
       empty: "No homes match those filters.", clear: "Clear filters", emptyHelp: "Tell us what you need and we will suggest a home.",
-      none: "New homes are being prepared. Message us and we will tell you what is coming."
+      none: "New homes are being prepared. Message us and we will tell you what is coming.",
+      exampleTag: "Example"
     },
 
     homePage: {
@@ -94,7 +95,7 @@
       enquire: "Ask about your dates",
       arrive: "Arrival", depart: "Departure", guests: "Guests", guest1: "1 guest", guestN: "{n} guests",
       ask: "Ask about these dates", askShort: "Ask about dates",
-      note: "Opens WhatsApp with your message ready to send. We reply personally, usually within the hour.",
+      note: "Opens WhatsApp with your message ready to send. We reply personally, usually the same day.",
       rate: "Rates change with the season. We confirm the exact price for your dates.",
       email: "Email us instead", emailSubject: "Enquiry: {name}",
       book: "Book online", bookShort: "Book or ask", orAsk: "or ask us first", onAirbnb: "See it on Airbnb", onBooking: "See it on Booking.com",
@@ -102,7 +103,8 @@
       msgDates: "Arrival {in}, departure {out}.", msgGuests: "We are {n}.", msgEnd: "Could you confirm availability and the rate?",
       dateError: "Departure has to be after arrival.",
       more: "More homes", back: "Back to the collection",
-      reviews: "Guests on this home"
+      reviews: "Guests on this home",
+      example: "Example listing: the photos, details and price show how a home appears on this site. Our real homes are being added now."
     },
 
     owners: {
@@ -138,7 +140,7 @@
         ]],
         ["Guests", [
           ["Guest check-in and check-out", "Smart lock or local team, seven days a week. Automated arrival instructions sent 24h in advance."],
-          ["Guest support", "A real person in Benidorm answers guests on WhatsApp, whatever the hour."],
+          ["Guest support", "A real person in Benidorm answers guests on WhatsApp."],
           ["Key management", "Smart lock, lockbox or a handover in person, set up to suit each home."]
         ]],
         ["The home", [
@@ -240,7 +242,7 @@
       imgAlt: "The Balcón del Mediterráneo in Benidorm's old town",
       valuesTitle: "What we believe",
       values: [
-        ["Local and on-call", "Real people in Benidorm, one WhatsApp away, day or night."],
+        ["Local and easy to reach", "Real people in Benidorm, one WhatsApp away."],
         ["Handpicked and honest", "Homes we'd happily stay in ourselves. No surprises on arrival."],
         ["Effortless, end to end", "Booking, arrival, the stay, the goodbye, every step smoothed."]
       ],
@@ -267,7 +269,7 @@
         ["Are pets allowed?", "Some homes are pet-friendly under the owner's rules. Ask before booking and we'll match you with the right apartment."],
         ["Do prices include VAT?", "Yes. Since 1 December 2026, stays of 30 nights or less in Spain carry 10% VAT, and the price you see when you book already includes it."],
         ["What is the longest stay I can book?", "Up to 10 nights: the limit for a holiday let in the Comunitat Valenciana. Planning a longer stay for work or study? Message us and we'll tell you what is possible."],
-        ["How do I get support during my stay?", "WhatsApp is fastest: a real, local person answers day or night at {phone}. You can also email {email}."]
+        ["How do I get support during my stay?", "WhatsApp is fastest: a real, local person answers at {phone}. You can also email {email}."]
       ],
       knowTitle: "Good to know",
       know: [
@@ -280,9 +282,9 @@
 
     contact: {
       title: "Contact Domia Stays | Benidorm holiday rentals",
-      desc: "Message Domia Stays on WhatsApp, by email or with the form. We reply personally, usually within the hour.",
+      desc: "Message Domia Stays on WhatsApp, by email or with the form. We reply personally, usually the same day.",
       h1: "Contact",
-      lead: "Tell us your dates and who's coming. We reply personally, usually within the hour.",
+      lead: "Tell us your dates and who's coming. We reply personally, usually the same day.",
       waLabel: "WhatsApp, fastest", emailLabel: "Email", phoneLabel: "Phone", based: "Based in",
       owner: "Are you a property owner?", ownerLink: "See how management works",
       formTitle: "Send an enquiry",
@@ -386,7 +388,7 @@
     },
     cta: {
       title: "Encontremos tu lugar en la bahía",
-      text: "Cuéntanos tus fechas y quiénes venís. Respondemos personalmente, normalmente en menos de una hora.",
+      text: "Cuéntanos tus fechas y quiénes venís. Respondemos personalmente, normalmente el mismo día.",
       contact: "Envíanos un mensaje"
     },
 
@@ -401,7 +403,7 @@
         lead: "Apartamentos cuidados por gente que vive aquí. Las llaves, la limpieza y la ayuda por WhatsApp vienen de un mismo equipo local.",
         scroll: "Desliza",
         introTitle: "No es un portal de anuncios. Una colección cuidada.",
-        introText: "Domia Stays es una agencia boutique de alquiler en Benidorm. Cuidamos un número deliberadamente pequeño de alojamientos, cada uno visitado, decorado y mantenido por nuestro propio equipo, para que al llegar todo simplemente funcione.",
+        introText: "Domia Stays es una agencia boutique de alquiler en Benidorm. Cuidamos un número deliberadamente pequeño de alojamientos, elegidos a propósito, para que al llegar todo simplemente funcione.",
         introAlt: "La bahía de Benidorm vista desde los pinares sobre Levante"
       },
       videoLabel: "Benidorm visto desde el mar",
@@ -410,7 +412,7 @@
       includes: [
         ["Una llegada sencilla", "La entrada es de {from} a {until}, con cerradura inteligente, caja de seguridad o uno de nosotros en la puerta. ¿Llegas fuera de ese horario? Dínoslo y haremos lo posible por organizarlo."],
         ["Un alojamiento listo", "Limpieza de nivel hotel antes de cada llegada, con ropa de cama y toallas recién puestas."],
-        ["Ayuda local, de día o de noche", "Una persona real en Benidorm responde por WhatsApp, a cualquier hora."],
+        ["Ayuda local", "Una persona real en Benidorm responde por WhatsApp."],
         ["Extras si los pides", "Traslados al aeropuerto, compra y experiencias, organizados antes de que aterrices."]
       ],
       includesMore: "Leer la información para huéspedes",
@@ -436,7 +438,8 @@
       sort: "Ordenar", sortRec: "Recomendados", sortLow: "Precio, de menor a mayor", sortHigh: "Precio, de mayor a menor",
       count1: "1 alojamiento", countN: "{n} alojamientos",
       empty: "Ningún alojamiento coincide con esos filtros.", clear: "Quitar filtros", emptyHelp: "Cuéntanos qué necesitas y te sugerimos un alojamiento.",
-      none: "Estamos preparando nuevos alojamientos. Escríbenos y te contamos lo que viene."
+      none: "Estamos preparando nuevos alojamientos. Escríbenos y te contamos lo que viene.",
+      exampleTag: "Ejemplo"
     },
 
     homePage: {
@@ -454,7 +457,7 @@
       enquire: "Consulta tus fechas",
       arrive: "Llegada", depart: "Salida", guests: "Huéspedes", guest1: "1 huésped", guestN: "{n} huéspedes",
       ask: "Consultar estas fechas", askShort: "Consultar fechas",
-      note: "Abre WhatsApp con tu mensaje listo para enviar. Respondemos personalmente, normalmente en menos de una hora.",
+      note: "Abre WhatsApp con tu mensaje listo para enviar. Respondemos personalmente, normalmente el mismo día.",
       rate: "Las tarifas cambian según la temporada. Te confirmamos el precio exacto para tus fechas.",
       email: "Prefiero escribir por email", emailSubject: "Consulta: {name}",
       book: "Reservar online", bookShort: "Reservar o consultar", orAsk: "o consúltanos antes", onAirbnb: "Verlo en Airbnb", onBooking: "Verlo en Booking.com",
@@ -462,7 +465,8 @@
       msgDates: "Llegada {in}, salida {out}.", msgGuests: "Somos {n}.", msgEnd: "¿Podéis confirmarme disponibilidad y tarifa?",
       dateError: "La salida tiene que ser posterior a la llegada.",
       more: "Más alojamientos", back: "Volver a la colección",
-      reviews: "Opiniones sobre este alojamiento"
+      reviews: "Opiniones sobre este alojamiento",
+      example: "Anuncio de ejemplo: las fotos, los detalles y el precio muestran cómo aparece un alojamiento en esta web. Ya estamos añadiendo nuestros alojamientos reales."
     },
 
     owners: {
@@ -498,7 +502,7 @@
         ]],
         ["Huéspedes", [
           ["Entrada y salida de huéspedes", "Cerradura inteligente o equipo local, siete días a la semana. Instrucciones de llegada automáticas 24h antes."],
-          ["Atención a huéspedes", "Una persona real en Benidorm responde por WhatsApp, a cualquier hora."],
+          ["Atención a huéspedes", "Una persona real en Benidorm responde a los huéspedes por WhatsApp."],
           ["Gestión de llaves", "Cerradura inteligente, caja de llaves o entrega en persona, según cada vivienda."]
         ]],
         ["La vivienda", [
@@ -600,7 +604,7 @@
       imgAlt: "El Balcón del Mediterráneo en el casco antiguo de Benidorm",
       valuesTitle: "En qué creemos",
       values: [
-        ["Locales y disponibles", "Personas reales en Benidorm, a un WhatsApp de distancia, de día o de noche."],
+        ["Locales y disponibles", "Personas reales en Benidorm, a un WhatsApp de distancia."],
         ["Seleccionados y honestos", "Alojamientos en los que nos quedaríamos nosotros mismos. Sin sorpresas al llegar."],
         ["Sencillo, de principio a fin", "Reserva, llegada, estancia y despedida: cada paso, cuidado."]
       ],
@@ -627,7 +631,7 @@
         ["¿Se admiten mascotas?", "Algunos alojamientos admiten mascotas según las normas del propietario. Pregúntanos antes de reservar y te asignaremos el apartamento adecuado."],
         ["¿Los precios incluyen el IVA?", "Sí. Desde el 1 de diciembre de 2026, las estancias de 30 noches o menos en España llevan un 10% de IVA, y el precio que ves al reservar ya lo incluye."],
         ["¿Cuál es la estancia más larga que puedo reservar?", "Hasta 10 noches: el límite de las viviendas turísticas en la Comunitat Valenciana. ¿Buscas una estancia más larga por trabajo o estudios? Escríbenos y te diremos qué es posible."],
-        ["¿Cómo recibo soporte durante la estancia?", "WhatsApp es lo más rápido: una persona real y local responde de día o de noche en el {phone}. También puedes escribir a {email}."]
+        ["¿Cómo recibo soporte durante la estancia?", "WhatsApp es lo más rápido: una persona real y local responde en el {phone}. También puedes escribir a {email}."]
       ],
       knowTitle: "Conviene saber",
       know: [
@@ -640,9 +644,9 @@
 
     contact: {
       title: "Contacto | Domia Stays, alquiler vacacional en Benidorm",
-      desc: "Escribe a Domia Stays por WhatsApp, email o con el formulario. Respondemos personalmente, normalmente en menos de una hora.",
+      desc: "Escribe a Domia Stays por WhatsApp, email o con el formulario. Respondemos personalmente, normalmente el mismo día.",
       h1: "Contacto",
-      lead: "Cuéntanos tus fechas y quiénes venís. Respondemos personalmente, normalmente en menos de una hora.",
+      lead: "Cuéntanos tus fechas y quiénes venís. Respondemos personalmente, normalmente el mismo día.",
       waLabel: "WhatsApp, lo más rápido", emailLabel: "Email", phoneLabel: "Teléfono", based: "Ubicados en",
       owner: "¿Eres propietario?", ownerLink: "Descubre cómo funciona la gestión",
       formTitle: "Envía una consulta",
@@ -726,7 +730,369 @@
     reviews: { via: "vía {source}", stars: "{n} de 5" }
   };
 
-  var api = { en: en, es: es };
+  var ro = {
+    skip: "Sari la conținut",
+    nav: { homes: "Locuințe", benidorm: "Benidorm", owners: "Pentru proprietari", about: "Despre noi", contact: "Contact", guest: "Informații pentru oaspeți", calc: "Calculator de venituri", main: "Principal", menu: "Meniu", close: "Închide", language: "Limba" },
+    wa: {
+      cta: "Scrie-ne pe WhatsApp", short: "WhatsApp",
+      general: "Bună, Domia Stays! Aș dori informații despre un sejur în Benidorm.",
+      home: "Bună, Domia Stays! Mă interesează „{name}” ({area}). Îmi puteți spune disponibilitatea și tarifele?",
+      owner: "Bună, Domia Stays! Am o proprietate în Benidorm și aș dori o estimare a cât ar putea câștiga.",
+      evaluation: "Bună, Domia Stays! Aș dori o evaluare gratuită a proprietății mele din Benidorm. Iată detaliile:",
+      calc: "Bună, Domia Stays! Am folosit calculatorul de venituri și aș dori o evaluare gratuită a proprietății mele."
+    },
+    facts: { studio: "Garsonieră", bed1: "{n} dormitor", bedN: "{n} dormitoare", bath1: "{n} baie", bathN: "{n} băi", sleeps: "{n} persoane", size: "{n} m²" },
+    price: { from: "de la", night: "/ noapte" },
+    footer: {
+      blurb: "Locuințe de vacanță în Benidorm și pe Costa Blanca, administrate de o echipă locală.",
+      stay: "Cazare", owners: "Proprietari", company: "Domia Stays", contact: "Contact",
+      management: "Administrare proprietăți", rights: "Toate drepturile rezervate", legal: "Aviz legal", privacy: "Politica de confidențialitate"
+    },
+    cta: {
+      title: "Hai să-ți găsim locul pe golf",
+      text: "Spune-ne datele și cine vine. Îți răspundem personal, de obicei în aceeași zi.",
+      contact: "Trimite-ne un mesaj"
+    },
+
+    home: {
+      videoPause: "Oprește videoclipul", videoPlay: "Pornește videoclipul",
+      title: "Apartamente de vacanță în Benidorm | Domia Stays",
+      desc: "Apartamente de vacanță în Benidorm, administrate de o echipă locală. Vezi locuințele, detaliile și întreabă-ne de datele tale pe WhatsApp.",
+      browse: "Vezi locuințele",
+      cine: {
+        eyebrow: "Locuințe de vacanță alese cu grijă",
+        pre: "Sejurul", gold: "tău", post: "pe", line2: "Costa Blanca",
+        lead: "Apartamente îngrijite de oameni care locuiesc aici. Cheile, curățenia și ajutorul pe WhatsApp vin de la aceeași echipă locală.",
+        scroll: "Derulează",
+        introTitle: "Nu un site de anunțuri. O colecție aleasă.",
+        introText: "Domia Stays este o agenție boutique de închirieri din Benidorm. Avem grijă de un număr mic de locuințe, alese intenționat, astfel încât la sosire totul să funcționeze simplu.",
+        introAlt: "Golful Benidorm văzut de pe dealurile cu pini de deasupra plajei Levante"
+      },
+      videoLabel: "Benidorm văzut dinspre mare",
+      homesTitle: "Locuințele",
+      homesAll: "Vezi toate cele {n} locuințe",
+      includes: [
+        ["O sosire ușoară", "Check-in între {from} și {until}, cu yală inteligentă, cutie de chei sau cu unul dintre noi la ușă. Ajungi în afara acestui interval? Spune-ne și facem tot posibilul să găsim o soluție."],
+        ["O locuință pregătită", "Curățată la standard de hotel înainte de fiecare sosire, cu lenjerie și prosoape curate."],
+        ["Ajutor local", "O persoană reală din Benidorm îți răspunde pe WhatsApp."],
+        ["Extra, la cerere", "Transfer de la aeroport, cumpărături și experiențe, organizate înainte să aterizezi."]
+      ],
+      includesMore: "Citește informațiile pentru oaspeți",
+      benidormTitle: "Benidorm, dincolo de vederea de pe ilustrată",
+      benidormText: "Două plaje mari, munți în fundal, un oraș vechi cu străduțe înguste și o siluetă urbană cum nu mai găsești pe Mediterana.",
+      benidormLink: "Citește ghidul Benidorm",
+      benidormAlt: "Plaja Poniente și silueta orașului Benidorm la apus",
+      stats: [["5 km", "de plaje cu nisip"], ["300+", "zile cu soare pe an"], ["2", "golfuri, cu orașul vechi între ele"], ["45 min", "de aeroportul din Alicante"]],
+      ownersTitle: "Ai un apartament în Benidorm?",
+      ownersText: "Îl administrăm de la cap la coadă: prețuri, oaspeți, curățenie, licențe și un raport în fiecare lună. Tu încasezi venitul, fără grijile de zi cu zi.",
+      ownersFigure: "20%", ownersFigureLabel: "din venitul net pentru apartamente, după comisioanele platformelor (vile 24%). Acesta este tot comisionul nostru.",
+      ownersCta: "Cum funcționează administrarea", ownersCalc: "Calculează-ți veniturile",
+      reviewsTitle: "Ce spun oaspeții"
+    },
+
+    homes: {
+      title: "Locuințe de vacanță în Benidorm: colecția | Domia Stays",
+      desc: "Descoperă apartamentele Domia Stays din Benidorm și de pe Costa Blanca. Filtrează după zonă, oaspeți și dormitoare, apoi întreabă-ne de datele tale.",
+      h1: "Colecția",
+      lead: "Locuințe în Benidorm și pe Costa Blanca, fiecare administrată de echipa noastră. Deschide oricare pentru fotografii, detalii și prețuri.",
+      filters: "Filtrează locuințele",
+      area: "Zonă", allAreas: "Toate zonele", guests: "Oaspeți", anyGuests: "Oricâți", guestsN: "{n}+", beds: "Dormitoare", anyBeds: "Oricâte", bedsN: "{n}+",
+      sort: "Ordonează", sortRec: "Recomandate", sortLow: "Preț crescător", sortHigh: "Preț descrescător",
+      count1: "1 locuință", countN: "{n} locuințe",
+      empty: "Nicio locuință nu corespunde filtrelor.", clear: "Șterge filtrele", emptyHelp: "Spune-ne ce cauți și îți recomandăm o locuință.",
+      none: "Pregătim locuințe noi. Scrie-ne și îți spunem ce urmează.",
+      exampleTag: "Exemplu"
+    },
+
+    homePage: {
+      title: "{name} în {area} | Domia Stays",
+      crumb: "Colecția",
+      photos: "Fotografii cu {name}", showAll: "Vezi toate cele {n} fotografii", photoN: "Fotografia {i} din {n}", prev: "Fotografia anterioară", next: "Fotografia următoare", closeGallery: "Închide fotografiile",
+      about: "Despre această locuință",
+      inside: "Ce găsești înăuntru",
+      know: "Bine de știut",
+      checkIn: "Check-in", checkInVal: "{from} – {until}", checkOut: "Check-out", checkOutVal: "până la {out}",
+      minStay: "Sejur minim", nights1: "{n} noapte", nightsN: "{n} nopți",
+      licence: "Licență turistică",
+      rules: "Regulile casei", rulesVal: "Fără petreceri, iar orele de liniște sunt cele stabilite de clădire.",
+      where: "Unde se află", map: "Vezi {area} pe Google Maps",
+      enquire: "Întreabă de datele tale",
+      arrive: "Sosire", depart: "Plecare", guests: "Oaspeți", guest1: "1 oaspete", guestN: "{n} oaspeți",
+      ask: "Întreabă de aceste date", askShort: "Întreabă de date",
+      note: "Deschide WhatsApp cu mesajul gata de trimis. Îți răspundem personal, de obicei în aceeași zi.",
+      rate: "Tarifele variază în funcție de sezon. Îți confirmăm prețul exact pentru datele tale.",
+      email: "Sau scrie-ne pe e-mail", emailSubject: "Cerere: {name}",
+      book: "Rezervă online", bookShort: "Rezervă sau întreabă", orAsk: "sau întreabă-ne mai întâi", onAirbnb: "Vezi pe Airbnb", onBooking: "Vezi pe Booking.com",
+      msg: "Bună, Domia Stays! Mă interesează „{name}” ({area}).",
+      msgDates: "Sosire {in}, plecare {out}.", msgGuests: "Suntem {n}.", msgEnd: "Îmi puteți confirma disponibilitatea și tariful?",
+      dateError: "Data plecării trebuie să fie după data sosirii.",
+      more: "Alte locuințe", back: "Înapoi la colecție",
+      reviews: "Oaspeții despre această locuință",
+      example: "Anunț de exemplu: fotografiile, detaliile și prețul arată cum apare o locuință pe acest site. Adăugăm acum locuințele noastre reale."
+    },
+
+    owners: {
+      title: "Administrare închirieri de vacanță în Benidorm | Domia Stays",
+      desc: "Administrare completă pentru apartamentul sau vila ta din Benidorm: prețuri, oaspeți, curățenie, licențe și rapoarte lunare. 20% din venitul net pentru apartamente, 24% pentru vile.",
+      h1: "Apartamentul tău din Benidorm, administrat de la prima fotografie până la plata lunară.",
+      lead: "Încredințează apartamentul unei echipe locale și lasă-l să aducă venit, fără grijile de zi cu zi.",
+      cta: "Cere o evaluare gratuită", calc: "Calculează-ți veniturile",
+      figure: "20%", figureLabel: "din venitul net pentru apartamente",
+      figureNote: "Vile 24%. Închirieri sezoniere de câteva luni 15%. Întotdeauna după comisioanele platformelor, deci câștigăm doar când câștigă și locuința ta.",
+      realityTitle: "Dacă o administrezi singur",
+      reality: ["Consumă mult timp", "Complicat de organizat", "Venit neregulat", "Dependență de platforme ca Airbnb"],
+      realityNote: "Multe proprietăți câștigă sub potențial pur și simplu din lipsă de optimizare.",
+      oppTitle: "Cu Domia Stays",
+      opp: ["Tarife pe noapte mai bune", "Grad de ocupare mai mare", "Oaspeți mai atent aleși"],
+      oppNote: "Piața închirierilor pe termen scurt de pe Costa Blanca crește rapid. Proprietatea ta poate câștiga semnificativ mai mult decât prin închirierea clasică.",
+      earnTitle: "Cât ar putea câștiga proprietatea ta",
+      earnLong: "Închiriere clasică pe termen lung", earnLongVal: "€800–1.000", earnDomia: "Cu administrarea Domia Stays", earnDomiaVal: "€1.500–2.200+",
+      perMonth: "/ lună", earnUp: "Calculează-ți propriile cifre",
+      earnNote: "Estimări pentru piața din Benidorm. Rezultatele reale depind de proprietate, sezon și grad de ocupare.",
+      priceTitle: "Prețuri simple și corecte",
+      priceText: "Un comision clar pentru fiecare tip de locuință. Câștigăm doar când câștigă locuința ta, așa că a-ți umple calendarul la cel mai bun tarif e treaba noastră, nu grija ta.",
+      pricePoints: ["Apartamente 20%, vile 24%, închirieri sezoniere de câteva luni 15%, întotdeauna din venitul net", "Fără costuri ascunse", "Transparență totală: rapoarte lunare, vizibilitatea rezervărilor și urmărirea veniturilor"],
+      priceNote: "Comisionul se aplică la venitul net, după comisioanele platformelor. Fără taxă de înscriere și cu un raport transparent în fiecare lună.",
+      talk: "Povestește-ne despre proprietatea ta",
+      doTitle: "Ne ocupăm de tot",
+      doLead: "Tot ce urmează este inclus în comisionul de administrare. Fără costuri ascunse, fără surprize.",
+      groups: [
+        ["Venituri", [
+          ["Prețuri dinamice", "Tarife actualizate zilnic prin PriceLabs, în funcție de cerere, evenimentele locale și concurență."],
+          ["Gestionarea rezervărilor", "Rezervările de pe Airbnb, Booking.com, VRBO și cele directe într-un singur calendar, ca o noapte să nu fie vândută de două ori."],
+          ["Rapoarte lunare pentru proprietar", "În fiecare lună: venit brut, TVA, comisioanele platformelor, comisionul nostru și plata ta netă, linie cu linie."]
+        ]],
+        ["Oaspeți", [
+          ["Check-in și check-out", "Yală inteligentă sau echipa locală, șapte zile pe săptămână. Instrucțiunile de sosire sunt trimise automat cu 24 de ore înainte."],
+          ["Asistență pentru oaspeți", "O persoană reală din Benidorm le răspunde oaspeților pe WhatsApp."],
+          ["Gestionarea cheilor", "Yală inteligentă, cutie de chei sau predare în persoană, după cum se potrivește fiecărei locuințe."]
+        ]],
+        ["Locuința", [
+          ["Curățenie profesională", "Protocol de hotel după fiecare plecare. Verificată cu fotografii înainte de fiecare sosire."],
+          ["Lenjerie și spălătorie", "Spălătorie profesională la fiecare schimb. Lenjerie și prosoape de calitate hotelieră, mereu pregătite."],
+          ["Întreținere și reparații", "Tehnicieni locali de încredere. Organizăm reparația și te ținem la curent."]
+        ]],
+        ["Acte", [
+          ["Înregistrare turistică", "Ne ocupăm de înscrierea locuinței în registrul de turism al Comunitat Valenciana (Registro de Turismo) și afișăm numărul în fiecare anunț, cum cere legea."],
+          ["Raportare SES.Hospedajes", "Datele oaspeților sunt trimise automat Ministerului de Interne al Spaniei în 24 de ore de la fiecare check-in."],
+          ["TVA 10% pentru fiecare sejur", "Din 1 decembrie 2026, sejururile de cel mult 30 de nopți au TVA de 10%. Pregătim factura pentru fiecare sejur și cifrele de TVA pentru fiecare trimestru."]
+        ]]
+      ],
+      legalTitle: "Conformitate legală și fiscală",
+      legalLead: "Ținem locuința ta în regulă cu normele spaniole și valenciene și ne adaptăm când acestea se schimbă.",
+      legalChips: ["Registro de Turismo", "SES.Hospedajes", "TVA 10%", "Modelo 303", "GDPR"],
+      legal: [
+        ["Înregistrarea turistică valenciană", "Pentru fiecare locuință, reînnoită la cinci ani. Numărul ei în fiecare anunț."],
+        ["Înregistrarea oaspeților prin SES.Hospedajes", "În 24 de ore de la check-in."],
+        ["TVA 10% pentru sejururi de până la 30 de nopți", "În vigoare din 1 decembrie 2026. O factură pentru fiecare sejur."],
+        ["Cifrele de TVA pentru Modelo 303", "În fiecare trimestru."],
+        ["Sejururi de până la 10 nopți per oaspete", "Limita valenciană pentru o închiriere turistică."],
+        ["Nu mai sunt necesare", "Numărul național NRUA (anulat de Curtea Supremă în mai 2026), Modelo 179 (acum platformele raportează direct la Hacienda) și taxa turistică (Comunitat Valenciana nu are)."]
+      ],
+      legalEnd: "Totul în regulă. Totul administrat. Zero griji.",
+      stepsTitle: "Cum începem colaborarea",
+      steps: [
+        ["Evaluarea proprietății", "Analizăm locuința, cât poate câștiga realist și dacă poate fi înregistrată: regulile orașului, acordul asociației și asigurarea."],
+        ["Pregătire", "Amenajare, cele necesare, o yală inteligentă și o verificare completă."],
+        ["Crearea anunțului", "Fotografii profesionale, texte și prețuri pe fiecare platformă."],
+        ["Publicare", "Online pe Airbnb, Booking.com, VRBO și pe site-ul direct."],
+        ["Optimizare continuă", "Ajustăm constant prețurile, recenziile și rezultatele."]
+      ],
+      fitTitle: "Proprietățile potrivite pentru noi",
+      fit: ["Apartamente bine amplasate", "Spații moderne sau renovate", "Prezentare de calitate", "În Benidorm și pe Costa Blanca"],
+      endTitle: "Te gândești să-ți închiriezi proprietatea?",
+      endText: "Trimite-ne adresa și câteva fotografii pe WhatsApp. Revenim cu o estimare onestă a cât ar putea câștiga.",
+      endCta: "Înscrie-ți proprietatea"
+    },
+
+    calc: {
+      title: "Calculator de venituri pentru proprietari | Domia Stays",
+      desc: "Vezi cât îți aduce o rezervare pe Airbnb, Booking.com, VRBO sau direct, după TVA de 10% și comisioanele platformelor. Comisionul Domia este 20% pentru apartamente, 24% pentru vile.",
+      crumb: "Pentru proprietari",
+      h1: "Calculator de venituri",
+      lead: "Alege tipul locuinței și vezi cât îți aduce o rezervare pe fiecare canal. Oaspeții plătesc TVA de 10% pentru sejururi de până la 30 de nopți; comisionul Domia (20% pentru apartamente, 24% pentru vile) se aplică la venitul fără TVA, după comisioanele platformelor.",
+      home: "Tipul locuinței", homes: ["Garsonieră", "1 dormitor", "2 dormitoare", "3 dormitoare", "Vilă", "Vilă cu piscină"],
+      price: "Prețul rezervării, cu TVA", channel: "Canal de rezervare", direct: "Direct",
+      flowPrice: "Plătește oaspetele", flowVat: "TVA 10%, plătit la Hacienda", flowFee: "Comision {channel} ({pct}%)", flowNet: "Venit net fără TVA", flowDomia: "Domia {pct}%", flowYou: "Primești",
+      split: "Unde merg banii", splitYou: "Tu (proprietar)", splitDomia: "Domia Stays", splitVat: "TVA",
+      byChannel: "Plata ta pe fiecare canal",
+      year: "Estimează-ți anul", nights: "Nopți rezervate pe lună", nightsUnit: "nopți", rate: "Tarif mediu pe noapte, cu TVA", rateUnit: "/ noapte",
+      annual: "Plata ta anuală estimată", perYear: "/ an",
+      note: "Estimare înainte de costurile tale de întreținere și de impozitul pe venit. Fiecare tip de locuință pornește de la cifre obișnuite în Benidorm. Comisioanele platformelor în 2026: Airbnb 15,5% (doar pentru gazdă), Booking.com în jur de 15% plus plăți, VRBO 12%, direct aproximativ 3% pentru plata cu cardul.",
+      cta: "Cere o evaluare gratuită", back: "Înapoi la Pentru proprietari"
+    },
+
+    benidorm: {
+      title: "Ghid Benidorm: plaje, zone și ce să faci | Domia Stays",
+      desc: "Unde să stai în Benidorm: Levante, Poniente, orașul vechi și Rincón de Loix, plus lucrurile care merită făcute în apropiere.",
+      h1: "Benidorm",
+      lead: "Două golfuri largi, peste 300 de zile cu soare și o siluetă urbană unică. Iată unde sunt locuințele noastre și ce poți face în jur.",
+      heroAlt: "Plaja Levante văzută din Balcón del Mediterráneo",
+      areasTitle: "Cartierele",
+      areas: [
+        { key: "Playa de Levante", img: "levante-summer", text: "Semicercul auriu și plin de viață, soare toată ziua, cafenele pe faleză și stațiunea la cea mai bună energie.", good: "Plajă, viață de noapte, restaurante" },
+        { key: "Playa de Poniente", img: "poniente-aerial", text: "Golful mai liniștit și mai larg, plaje pentru familii, silueta Intempo și plimbări lungi la apus.", good: "Familii, apusuri, spațiu" },
+        { key: "Casco Antiguo", img: "old-town-balcon", text: "Străduțe albe, baruri cu tapas și Balcón del Mediterráneo, între cele două plaje.", good: "Tapas, farmec, priveliști" },
+        { key: "Rincón de Loix", img: "bay-from-hills", text: "Complexe mai liniștite, cu piscine, la câțiva pași de capătul plajei Levante.", good: "Piscine, liniște, preț bun" },
+        { key: "Cala de Finestrat", img: "", text: "Un golf adăpostit cu nisip, chiar la vest de Poniente, cu propria faleză cu cafenele și un ritm mai lent.", good: "Apă liniștită, familii, seri la mare" },
+        { key: "Sierra Cortina", img: "", text: "O zonă rezidențială pe deal, între Benidorm și Finestrat, lângă terenurile de golf și aproape de Terra Mítica, cu priveliști spre golf.", good: "Golf, spațiu, priveliști" }
+      ],
+      goodFor: "Potrivit pentru",
+      homesIn1: "1 locuință în {area}", homesInN: "{n} locuințe în {area}",
+      doTitle: "Ce merită făcut",
+      todo: [
+        ["Balcón del Mediterráneo", "Belvederea albă dintre cele două plaje, imaginea clasică a Benidormului la apus."],
+        ["Tapas în orașul vechi", "Plimbă-te prin casco antiguo pentru taverne, vermut și cele mai proaspete fructe de mare."],
+        ["Traseele din Sierra Helada", "Mergi pe faleza de deasupra Levante pentru priveliști peste tot golful, până la insulă."],
+        ["Isla de Benidorm", "Ia micul feribot până pe insulă pentru snorkeling și o după-amiază liniștită."],
+        ["Parcuri tematice", "Terra Mítica, Aqualandia și Terra Natura, la un drum scurt, pentru o zi plină."],
+        ["Apusuri pe Poniente", "Plaja largă din vest este locul perfect când soarele coboară în mare."]
+      ],
+      picsTitle: "Benidorm în imagini",
+      pics: [["bay-aerial", "Golful văzut de sus"], ["cove", "Un golfuleț ascuns"], ["palms", "Țărmuri cu palmieri"], ["golden-hour", "Ora de aur pe plajă"], ["sailboats", "Velieri lângă port"], ["towers", "O siluetă urbană inconfundabilă"]],
+      endTitle: "Găsește-ți baza în Benidorm"
+    },
+
+    about: {
+      title: "Despre Domia Stays | Închirieri de vacanță în Benidorm",
+      desc: "Domia Stays Group este o echipă locală de închirieri de vacanță din Benidorm. Fiecare locuință este verificată, pregătită și întreținută de oameni care locuiesc aici.",
+      h1: "Despre Domia Stays",
+      lead: "O agenție locală cu o viziune internațională, construită pe o singură idee: fiecare sejur să fie simplu.",
+      storyTitle: "Feel at home, anywhere",
+      story: [
+        "Domia Stays Group s-a născut pe Costa Blanca dintr-o convingere simplă: o locuință de vacanță trebuie să fie simplă, atât pentru oaspetele care o rezervă, cât și pentru proprietarul care ne-o încredințează. Suntem o echipă locală în Benidorm și tratăm fiecare locuință ca pe a noastră.",
+        "Rămânem intenționat suficient de mici ca să ne pese. Fiecare proprietate este verificată, amenajată, fotografiată și întreținută de oameni care locuiesc aici, astfel încât ce vede oaspetele online este exact ce găsește la sosire. Standarde de ospitalitate, experiență imobiliară și atenție la venituri, toate în slujba unei promisiuni: feel at home, anywhere."
+      ],
+      imgAlt: "Balcón del Mediterráneo din orașul vechi al Benidormului",
+      valuesTitle: "În ce credem",
+      values: [
+        ["Local și disponibil", "Oameni reali în Benidorm, la un mesaj pe WhatsApp distanță."],
+        ["Alese cu grijă, prezentate onest", "Locuințe în care am sta și noi cu plăcere. Fără surprize la sosire."],
+        ["Simplu, de la început până la sfârșit", "Rezervarea, sosirea, sejurul, plecarea: fiecare pas făcut ușor."]
+      ],
+      endTitle: "Vino să stai la noi"
+    },
+
+    guest: {
+      title: "Informații pentru oaspeți: check-in, chei și întrebări | Domia Stays",
+      desc: "Orele de check-in și check-out, cheile, garanția, Wi-Fi, animalele de companie și cum contactezi echipa Domia Stays în timpul sejurului în Benidorm.",
+      h1: "Informații pentru oaspeți",
+      lead: "Tot ce ai nevoie pentru un sejur fără griji: sosirea, lucrurile esențiale și cum ne contactezi.",
+      everyTitle: "La fiecare sejur",
+      every: [
+        ["Kit de bun venit inclus", "Produse esențiale alese cu grijă, rezerve și un ghid personal al Costa Blanca."],
+        ["Standarde înalte pentru oaspeți", "Lenjerie de calitate hotelieră, produse de îngrijire și o locuință complet pregătită înainte de fiecare sosire."]
+      ],
+      faqTitle: "Întrebări frecvente",
+      faq: [
+        ["Care sunt orele de check-in și check-out?", "Check-in între {from} și {until}, iar check-out până la {out}. Ajungi în afara acestui interval? Scrie-ne pe WhatsApp și facem tot posibilul să găsim o soluție."],
+        ["Cum primesc cheile?", "Majoritatea locuințelor au yală inteligentă sau cutie de chei cu un cod pe care ți-l trimitem înainte de sosire; la unele te întâmpinăm personal. Primești indicații clare și tot ce îți trebuie cu o zi înainte de check-in."],
+        ["Este necesară o garanție?", "Legea spaniolă cere o garanție returnabilă și un act de identitate la check-in. Garanția se returnează după check-out, după ce confirmăm că locuința este în ordine (de obicei în câteva zile)."],
+        ["Îi înregistrați pe oaspeți la poliție?", "Da. Legea spaniolă cere înregistrarea oaspeților; ne ocupăm digital de ea înainte sau la sosire, ca totul să fie în regulă fără nicio grijă pentru tine."],
+        ["Există Wi-Fi și aer condiționat?", "Fiecare locuință are Wi-Fi rapid și aer condiționat. Numele rețelei și parola sunt în ghidul de bun venit și afișate în apartament."],
+        ["Sunt acceptate animalele de companie?", "Unele locuințe acceptă animale, după regulile proprietarului. Întreabă-ne înainte de rezervare și îți găsim apartamentul potrivit."],
+        ["Prețurile includ TVA?", "Da. Din 1 decembrie 2026, sejururile de cel mult 30 de nopți în Spania au TVA de 10%, iar prețul pe care îl vezi la rezervare îl include deja."],
+        ["Care este cel mai lung sejur pe care îl pot rezerva?", "Până la 10 nopți: limita pentru o închiriere de vacanță în Comunitat Valenciana. Plănuiești un sejur mai lung pentru muncă sau studii? Scrie-ne și îți spunem ce este posibil."],
+        ["Cum primesc ajutor în timpul sejurului?", "Cel mai rapid pe WhatsApp: îți răspunde o persoană reală, din zonă, la {phone}. Ne poți scrie și la {email}."]
+      ],
+      knowTitle: "Bine de știut",
+      know: [
+        ["Cum ajungi", "Aeroportul Alicante-Elche (ALC) este la aproximativ 45 de minute. Putem organiza un transfer la cerere."],
+        ["Regulile casei", "Respectă orele de liniște ale clădirii, fără petreceri, și lasă locuința așa cum ai găsit-o. Regulile complete sunt în fiecare apartament."],
+        ["Urgențe", "112 pentru orice urgență. O problemă care nu e urgentă în apartament? Scrie-ne și o rezolvăm repede."]
+      ],
+      endTitle: "Mai ai o întrebare?"
+    },
+
+    contact: {
+      title: "Contact Domia Stays | Închirieri de vacanță în Benidorm",
+      desc: "Scrie-i echipei Domia Stays pe WhatsApp, pe e-mail sau prin formular. Îți răspundem personal, de obicei în aceeași zi.",
+      h1: "Contact",
+      lead: "Spune-ne datele și cine vine. Îți răspundem personal, de obicei în aceeași zi.",
+      waLabel: "WhatsApp, cel mai rapid", emailLabel: "E-mail", phoneLabel: "Telefon", based: "Suntem în",
+      owner: "Ești proprietar?", ownerLink: "Vezi cum funcționează administrarea",
+      formTitle: "Trimite o cerere",
+      name: "Numele tău", namePh: "ex. Ana Popescu", dates: "Date", datesPh: "ex. 12–19 aug.",
+      guests: "Oaspeți", guestOpts: ["1 adult", "2 adulți", "2 adulți + copii", "Familie / grup (4+)"],
+      message: "Ce cauți?", messagePh: "Vedere la mare, aproape de orașul vechi, un golf liniștit…",
+      send: "Trimite pe WhatsApp", sendEmail: "Trimite pe e-mail",
+      note: "Deschide WhatsApp sau aplicația de e-mail cu detaliile gata de trimis. Nu ai nevoie de cont.",
+      msgIntro: "Bună, Domia Stays! Aș dori informații despre un sejur.", msgName: "Nume", msgDates: "Date", msgGuests: "Oaspeți", msgLooking: "Caut",
+      subject: "Cerere de sejur"
+    },
+
+    legal: {
+      title: "Aviz legal | Domia Stays",
+      desc: "Datele companiei Domia Stays, condițiile de utilizare a acestui site și unde găsești politica de confidențialitate.",
+      h1: "Aviz legal",
+      lead: "Cine administrează acest site și condițiile de utilizare. Traducere de curtoazie: versiunea în spaniolă este cea care face fe.",
+      cardTitle: "Cine suntem",
+      f: { company: "Companie", trade: "Nume comercial", taxId: "Cod fiscal (NIF)", address: "Sediu social", email: "E-mail", phone: "Telefon", registry: "Registrul Comerțului", web: "Site" },
+      inFormation: "în curs de constituire", provisional: "provizoriu",
+      registryPending: "În curs de înregistrare. Datele vor apărea aici după înscrierea companiei în Registrul Comerțului.",
+      sections: [
+        ["Acest site", ["{site} prezintă locuințele de vacanță administrate de Domia Stays în Benidorm și pe Costa Blanca, precum și serviciul nostru de administrare pentru proprietari. Este administrat de {name}, ale cărei date se află pe această pagină.", "{booking}"]],
+        ["Utilizarea site-ului", ["Poți naviga liber pe acest site, fără înregistrare. Te rugăm să îl folosești legal și să nu încerci să-l perturbi sau să-i copiezi conținutul în scop comercial."]],
+        ["Locuințe, prețuri și licențe", ["Păstrăm locuințele, fotografiile și prețurile de pe acest site cât mai exacte. Prețurile sunt orientative și variază în funcție de sezon, date și durata sejurului. Prețul și condițiile care se aplică sejurului tău sunt cele confirmate la rezervare.", "{licences}"]],
+        ["Fotografii, texte și marcă", ["Textele, fotografiile, videoclipurile, logo-ul și designul acestui site aparțin Domia Stays sau sunt folosite cu permisiune. Poți distribui linkuri către orice pagină, dar te rugăm să nu copiezi sau să refolosești conținutul fără acordul nostru scris."]],
+        ["Linkuri către alte site-uri", ["Linkurile către WhatsApp, Google Maps, platforme de rezervare și alte site-uri sunt pentru comoditatea ta. Nu răspundem de conținutul lor sau de modul în care îți folosesc datele."]],
+        ["Disponibilitate", ["Ne străduim ca site-ul să fie mereu online și fără erori, dar nu putem garanta acest lucru și putem modifica oricând conținutul."]],
+        ["Datele tale personale", ["Modul în care folosim datele pe care ni le trimiți este explicat în {privacy}. Acest site nu folosește cookie-uri."]],
+        ["Legea aplicabilă", ["Aceste condiții sunt guvernate de legea spaniolă. Orice litigiu va fi soluționat de instanțele stabilite de lege. Dacă ești consumator, acestea sunt de obicei instanțele de la domiciliul tău."]]
+      ],
+      booking: "Rezervările făcute pe {booking}, site-ul nostru de rezervări, sau pe platforme precum Airbnb și Booking.com urmează condițiile afișate acolo la rezervare.",
+      bookingNoSite: "Rezervările făcute pe platforme precum Airbnb și Booking.com urmează condițiile afișate acolo la rezervare.",
+      licences: "Numărul de înregistrare turistică al fiecărei locuințe apare pe pagina ei."
+    },
+
+    privacy: {
+      title: "Politica de confidențialitate | Domia Stays",
+      desc: "Cum folosește Domia Stays datele pe care ni le trimiți, cine le primește, cât timp le păstrăm și cum îți exerciți drepturile. Fără cookie-uri.",
+      h1: "Politica de confidențialitate",
+      lead: "Ce facem cu datele tale, pe înțelesul tuturor. Traducere de curtoazie: versiunea în spaniolă este cea care face fe.",
+      cardTitle: "Cine este responsabil",
+      cardNote: "Pentru orice întrebare despre datele tale, scrie-ne la {email}.",
+      sections: [
+        ["Ce colectăm și când", [[
+          ["Când ne contactezi", "Formularele de pe acest site nu trimit nimic singure. Ele deschid WhatsApp sau aplicația de e-mail cu mesajul pregătit, iar tu decizi dacă îl trimiți. Dacă îl trimiți, primim ce ai scris: de obicei numele, telefonul sau adresa de e-mail, datele, numărul de oaspeți și mesajul."],
+          ["Când stai într-una dintre locuințele noastre", "Legea spaniolă ne obligă să înregistrăm identitatea și detaliile sejurului fiecărui oaspete și să le trimitem Ministerului de Interne (SES.Hospedajes)."],
+          ["Când ești proprietar", "Dacă ne întrebi despre serviciul de administrare, folosim datele tale de contact și detaliile proprietății pentru a pregăti o ofertă și, dacă mergi mai departe, pentru a gestiona contractul."],
+          ["Când vizitezi acest site", "Nu există cookie-uri, analiză de trafic sau instrumente de publicitate. Site-ul este găzduit pe GitHub Pages, ale cărui servere înregistrează date tehnice, precum adresa IP, pentru a livra paginile și a le păstra în siguranță."]
+        ]]],
+        ["De ce le folosim", [[
+          ["Ca să-ți răspundem", "Răspunsul la întrebări și pregătirea sejurului sau a ofertei cerute sunt pași făcuți la cererea ta înainte de un contract (articolul 6.1.b din GDPR)."],
+          ["Ca să oferim serviciul", "Grija pentru sejurul tău sau administrarea proprietății tale sunt necesare pentru executarea contractului (articolul 6.1.b)."],
+          ["Ca să ne respectăm obligațiile legale", "Înregistrarea oaspeților, facturile și evidențele contabile sunt cerute de lege (articolul 6.1.c)."],
+          ["Ca site-ul să funcționeze", "Găzduirea sigură a site-ului este în interesul nostru legitim (articolul 6.1.f)."]
+        ], "Nu folosim datele tale pentru publicitate și nu le vindem niciodată. Îți trimitem noutăți sau oferte doar dacă ne ceri."]],
+        ["Cine le primește", [[
+          "WhatsApp sau furnizorul tău de e-mail, oricare dintre ele îl folosești ca să ne scrii.",
+          "Platforme de rezervare precum Airbnb sau Booking.com, când rezervi prin ele. Ele îți tratează datele conform propriilor politici de confidențialitate.",
+          "Companii care lucrează pentru noi, precum programul de rezervări și contabilul nostru, doar în măsura în care au nevoie și pe bază de contract.",
+          "Ministerul de Interne și autoritățile fiscale, când legea o cere."
+        ], "Unii dintre acești furnizori, precum GitHub, au sediul în Statele Unite. Transferurile se bazează pe garanțiile prevăzute de GDPR, precum clauzele contractuale standard ale Comisiei Europene."]],
+        ["Cât timp le păstrăm", [[
+          "Cererile care nu duc la o rezervare sau la un contract: până la 12 luni de la ultimul nostru mesaj.",
+          "Evidențele de înregistrare a oaspeților: trei ani de la sejur, cum cere legea.",
+          "Rezervări, contracte și facturi: cât cer legislația fiscală și comercială, în general șase ani."
+        ]]],
+        ["Drepturile tale", ["Poți cere să vezi datele pe care le avem despre tine, să le corectezi, să le ștergi, să restrângi sau să te opui folosirii lor ori să le primești într-un format pe care îl poți folosi în altă parte. Scrie-ne la {email} și îți răspundem în cel mult o lună. Este posibil să-ți cerem să confirmi cine ești.", "Dacă nu ești mulțumit de răspuns, poți depune o plângere la Agenția Spaniolă pentru Protecția Datelor, la {aepd}."]],
+        ["Cookie-uri", ["Acest site nu folosește cookie-uri sau tehnologii similare, deci nu ai nimic de acceptat sau de refuzat. Dacă asta se schimbă, vom actualiza această pagină și îți vom cere acordul înainte de a folosi orice cookie care nu este strict necesar."]]
+      ],
+      formNote: "Folosim datele tale doar ca să-ți răspundem."
+    },
+
+    notFound: {
+      title: "Pagina nu a fost găsită | Domia Stays",
+      h1: "Această pagină nu este aici.",
+      text: "Poate a fost mutată sau linkul este vechi.",
+      home: "Mergi la prima pagină", homes: "Vezi locuințele"
+    },
+
+    reviews: { via: "prin {source}", stars: "{n} din 5" }
+  };
+
+  var api = { en: en, es: es, ro: ro };
   g.DomiaCopy = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

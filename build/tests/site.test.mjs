@@ -19,7 +19,8 @@ const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
 let refs = 0;
 for (const file of pages) {
   const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  const es = /\.es\.html$/.test(file);
+  const lang = (file.match(/\.(es|ro)\.html$/) || [, 'en'])[1];
+  const example = /^properties_/.test(file) && data.some(h => h.example && file.startsWith('properties_' + h.id + '.'));
   const bad = [];
   const attr = /(?:href|src|poster|data-src|data-src-sm|action)="([^"]*)"/g; let m;
   const list = [];
@@ -34,14 +35,15 @@ for (const file of pages) {
     if (!fs.existsSync(path.join(ROOT, clean))) bad.push('missing file ' + u);
   }
   ok(`${file}: every link, image and script it points to exists`, bad.length === 0, bad.slice(0, 4).join(', '));
-  ok(`${file}: language attribute`, new RegExp('<html lang="' + (es ? 'es' : 'en') + '"').test(html));
+  ok(`${file}: language attribute`, new RegExp('<html lang="' + lang + '"').test(html));
   ok(`${file}: exactly one main heading`, (html.match(/<h1[\s>]/g) || []).length === 1, String((html.match(/<h1[\s>]/g) || []).length));
   const title = (html.match(/<title>(.*?)<\/title>/) || [])[1] || '';
   const desc = (html.match(/<meta name="description" content="(.*?)"/) || [])[1] || '';
   ok(`${file}: has a title`, title.length > 10, title);
+  if (example) ok(`${file}: example home is hidden from Google (noindex, no structured data)`, html.includes('<meta name="robots" content="noindex">') && !html.includes('application/ld+json') && !html.includes('rel="canonical"'));
   if (file !== '404.html') {
     ok(`${file}: has a description`, desc.length >= 50, desc.length + ' chars');
-    ok(`${file}: canonical and language alternates`, html.includes('<link rel="canonical" href="' + site.url + '/') && (html.match(/rel="alternate" hreflang=/g) || []).length === 3);
+    if (!example) ok(`${file}: canonical and language alternates`, html.includes('<link rel="canonical" href="' + site.url + '/') && (html.match(/rel="alternate" hreflang=/g) || []).length === 4);
     ok(`${file}: share image is an absolute address`, html.includes('<meta property="og:image" content="' + site.url + '/assets/'));
   }
   ok(`${file}: every image has alt text set`, !/<img(?![^>]*\balt=)[^>]*>/.test(html));
@@ -52,12 +54,13 @@ for (const file of pages) {
 const titles = {}, descs = {};
 for (const file of pages) { const html = fs.readFileSync(path.join(ROOT, file), 'utf8'); const t = (html.match(/<title>(.*?)<\/title>/) || [])[1]; (titles[t] = titles[t] || []).push(file); }
 ok('every page has its own title', Object.values(titles).every(v => v.length === 1), Object.entries(titles).filter(([, v]) => v.length > 1).map(([k, v]) => k + ' x' + v.length).join('; '));
-ok('every page exists in English and Spanish', pages.filter(f => f !== '404.html' && !f.endsWith('.es.html')).every(f => pages.includes(f.replace('.html', '.es.html'))));
-ok('each published home has a page in both languages', data.filter(h => h.status !== 'hidden').every(h => pages.includes(`properties_${h.id}.html`) && pages.includes(`properties_${h.id}.es.html`)));
+ok('every page exists in English, Spanish and Romanian', pages.filter(f => f !== '404.html' && !/\.(es|ro)\.html$/.test(f)).every(f => pages.includes(f.replace('.html', '.es.html')) && pages.includes(f.replace('.html', '.ro.html'))));
+ok('each published home has a page in all three languages', data.filter(h => h.status !== 'hidden').every(h => ['', '.es', '.ro'].every(x => pages.includes(`properties_${h.id}${x}.html`))));
 const css = fs.readFileSync(ROOT + '/css/site.css', 'utf8');
 ok('stylesheet: every font it loads exists', [...css.matchAll(/url\((\.\.\/[^)]+)\)/g)].every(m => fs.existsSync(path.join(ROOT, 'css', m[1]))));
 const sm = fs.readFileSync(ROOT + '/sitemap.xml', 'utf8');
-ok('sitemap lists every page', pages.filter(f => f !== '404.html').every(f => sm.includes('<loc>' + site.url + '/' + (f === 'index.html' ? '' : f) + '</loc>')));
+const isExample = f => data.some(h => h.example && f.startsWith('properties_' + h.id + '.'));
+ok('sitemap lists every page except example homes', pages.filter(f => f !== '404.html' && !isExample(f)).every(f => sm.includes('<loc>' + site.url + '/' + (f === 'index.html' ? '' : f) + '</loc>')) && pages.filter(isExample).every(f => !sm.includes('/' + f + '<')));
 
 /* ================= B. browser checks ================= */
 const browser = await launch();
@@ -78,8 +81,8 @@ const lastUrl = (page) => page.evaluate(() => window.__urls[window.__urls.length
 const D = await newPage({ viewport: { width: 1440, height: 900 } });
 
 // --- navigation, both ways, both languages
-for (const lang of ['en', 'es']) {
-  const suf = lang === 'es' ? '.es.html' : '.html';
+for (const lang of ['en', 'es', 'ro']) {
+  const suf = lang === 'en' ? '.html' : '.' + lang + '.html';
   await D.goto(BASE + 'index' + suf, { waitUntil: 'load' });
   const expected = ['properties', 'benidorm', 'owners', 'about', 'contact'];
   for (let i = 0; i < expected.length; i++) {
@@ -92,15 +95,17 @@ for (const lang of ['en', 'es']) {
   await D.goBack(); ok(`${lang}: the browser Back button returns to the previous page`, fileOf(D) === 'contact' + suf);
   await D.goForward(); ok(`${lang}: the browser Forward button works`, fileOf(D) === 'index' + suf);
   const footer = await D.locator('.ftr__col a[href$=".html"]').evaluateAll(a => a.map(x => x.getAttribute('href')));
-  ok(`${lang}: footer links stay in the same language`, footer.length >= 7 && footer.every(h => lang === 'es' ? h.endsWith('.es.html') : !h.endsWith('.es.html')), footer.join(' '));
+  ok(`${lang}: footer links stay in the same language`, footer.length >= 7 && footer.every(h => lang === 'en' ? !/\.(es|ro)\.html$/.test(h) : h.endsWith(suf)), footer.join(' '));
 }
 // --- language switch on every page keeps you on the same page
-for (const file of pages.filter(f => f !== '404.html' && !f.endsWith('.es.html'))) {
+for (const file of pages.filter(f => f !== '404.html' && !/\.(es|ro)\.html$/.test(f))) {
   await D.goto(BASE + file, { waitUntil: 'load' });
   await Promise.all([D.waitForNavigation(), D.click('.hdr__tools .lang a[lang=es]')]);
   const there = fileOf(D) === file.replace('.html', '.es.html') && (await D.evaluate(() => document.documentElement.lang)) === 'es';
+  await Promise.all([D.waitForNavigation(), D.click('.hdr__tools .lang a[lang=ro]')]);
+  const ro = fileOf(D) === file.replace('.html', '.ro.html') && (await D.evaluate(() => document.documentElement.lang)) === 'ro';
   await Promise.all([D.waitForNavigation(), D.click('.hdr__tools .lang a[lang=en]')]);
-  ok(`language switch on ${file} goes to Spanish and back`, there && fileOf(D) === file);
+  ok(`language switch on ${file} goes to Spanish, Romanian and back`, there && ro && fileOf(D) === file);
 }
 
 // --- home page
@@ -253,12 +258,14 @@ ok('owners: the calculator button opens the calculator', fileOf(D) === 'owner-ca
 {
   const lines = async f => { await D.goto(BASE + f, { waitUntil: 'load' }); return D.evaluate(() => { document.querySelectorAll('details').forEach(d => d.open = true); const a = document.body.innerText.split('\n'); document.querySelectorAll('[alt],[aria-label],[placeholder],[title]').forEach(e => ['alt', 'aria-label', 'placeholder', 'title'].forEach(k => e.getAttribute(k) && a.push(e.getAttribute(k)))); document.querySelectorAll('option').forEach(o => a.push(o.textContent)); a.push(document.title, (document.querySelector('meta[name=description]') || {}).content || ''); return [...new Set(a.map(x => x.trim()).filter(Boolean))]; }); };
   const english = /\b(the|and|of|to|with|your|our|for|from|home|homes|at|breadcrumb|menu|close|open|search|send|name|phone|message|guests|bedrooms|area|about|contact|owners|language|skip|next|previous|photo|photos|book|read|more|show|all|any)\b/i;
-  const left = [];
-  for (const f of pages.filter(f => f !== '404.html' && !f.endsWith('.es.html'))) {
-    const en = await lines(f), es = new Set(await lines(f.replace('.html', '.es.html')));
-    for (const l of en) if (es.has(l) && english.test(l.split(site.tagline).join('')) && !data.some(h => h.name === l)) left.push(f.replace('.html', '.es.html') + ': "' + l.slice(0, 60) + '"');
+  for (const [x, name] of [['es', 'Spanish'], ['ro', 'Romanian']]) {
+    const left = [];
+    for (const f of pages.filter(f => f !== '404.html' && !/\.(es|ro)\.html$/.test(f))) {
+      const en = await lines(f), other = new Set(await lines(f.replace('.html', '.' + x + '.html')));
+      for (const l of en) if (other.has(l) && !(x === 'ro' && l === 'Contact') && english.test(l.split(site.tagline).join('')) && !data.some(h => h.name === l)) left.push(f.replace('.html', '.' + x + '.html') + ': "' + l.slice(0, 60) + '"');
+    }
+    ok(name + ' pages: no text left in English', left.length === 0, left.slice(0, 5).join('; '));
   }
-  ok('Spanish pages: no text left in English', left.length === 0, left.slice(0, 5).join('; '));
 }
 
 // --- every D shape keeps the proportions of a real D, on a computer and on a phone
@@ -363,8 +370,8 @@ for (const [f, es] of [['legal.html', false], ['legal.es.html', true], ['privacy
   ok(`${f}: shows the company exactly as registered, with its tax number and registered address`, html.includes(L_esc(site.registeredName) + (forming ? (es ? ' (en constitución)' : ' (in formation)') : '')) && html.includes(site.taxId + (forming ? ' (provisional)' : '')) && html.includes(L_esc(site.registeredAddress)) && html.includes('mailto:' + site.email));
 }
 ok('privacy policy: names the Spanish data protection agency and says there are no cookies', ['privacy.html', 'privacy.es.html'].every(f => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); return h.includes('https://www.aepd.es') && /cookies/i.test(h); }));
-ok('every page links to the legal notice and the privacy policy in its footer', pages.every(f => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); const es = f.endsWith('.es.html'); return h.includes('<a href="' + (es ? 'legal.es.html' : 'legal.html') + '">') && h.includes('<a href="' + (es ? 'privacy.es.html' : 'privacy.html') + '">'); }));
-ok('every form that collects details links to the privacy policy', pages.filter(f => /data-(contact|enquiry)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))).every(f => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); return (h.match(/href="privacy(\.es)?\.html"/g) || []).length >= 2; }));
+ok('every page links to the legal notice and the privacy policy in its footer', pages.every(f => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); const x = (f.match(/\.(es|ro)\.html$/) || [''])[0] || '.html'; return h.includes('<a href="legal' + x + '">') && h.includes('<a href="privacy' + x + '">'); }));
+ok('every form that collects details links to the privacy policy', pages.filter(f => /data-(contact|enquiry)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8'))).every(f => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); return (h.match(/href="privacy(\.es|\.ro)?\.html"/g) || []).length >= 2; }));
 ok('every page keeps its own colours: browsers and dark-mode extensions may not repaint it', pages.every(f => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); return h.includes('<meta name="color-scheme" content="only light">') && h.includes('<meta name="darkreader-lock">'); }) && /:root\{color-scheme:only light\}/.test(fs.readFileSync(path.join(ROOT, 'css/site.css'), 'utf8')));
 ok('no page loads anything from another website (so no consent banner is needed)', pages.every(f => !/<(script|link|img|iframe|video|source)[^>]+(src|href)="https?:\/\//.test(fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/<link rel="(canonical|alternate)"[^>]*>/g, ''))));
 {

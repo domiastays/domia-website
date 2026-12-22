@@ -4,160 +4,180 @@
     <loc>https://domiastays.es/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/index.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/index.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/index.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/index.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/index.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/index.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/properties.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/properties.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/properties.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/properties.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/properties.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/properties.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/owners.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/owners.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/owners.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/owners.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/owners.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/owners.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/owners.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/owners.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/owners.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/owners.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/owners.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/owners.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/owner-calculator.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/owner-calculator.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/owner-calculator.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/owner-calculator.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/owner-calculator.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/owner-calculator.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/owner-calculator.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/owner-calculator.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/owner-calculator.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/owner-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/owner-calculator.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/owner-calculator.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/benidorm.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/benidorm.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/benidorm.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/benidorm.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/benidorm.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/benidorm.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/benidorm.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/benidorm.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/benidorm.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/benidorm.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/benidorm.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/benidorm.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/about.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/about.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/about.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/about.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/about.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/about.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/about.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/about.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/about.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/about.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/about.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/guest-info.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/guest-info.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/guest-info.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/guest-info.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/guest-info.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/guest-info.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/guest-info.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/guest-info.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/guest-info.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/guest-info.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/guest-info.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/guest-info.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/contact.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/contact.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/contact.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/contact.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/contact.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/contact.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/contact.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/contact.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/contact.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/contact.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/legal.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/legal.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/legal.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/legal.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/legal.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/legal.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/legal.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/legal.ro.html"/>
+  </url>
+  <url>
+    <loc>https://domiastays.es/legal.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/legal.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/legal.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/privacy.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/privacy.ro.html"/>
   </url>
   <url>
     <loc>https://domiastays.es/privacy.es.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/privacy.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/privacy.ro.html"/>
   </url>
   <url>
-    <loc>https://domiastays.es/properties_mirador-del-levante.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_mirador-del-levante.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_mirador-del-levante.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_mirador-del-levante.es.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_mirador-del-levante.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_mirador-del-levante.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_casa-poniente.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_casa-poniente.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_casa-poniente.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_casa-poniente.es.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_casa-poniente.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_casa-poniente.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_estudio-casco-antiguo.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_estudio-casco-antiguo.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_estudio-casco-antiguo.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_estudio-casco-antiguo.es.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_estudio-casco-antiguo.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_estudio-casco-antiguo.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_suite-rincon-de-loix.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_suite-rincon-de-loix.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_suite-rincon-de-loix.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_suite-rincon-de-loix.es.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_suite-rincon-de-loix.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_suite-rincon-de-loix.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_atico-sierra-cortina.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_atico-sierra-cortina.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_atico-sierra-cortina.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_atico-sierra-cortina.es.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_atico-sierra-cortina.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_atico-sierra-cortina.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_balcon-del-mar.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_balcon-del-mar.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_balcon-del-mar.es.html"/>
-  </url>
-  <url>
-    <loc>https://domiastays.es/properties_balcon-del-mar.es.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/properties_balcon-del-mar.html"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/properties_balcon-del-mar.es.html"/>
+    <loc>https://domiastays.es/privacy.ro.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://domiastays.es/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://domiastays.es/privacy.es.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://domiastays.es/privacy.ro.html"/>
   </url>
 </urlset>
