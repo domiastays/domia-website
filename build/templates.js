@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261227a';
+  var ASSET_VERSION = '20261227b';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -292,7 +292,8 @@
     }
 
     s += homesSec;
-    s += '<section class="sec intro">\n<div class="wrap intro__in">\n<div class="intro__media">' + siteImg('bay-from-hills', c.introAlt, '(min-width: 900px) 36vw, 80vw') + '</div>\n';
+    // not lazy: the photo is fetched quietly after the first screen, so it is already there when the visitor scrolls to it
+    s += '<section class="sec intro">\n<div class="wrap intro__in">\n<div class="intro__d">\n<div class="intro__media"><img src="assets/img/bay-from-hills-d.webp" srcset="assets/img/bay-from-hills-d-sm.webp 640w, assets/img/bay-from-hills-d.webp 1000w" sizes="(min-width: 900px) 460px, min(80vw, 340px)" width="1000" height="1300" alt="' + esc(c.introAlt) + '" fetchpriority="low"></div>\n<span class="intro__ring" aria-hidden="true"></span>\n</div>\n';
     s += '<div class="intro__text"><h2 class="h2">' + esc(c.introTitle) + '</h2>\n<p class="lead">' + esc(c.introText) + '</p>\n' + includesList + '\n' + guestLink + '</div>\n</div>\n</section>\n';
     s += appShow(ctx);
     var quote = ('“' + site.tagline + '”').split(' ').map(function (w, i) { return '<span class="w" style="--i:' + i + '"><span>' + esc(w) + '</span></span>'; }).join(' ');

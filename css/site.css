@@ -691,11 +691,26 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
 .marquee span{padding:0 22px;font-family:var(--serif);font-size:1.4rem;font-style:italic;color:var(--gold-light)}
 .marquee i{font-style:normal;font-size:.6rem;color:var(--gold)}
 .intro__in{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
-.intro__media{aspect-ratio:.94;width:min(80vw,340px);overflow:hidden;isolation:isolate;margin-left:calc(var(--gutter)*-1);border-radius:0 999px 999px 0;background:#E7E2D8}
-.intro__media img{width:100%;height:100%;object-fit:cover}
+.intro__d{position:relative;aspect-ratio:.94;width:min(80vw,340px);margin-left:calc(var(--gutter)*-1);transform-origin:left center}
+.intro__media{position:absolute;inset:0;overflow:hidden;isolation:isolate;border-radius:0 999px 999px 0;background:linear-gradient(#B4BAB6,#C8BFA8 40%,#7D7A5E 70%,#5A5038)}
+.intro__media img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover}
+.intro__ring{position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:0 999px 999px 0;pointer-events:none;-webkit-mask-image:conic-gradient(from 270deg at 50% 50%,#000 var(--ring,360deg),transparent 0);mask-image:conic-gradient(from 270deg at 50% 50%,#000 var(--ring,360deg),transparent 0)}
 .intro__text .lead{margin:18px 0 30px}
 .intro__text .tlink{margin-top:24px}
-@media (min-width:900px){.intro__in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,104px)}.intro__media{margin-left:0;width:min(100%,460px)}}
+@media (min-width:900px){.intro__in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,104px)}.intro__d{margin-left:0;width:min(100%,460px)}}
+/* the D is never hidden: the photo drifts slowly by itself and, in browsers with scroll-linked animation,
+   the D glides in, the photo pans and the gold line draws in step with the scroll */
+@media (prefers-reduced-motion:no-preference){
+  .intro__media img{animation:d-drift 14s ease-in-out infinite alternate}
+  @keyframes d-drift{from{transform:scale(1.03)}to{transform:scale(1.12) translate3d(-1.6%,0,0)}}
+  @supports (animation-timeline:view()){
+    .intro__d{view-timeline:--d block;animation:d-glide cubic-bezier(.2,.7,.2,1) both;animation-timeline:--d;animation-range:cover 0% cover 45%}
+    .intro__media img{animation:d-drift 14s ease-in-out infinite alternate,d-pan linear both;animation-timeline:auto,--d}
+    .intro__ring{animation:ring-draw linear both;animation-timeline:--d;animation-range:cover 15% cover 50%}
+    @keyframes d-glide{from{transform:translate3d(-12%,0,0) scale(.88)}to{transform:none}}
+    @keyframes d-pan{from{translate:0 -6.5%}to{translate:0 6.5%}}
+  }
+}
 .band--tall{min-height:clamp(540px,80vh,840px)}
 .band__quote .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .1em .14em 0;margin:0 -.1em -.14em 0}
 .band__quote .w > span{display:inline-block}
@@ -723,9 +738,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
   .marquee__track{animation:marquee 48s linear infinite}
   .marquee:hover .marquee__track{animation-play-state:paused}
   .dfig{transition:border-color .6s ease}
-  .js .intro__media.rv{opacity:1;transform:none;background:transparent}
-  .js .intro__media.rv img{clip-path:inset(0 100% 0 0);transform:scale(1.2);transition:clip-path 1.5s cubic-bezier(.2,.7,.2,1),transform 2.1s cubic-bezier(.2,.7,.2,1)}
-  .js .intro__media.rv.is-in img{clip-path:inset(-2px);transform:none}
   .js .card.rv .card__media img:not(.card__alt){transform:scale(1.16)}
   .js .card.rv.is-in .card__media img:not(.card__alt){transform:none;transition:transform 1.7s cubic-bezier(.2,.7,.2,1) var(--rv-d,0s)}
   .js .card.rv.is-in .card__link:hover .card__media img:not(.card__alt){transform:scale(1.035);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
