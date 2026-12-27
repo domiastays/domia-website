@@ -9,6 +9,7 @@ Two scripts check the site in a real browser. They need Node 18+, Google Chrome 
 ```
 SITE_URL=http://127.0.0.1:8765/ node build/tests/site.test.mjs
 SITE_URL=http://127.0.0.1:8765/ node build/tests/admin.test.mjs
+SITE_URL=http://127.0.0.1:8765/ node build/tests/publish.test.mjs
 ```
 
 Optional settings: `CHROME_PATH` (path to Chrome if it is not installed in the usual place),
@@ -24,3 +25,7 @@ the contact form, and the width of every page at five screen sizes. Its expectat
 reorder, delete, change a setting, add a review, and confirm that undoing everything leaves the files exactly
 as they were. The browser's private file system stands in for the website folder, so nothing on disk changes.
 Two things it cannot cover: Chrome's own "choose a folder" window, and reopening a remembered folder.
+
+**publish.test.mjs** checks the manager's **Publish** button against a stand-in for GitHub kept in memory
+(nothing real is contacted): the key setup, publishing when the site changed both here and online, nothing to
+publish, a file changed in both places, new and deleted files, junk files, and an expired key.

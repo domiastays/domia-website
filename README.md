@@ -16,7 +16,7 @@ It is a plain static site. No server, no database, no monthly platform. GitHub P
 | Change the home page style (D-shaped window or full-screen video) | Same manager, **Settings**, *Home page style* |
 | Add a real guest review | Same manager, **Reviews** tab |
 | Change other text (home page, owners page, FAQ) | Edit `build/copy.js`, then save anything in the manager to rebuild |
-| Publish | GitHub Desktop: **Commit to main**, then **Push origin** |
+| Publish | The **Publish** button at the top of the manager |
 
 ## Managing homes (works offline)
 
@@ -37,20 +37,21 @@ Nothing goes online until you publish, so you can experiment freely.
 
 ## The manager as an app
 
-The manager is also online, so Chrome can install it as an app in your Dock: open https://domiastays.github.io/domia-website/admin/ in Chrome, then click the three dots → **Cast, save and share** → **Install Domia manager**. It works exactly like the file: it edits the website folder on your Mac, and you still publish with GitHub Desktop. When the site moves to domiastays.es the address becomes https://domiastays.es/admin/, so install it again from there.
+The manager is also online, so Chrome can install it as an app in your Dock: open https://domiastays.github.io/domia-website/admin/ in Chrome, then click the three dots → **Cast, save and share** → **Install Domia manager**. It works exactly like the file: it edits the website folder on your Mac, and **Publish** sends the changes online. When the site moves to domiastays.es the address becomes https://domiastays.es/admin/, so install it again from there.
 
 ## Publishing
 
-One-time setup: install [GitHub Desktop](https://desktop.github.com), sign in, and clone `domiastays/domia-website` to your computer. That cloned folder is the website folder the manager opens.
+One-time setup: install [GitHub Desktop](https://desktop.github.com), sign in, and clone `domiastays/domia-website` to your computer. That cloned folder is the website folder the manager opens. Then, in the manager, **Help and publishing** walks you through making a publishing key on GitHub (two minutes, once a year).
 
-Each time:
+Each time: click **Publish** at the top of the manager. It saves, then sends every change straight to GitHub. The site updates about a minute later.
 
-1. Save in the manager.
-2. Open GitHub Desktop. The changed files are listed on the left.
-3. Type a short note (for example "Add Casa Azul"), click **Commit to main**, then **Push origin**.
-4. The site updates about a minute later.
+What Publish does for you:
 
-To undo before publishing: in GitHub Desktop, right-click the changed files and choose **Discard changes**. After publishing, every earlier version is still in the History tab and can be restored.
+- If the website was changed online since your folder was last updated (for example by Claude), it brings those changes into your folder first, then publishes yours on top.
+- If the same file was changed both in your folder and online, it publishes nothing and names the file.
+- Files your Mac makes by itself (`.DS_Store` and similar) never go online.
+
+GitHub Desktop still works as before (**Commit to main**, then **Push origin**). Every published version is kept in GitHub's history and can be restored.
 
 ## Pointing your domain at this site
 

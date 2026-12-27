@@ -2,7 +2,7 @@
 
 This is the Domia Stays website: a static site, English, Spanish and Romanian, served by GitHub Pages from `main`.
 It is **domiastays.es**. **domiastays.com** is a separate Lodgify booking site that is not in this repository; link to it, never copy it.
-Read `README.md` first. The owner is not a developer and manages homes with `admin/index.html`.
+Read `README.md` first. The owner is not a developer and manages homes with `admin/index.html`, which also publishes straight to `main` through the GitHub API (its **Publish** button, a per-file three-way compare against the commit the folder last matched). Commits titled "Update from the property manager" are his.
 
 ## How it is built
 
@@ -15,7 +15,7 @@ Read `README.md` first. The owner is not a developer and manages homes with `adm
 
 ## Before you finish a change
 
-Run both tests (`build/tests/README.md`). They cover every link, all three languages, phone and desktop, the forms, the calculator and the property manager.
+Run the tests (`build/tests/README.md`). They cover every link, all three languages, phone and desktop, the forms, the calculator and the property manager.
 
 ## Rules that come from the business
 

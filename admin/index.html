@@ -137,6 +137,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       <span id="status"><span class="dot"></span>No website folder open</span>
       <a class="btn btn--line btn--sm" id="open-site" href="../index.html" target="_blank" rel="noopener" hidden>View website</a>
       <button class="btn btn--gold btn--sm" id="save-all" type="button" hidden>Save changes</button>
+      <button class="btn btn--line btn--sm" id="publish" type="button" hidden>Publish</button>
     </div>
   </div>
   <nav class="tabs" id="tabs" hidden><div class="wrap" role="tablist">
@@ -319,6 +320,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       if (state.textsFile || Object.keys(texts.en).length || Object.keys(texts.es).length || Object.keys(texts.ro).length) { await fs.write('content/texts.json', JSON.stringify(texts, null, 2)); state.textsFile = true; }
       // 3. pages
       var out = Build.generate({ site: site, properties: props, reviews: revs, texts: texts });
+      state.lastOut = out;
       var changed = 0, names = Object.keys(out.files);
       for (var n = 0; n < names.length; n++) if (await fs.writeTextIfChanged(names[n], out.files[names[n]])) changed++;
       // 4. tidy up: pages of removed or hidden homes, photos no longer used, folders of deleted homes
@@ -337,19 +339,142 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       for (var d = 0; d < state.removedIds.length; d++) if (!ids[state.removedIds[d]]) await fs.remove('assets/properties/' + state.removedIds[d], true);
       state.removedIds = []; state.dirty = false; state.lastNotes = out.notes; state.lastSaved = new Date();
       render();
-      toast('Saved. ' + (changed === 1 ? '1 file' : changed + ' files') + ' updated on your computer. Publish when you are ready (see Help and publishing).');
+      toast('Saved. ' + (changed === 1 ? '1 file' : changed + ' files') + ' updated on your computer. Click Publish when you are ready.');
+      return true;
     } catch (x) {
       console.error(x);
       toast('Could not save: ' + x.message, true);
+      return false;
     } finally {
       btn.disabled = false; btn.textContent = 'Save changes';
     }
   }
 
+  /* ---------------- publishing straight to GitHub (no GitHub Desktop needed) ----------------
+     Three-way compare per file: this folder (L), GitHub now (R), and the version this folder last matched (B:
+     the last publish from here, or the commit the folder was cloned/pulled at). Changed only here: upload.
+     Changed only online: download into the folder first. Changed in both: stop and name the files.
+     Generated pages are rebuilt by Save, so this folder's copy always wins for them. */
+  var REPO = 'domiastays/domia-website', BRANCH = 'main', BASE_KEY = 'publish-base', TOKEN_KEY = 'gh-token';
+  var NO_REACH = 'Your publishing key cannot reach the website on GitHub. Make a new key and choose the domia-website repository (Help and publishing).';
+  var TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new?name=Domia+property+manager&description=Publish+the+website+from+the+property+manager&expires_in=366&contents=write';
+  function skipPath(p) { return p.split('/').some(function (x) { return x.charAt(0) === '.' || x === 'node_modules' || x === 'Thumbs.db' || x === 'desktop.ini'; }); }
+  function isGenerated(p) { return p.indexOf('/') < 0 && ((state.lastOut && p in state.lastOut.files) || Build.HOME_PAGE_PATTERN.test(p) || p === 'sitemap.xml'); }
+  function toHex(buf) { return Array.from(new Uint8Array(buf), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join(''); }
+  function toB64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
+  function fromB64(s) { var bin = atob(s.replace(/\s/g, '')), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+  async function blobSha(buf) { // the id git gives a file: sha1("blob <size>\0" + bytes)
+    var head = new TextEncoder().encode('blob ' + buf.byteLength + '\0'), all = new Uint8Array(head.length + buf.byteLength);
+    all.set(head); all.set(new Uint8Array(buf), head.length);
+    return toHex(await crypto.subtle.digest('SHA-1', all));
+  }
+  async function gh(path, method, body) {
+    var r = await fetch('https://api.github.com/repos/' + REPO + path, { method: method || 'GET', cache: 'no-store', headers: { Authorization: 'Bearer ' + state.token, Accept: 'application/vnd.github+json' }, body: body ? JSON.stringify(body) : undefined });
+    if (r.status === 401) throw new Error('GitHub did not accept your publishing key. It may have expired: add a new one in Help and publishing.');
+    if (r.status === 403) throw new Error(NO_REACH);
+    if (!r.ok) { var err = new Error('GitHub answered ' + r.status + '. Try again in a minute.'); err.status = r.status; throw err; }
+    return r.json();
+  }
+  async function remoteTree(commitSha) {
+    var c = await gh('/git/commits/' + commitSha), t = await gh('/git/trees/' + c.tree.sha + '?recursive=1'), files = {}, modes = {};
+    if (t.truncated) throw new Error('The website is too big to compare in one go.');
+    t.tree.forEach(function (x) { if (x.type === 'blob' && !skipPath(x.path)) { files[x.path] = x.sha; modes[x.path] = x.mode; } });
+    return { tree: c.tree.sha, files: files, modes: modes };
+  }
+  async function localTree() {
+    var out = {}, cache = state.shaCache || (state.shaCache = {});
+    async function walk(dir, prefix) {
+      for await (var entry of dir.values()) {
+        var p = prefix + entry.name;
+        if (skipPath(p)) continue;
+        if (entry.kind === 'directory') { await walk(entry, p + '/'); continue; }
+        var f = await entry.getFile(), k = f.size + ':' + f.lastModified;
+        if (!cache[p] || cache[p].k !== k) cache[p] = { k: k, sha: await blobSha(await f.arrayBuffer()) };
+        out[p] = { sha: cache[p].sha, file: f };
+      }
+    }
+    await walk(state.root, '');
+    return out;
+  }
+  async function gitHead() { // the commit this folder was cloned or last pulled at, read from its .git folder
+    try {
+      var head = (await fs.readText('.git/HEAD')).trim();
+      if (/^[0-9a-f]{40}$/.test(head)) return head;
+      var ref = head.replace(/^ref: /, '');
+      try { return (await fs.readText('.git/' + ref)).trim(); } catch (x) { /* packed */ }
+      var line = (await fs.readText('.git/packed-refs')).split('\n').filter(function (l) { return l.slice(41) === ref; })[0];
+      return line ? line.slice(0, 40) : null;
+    } catch (x) { return null; }
+  }
+  async function publish(again) {
+    if (!state.token) { state.tab = 'help'; render(); toast('Add your publishing key first (Help and publishing, step 1).', true); return; }
+    if (state.draft) { toast('Save or close the home you are editing first.', true); return; }
+    var btn = $('#publish'); btn.disabled = true; btn.textContent = 'Publishing…';
+    try {
+      if (!(await saveAll())) return;
+      btn.textContent = 'Publishing…';
+      var head;
+      try { head = (await gh('/git/ref/heads/' + BRANCH)).object.sha; } catch (x) { throw x.status === 404 ? new Error(NO_REACH) : x; }
+      var remote = await remoteTree(head);
+      var baseSha = (await idb('readonly', function (s) { return s.get(BASE_KEY); })) || (await gitHead());
+      if (!baseSha) throw new Error('This folder was not downloaded with GitHub Desktop, so the manager cannot tell what changed. Ask Claude for help.');
+      var base;
+      try { base = baseSha === head ? remote : await remoteTree(baseSha); }
+      catch (x) { if (x.status === 404 || x.status === 422) throw new Error('This folder has a version that never reached GitHub. Open GitHub Desktop, click Push origin once, then publish here.'); throw x; }
+      var local = await localTree(), seen = {}, up = [], down = [], clash = [];
+      Object.keys(local).concat(Object.keys(remote.files)).forEach(function (p) {
+        if (seen[p]) return; seen[p] = true;
+        var L = local[p] && local[p].sha, R = remote.files[p], B = base.files[p];
+        if (L === R) return;
+        if (isGenerated(p) || R === B) up.push(p);
+        else if (L === B) down.push(p);
+        else clash.push(p);
+      });
+      if (clash.length) throw new Error('Nothing was published: ' + clash.slice(0, 4).join(', ') + (clash.length > 4 ? ' and ' + (clash.length - 4) + ' more' : '') + ' changed both here and online. Ask Claude to sort it out.');
+      if (down.length) { // bring the newer online version into this folder first, then publish on top of it
+        if (again) throw new Error('The website changed online while publishing. Click Publish again.');
+        for (var i = 0; i < down.length; i++) {
+          if (remote.files[down[i]]) await fs.write(down[i], new Blob([fromB64((await gh('/git/blobs/' + remote.files[down[i]])).content)]));
+          else await fs.remove(down[i]);
+        }
+        await idb('readwrite', function (s) { return s.put(head, BASE_KEY); });
+        if (down.some(function (p) { return /^(build|admin)\//.test(p); }) && location.protocol === 'file:') {
+          toast('The manager itself was updated online. It will reload now: open the folder again and click Publish.');
+          setTimeout(function () { location.reload(); }, 3000); return;
+        }
+        await connect(state.root);
+        return publish(true);
+      }
+      if (!up.length) { await idb('readwrite', function (s) { return s.put(head, BASE_KEY); }); toast('Nothing new to publish. The website already matches this folder.'); return; }
+      var tree = [];
+      for (var j = 0; j < up.length; j++) {
+        var p = up[j], mode = remote.modes[p] || '100644';
+        btn.textContent = 'Uploading ' + (j + 1) + ' of ' + up.length + '…';
+        if (!local[p]) { tree.push({ path: p, mode: mode, type: 'blob', sha: null }); continue; }
+        var blob = await gh('/git/blobs', 'POST', { content: toB64(await local[p].file.arrayBuffer()), encoding: 'base64' });
+        tree.push({ path: p, mode: mode, type: 'blob', sha: blob.sha });
+      }
+      var t = await gh('/git/trees', 'POST', { base_tree: remote.tree, tree: tree });
+      var c = await gh('/git/commits', 'POST', { message: 'Update from the property manager', tree: t.sha, parents: [head] });
+      try { await gh('/git/refs/heads/' + BRANCH, 'PATCH', { sha: c.sha }); }
+      catch (x) { if (x.status === 422) throw new Error('Someone published at the same moment. Click Publish again.'); throw x; }
+      await idb('readwrite', function (s) { return s.put(c.sha, BASE_KEY); });
+      toast('Published ' + (up.length === 1 ? '1 file' : up.length + ' files') + '. The website updates in about a minute.');
+    } catch (x) {
+      console.error(x); toast(x.message || String(x), true);
+    } finally {
+      btn.disabled = false; btn.textContent = 'Publish';
+    }
+  }
+  async function setToken(t) {
+    state.token = t;
+    await idb('readwrite', function (s) { return t ? s.put(t, TOKEN_KEY) : s.delete(TOKEN_KEY); });
+  }
+
   /* ---------------- views ---------------- */
   function renderChrome() {
     var on = !!state.root;
-    $('#tabs').hidden = !on; $('#save-all').hidden = !on; $('#open-site').hidden = !on;
+    $('#tabs').hidden = !on; $('#save-all').hidden = !on; $('#publish').hidden = !on; $('#open-site').hidden = !on;
     $('#status').innerHTML = on
       ? (state.dirty ? '<span class="dot dot--dirty"></span>Unsaved changes' : '<span class="dot dot--on"></span>Folder: ' + e(state.root.name))
       : '<span class="dot"></span>No website folder open';
@@ -379,7 +504,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     h += '<li><b>Open the website folder</b><span>It is the folder called <code>domia-website</code> on this computer (the one with index.html inside).</span></li>';
     h += '<li><b>Change what you need</b><span>Fill in the form for a home, drop in the photos, set the price.</span></li>';
     h += '<li><b>Save</b><span>The manager rewrites every page of the site in English and Spanish.</span></li>';
-    h += '<li><b>Publish</b><span>Send the changes to GitHub with GitHub Desktop. The live site updates about a minute later.</span></li></ol>';
+    h += '<li><b>Publish</b><span>Click <b>Publish</b> at the top. The live site updates about a minute later.</span></li></ol>';
     h += '<div class="row" id="connect-row"><button class="btn btn--gold" type="button" data-act="pick">Open the website folder</button></div>';
     h += '<p class="small muted">Chrome asks for permission to view and edit the folder. Choose "Allow" or "Edit files" so the manager can save your changes.</p></div></div>';
     view.innerHTML = h;
@@ -664,7 +789,10 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   function renderHelp() {
     var h = '<div class="help stack"><div><h1>Help and publishing</h1><p class="lead">This manager changes the website files on your computer. Publishing sends those files to GitHub, which puts them online.</p></div>';
     h += '<div class="card"><h2 style="margin-top:0">Where to change what</h2><ul><li><b>Homes</b>: add, edit, hide or delete a home, with its photos, price, description and licence number.</li><li><b>Texts</b>: every sentence on the site in English and Spanish: home page, owners page, FAQ, legal notice, privacy policy, footer, WhatsApp messages. Use <b>Find a sentence</b> to jump to any line you see on the website.</li><li><b>Reviews</b>: real guest reviews.</li><li><b>Settings</b>: phone, WhatsApp, email, check-in times, company details for the legal pages (name, tax number, address, registry), and the home page style.</li></ul></div>';
-    h += '<div class="card card--gold"><h2 style="margin-top:0">Publish your changes</h2><ol><li>Save here first.</li><li>Open <b>GitHub Desktop</b>. The changed files are listed on the left.</li><li>Type a short note at the bottom left, for example "Add Casa Azul".</li><li>Click <b>Commit to main</b>, then <b>Push origin</b> at the top.</li><li>Wait about a minute, then refresh the website.</li></ol><p class="small muted">Changed your mind before publishing? In GitHub Desktop, right-click the files and choose "Discard changes".</p></div>';
+    h += '<div class="card card--gold stack" id="publish-help"><h2 style="margin-top:0">Publish your changes</h2>';
+    if (state.token) h += '<p>Click <b>Publish</b> at the top of the page. It saves, then sends every change to the website. Wait about a minute, then refresh the website.</p><p class="small muted"><span class="dot dot--on"></span>Your publishing key is set up on this computer. <button class="btn btn--line btn--sm" type="button" data-act="token-del">Remove the key</button></p>';
+    else h += '<p>One-time setup so the <b>Publish</b> button can send your changes to GitHub:</p><ol><li><a class="btn btn--line btn--sm" href="' + TOKEN_URL + '" target="_blank" rel="noopener">Make a publishing key on GitHub</a> (sign in as domiastays if asked).</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>domia-website</b>. Everything else is already filled in.</li><li>Click <b>Generate token</b> and copy the key that starts with <code>github_pat_</code>.</li><li>Paste it here and click <b>Save the key</b>.</li></ol><form class="row" id="token-form"><input id="token-in" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px" aria-label="Publishing key"><button class="btn btn--gold" type="submit">Save the key</button></form><p class="small muted">The key only stays in this browser on this computer, and only works for the website. It lasts a year; the manager tells you when to make a new one.</p>';
+    h += '<p class="small muted">GitHub Desktop still works too: Commit to main, then Push origin.</p></div>';
     h += '<h2>Add a home</h2><ol><li>Homes, then <b>Add a home</b>.</li><li>Fill in the name, area, price and how many guests it sleeps.</li><li>Drop in the photos and put the best one first.</li><li>Write the summary and description. Add the licence number.</li><li><b>Save this home</b>, then publish.</li></ol>';
     h += '<h2>Change a price, a photo or a description</h2><p>Homes, then <b>Edit</b> on the home, change it, <b>Save this home</b>, publish.</p>';
     h += '<h2>Take a home off the website</h2><ul><li><b>Hide</b> keeps everything but removes the home from the site. Use it for homes that are paused.</li><li><b>Delete</b> removes the home and its photos for good.</li></ul>';
@@ -716,6 +844,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       else if (act === 't-reset') { var tp = b.dataset.path; TLANGS.forEach(function (l) { delete state.texts[l][tp]; }); markDirty(); renderTexts(); }
       else if (act === 'rev-new') { state.reviews.push({ author: '', origin: '', source: '', date: '', rating: 5, home: '', text: { en: '', es: '', ro: '' } }); markDirty(); render(); }
       else if (act === 'rev-del') { state.reviews.splice(i, 1); markDirty(); render(); }
+      else if (act === 'token-del') { await setToken(''); render(); }
     } catch (x) {
       if (x && x.name === 'AbortError') return;
       console.error(x); toast(x.message || String(x), true);
@@ -745,6 +874,13 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   document.addEventListener('drop', function (ev) { var d = $('#drop'); if (!d) return; ev.preventDefault(); d.classList.remove('is-over'); if (ev.dataTransfer && ev.dataTransfer.files) addPhotos(ev.dataTransfer.files); });
 
   document.addEventListener('submit', async function (ev) {
+    if (ev.target.id === 'token-form') {
+      ev.preventDefault();
+      var tk = $('#token-in').value.trim();
+      if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)) { toast('That does not look like a GitHub key. It starts with github_pat_.', true); return; }
+      await setToken(tk); render(); toast('Publishing key saved. Click Publish whenever you are ready.');
+      return;
+    }
     if (ev.target.id !== 'editor') return;
     ev.preventDefault();
     state.errors = validateDraft();
@@ -759,8 +895,10 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   });
   window.addEventListener('beforeunload', function (ev) { if (state.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
-  window.DomiaAdmin = { state: state, connect: connect, saveAll: saveAll };
+  $('#publish').addEventListener('click', function () { publish(); });
+  window.DomiaAdmin = { state: state, connect: connect, saveAll: saveAll, publish: publish };
   render();
+  idb('readonly', function (s) { return s.get(TOKEN_KEY); }).then(function (t) { state.token = t || ''; if (state.tab === 'help' && state.root) render(); }).catch(function () { state.token = ''; });
 })();
 </script>
 </body>
