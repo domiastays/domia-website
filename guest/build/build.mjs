@@ -9,7 +9,7 @@ const head=(t,d,csp,extra)=>`<!doctype html>
 ${extra}<style>[hidden]{display:none!important}img{max-width:100%}html{padding-top:env(safe-area-inset-top,0px);background:#0A1C2F}</style></head><body>
 `;
 const team=body.replaceAll('src:url(fonts/','src:url(../guest/fonts/').replaceAll('src="img/','src="../guest/img/').replaceAll('"img/cove.jpg"','"../guest/img/cove.jpg"');
-W("site/team/index.html",head("Domia team","","../guest/",'<script src="../guest/config.js"></script><script src="sheet.js"></script>')+team.trimEnd()+"\n</body></html>\n");
+W("site/team/index.html",head("Domia team","","../guest/",'<meta property="og:title" content="Domia team"><meta property="og:description" content="The team app: arrivals, homes and tasks."><meta property="og:image" content="https://domiastays.es/assets/brand/share-card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">\n<script src="../guest/config.js"></script><script src="sheet.js"></script>')+team.trimEnd()+"\n</body></html>\n");
 let g=body.replace(/^\/\/@team\n[\s\S]*?^\/\/@end\n/gm,"").replace(/<div class="doors">.*?<\/div>\n/,"").replace("Order: tokens, shell, shared parts, guest app, owner app, team desk, movement","Domia Stays guest app");
 g=g.slice(0,g.lastIndexOf("}\n</script>"))+R("server/guest-start.txt","utf8");
 g=g.replace("<script>\n{",'<script>window.DOMIA_NS="domia-g-"+location.hash.slice(1,7)+"-"</script>\n<script>\n{');
