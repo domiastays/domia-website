@@ -363,6 +363,14 @@ for (const width of [320, 360, 390, 430, 768]) {
 }
 ok('phone: every D is whole on the screen and centred', offD.length === 0, offD.slice(0, 6).join(', '));
 
+/* ---------- the preview WhatsApp shows for a link: a title, a text and a picture under 600 KB ---------- */
+const noPreview = [...pages.filter(f => f !== '404.html'), ...['guest/', 'team/', 'tracker/', 'oferta-proprietari/', 'contract-draft/', 'launch-map/', '10-night-rule/', 'damage-deposits/', 'law-brief/'].map(d => d + 'index.html'), 'tracker/form.html'].filter(f => {
+  const h = fs.readFileSync(ROOT + '/' + f, 'utf8'), get = k => (h.match(new RegExp('<meta property="og:' + k + '" content="([^"]+)"')) || [])[1];
+  const img = ROOT + '/' + (get('image') || '').replace(/^https:\/\/[^/]+\//, '');
+  return !get('title') || !get('description') || !get('image') || !fs.existsSync(img) || fs.statSync(img).size > 6e5;
+});
+ok('every page has a link preview with a title, a text and a picture WhatsApp accepts', noPreview.length === 0, noPreview.join(', '));
+
 /* ---------- every page at five widths: nothing wider than the screen, tap targets big enough ---------- */
 const W = await newPage({ viewport: { width: 390, height: 844 } });
 const wide = [], small = [];

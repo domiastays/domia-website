@@ -102,7 +102,7 @@
   function head(ctx, o) {
     var site = ctx.site, t = ctx.t, s = '';
     var canonical = L.abs(site, ctx.file);
-    var ogImage = o.image || 'assets/brand/og-cover.jpg';
+    var ogImage = o.image || 'assets/brand/share-card.jpg';
     s += '<!doctype html>\n<html lang="' + ctx.lang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="color-scheme" content="only light">\n<meta name="darkreader-lock">\n';
     s += '<title>' + esc(o.title) + '</title>\n<meta name="description" content="' + esc(o.desc || '') + '">\n';
     if (o.noindex) s += '<meta name="robots" content="noindex">\n';
@@ -115,7 +115,7 @@
     s += '<meta property="og:title" content="' + esc(o.title) + '">\n<meta property="og:description" content="' + esc(o.desc || '') + '">\n';
     s += '<meta property="og:locale" content="' + loc(ctx).og + '">\n';
     if (canonical) s += '<meta property="og:url" content="' + esc(canonical) + '">\n';
-    s += '<meta property="og:image" content="' + esc(L.abs(site, ogImage) || ogImage) + '">\n<meta name="twitter:card" content="summary_large_image">\n';
+    s += '<meta property="og:image" content="' + esc(L.abs(site, ogImage) || ogImage) + '">\n' + (o.image ? '' : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n') + '<meta name="twitter:card" content="summary_large_image">\n';
     s += '<meta name="theme-color" content="#0F2740">\n';
     s += '<link rel="icon" href="assets/brand/monogram-tile.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">\n';
     s += '<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n';
@@ -342,7 +342,7 @@
       address: { '@type': 'PostalAddress', addressLocality: site.locality, postalCode: site.postalCode, addressRegion: site.region, addressCountry: site.country }
     }];
     if (site.taxId) ld[0].taxID = site.taxId;
-    if (site.url) { ld[0].url = L.abs(site, 'index.html'); ld[0].image = L.abs(site, 'assets/brand/og-cover.jpg'); ld[0].logo = L.abs(site, 'assets/brand/icon-512.png'); }
+    if (site.url) { ld[0].url = L.abs(site, 'index.html'); ld[0].image = L.abs(site, 'assets/brand/share-card.jpg'); ld[0].logo = L.abs(site, 'assets/brand/icon-512.png'); }
     return page(ctx, { title: h.title, desc: h.desc, bodyClass: 'p-home' + (cine ? ' p-home--cine' : ' p-home--window'), jsonld: ld, preloads: preloads }, s);
   }
 
