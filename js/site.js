@@ -99,11 +99,12 @@
     });
   }
 
-  /* ----- Benidorm numbers: the drawings draw themselves and the digits roll each time the row comes on screen ----- */
-  var stats = $('.stats');
-  if (stats && 'IntersectionObserver' in window && !reduceMotion) {
-    stats.classList.add('rolls');
-    new IntersectionObserver(function (entries) { stats.classList.toggle('is-on', entries[entries.length - 1].isIntersecting); }, { threshold: 0.1 }).observe(stats);
+  /* ----- Benidorm numbers and the closing skyline: they draw themselves each time they come on screen ----- */
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    document.querySelectorAll('.stats, .closing').forEach(function (el) {
+      el.classList.add('rolls');
+      new IntersectionObserver(function (entries) { el.classList.toggle('is-on', entries[entries.length - 1].isIntersecting); }, { threshold: 0.1 }).observe(el);
+    });
   }
 
   /* ----- numbers count up whenever they come on screen ----- */

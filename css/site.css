@@ -370,8 +370,31 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 /* ---------- closing call to action ---------- */
 .closing__in{display:grid;gap:20px}
 @media (min-width:900px){.closing__in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:end}}
-.closing .btns,.oend .btns{margin-top:22px}
-.sec.closing{border-top:1px solid var(--rule)}
+.oend .btns{margin-top:22px}
+/* the bay lights up: a gold skyline standing on the footer */
+.closing{position:relative;border-top:1px solid var(--rule);overflow:hidden;padding-top:clamp(40px,5vw,64px);text-align:center;background:linear-gradient(var(--paper) 45%,#F6E9D4)}
+.closing .lead{margin:12px auto 0}.closing .btns{justify-content:center;margin-top:22px}
+.sky{width:100%;height:clamp(150px,15vw,390px);margin-top:clamp(12px,2vw,24px);fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sky .sun{fill:#F0D3A0;stroke:none}.sky .mt{stroke:var(--navy);opacity:.24}
+.sky .bk{fill:#F8F0E2;stroke:#D9C09A}.sky .fr{fill:#FBF4E7}
+.sky .wins rect{fill:#D9992F;stroke:none}
+.sky .palms{stroke:var(--navy);stroke-width:1.6}.sky .shore{stroke:var(--gold)}
+.sky .sea{stroke:var(--navy);opacity:.35}.sky .boat{fill:var(--paper);stroke:var(--navy);transform:translate(1330px,206px)}
+@media (prefers-reduced-motion:no-preference){
+  .sky .blds path{stroke-dasharray:1}.sky .sun{transform:translateY(26px)}
+  .rolls:not(.is-on) .blds path{stroke-dashoffset:1;fill-opacity:0}.rolls:not(.is-on) .wins rect{opacity:0}.rolls:not(.is-on) .sun{transform:translateY(-34px)}
+  .rolls.is-on .blds path{animation:sky-draw 1.6s calc(var(--x)*.06s) cubic-bezier(.645,.045,.355,1) backwards}
+  .rolls.is-on .wins rect{animation:sky-lamp .7s calc(1.3s + var(--i)*.07s) linear backwards}
+  .rolls.is-on .wins .tw{animation:sky-lamp .7s calc(1.3s + var(--i)*.07s) linear backwards,sky-blink 9s calc(6s + var(--i)*.4s) linear infinite}
+  .rolls.is-on .sun{transition:transform 7s cubic-bezier(.3,.1,.3,1)}
+  .rolls.is-on .boat{animation:sky-sail 46s linear infinite}
+  .rolls.is-on .sea{animation:sky-sway 6s ease-in-out infinite alternate}.rolls.is-on .s2{animation-duration:8s;animation-direction:alternate-reverse}
+}
+@keyframes sky-draw{0%{stroke-dashoffset:1;fill-opacity:0}70%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes sky-lamp{0%{opacity:0}25%{opacity:.9}40%{opacity:.2}100%{opacity:1}}
+@keyframes sky-blink{0%,70%{opacity:1}72%,94%{opacity:.12}96%,100%{opacity:1}}
+@keyframes sky-sway{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+@keyframes sky-sail{from{transform:translate(1470px,206px)}to{transform:translate(-60px,206px)}}
 
 /* ---------- reviews ---------- */
 .reviews{display:grid;gap:28px}
