@@ -4,7 +4,7 @@ The website of Domia Stays (Domia Stays Group S.L.): holiday homes in Benidorm, 
 
 It is a plain static site. No server, no database, no monthly platform. GitHub Pages serves the files in this folder as they are.
 
-**Two websites, two addresses.** This folder is **domiastays.es**: the brand site with the homes, the owners pages and the company's legal pages. **domiastays.com** is a separate booking website built in Lodgify; it is not in this folder and nothing here changes it. The legal notice names it as the booking website (manager, Settings, *Booking website*), and a home's *Book online* link can point to its page there.
+**Two websites, two addresses.** This folder is **domiastays.es**: the brand site with the homes, the owners pages and the company's legal pages. **domiastays.com** is the Lodgify website; it is not in this folder and nothing here changes it. Since 27 Dec 2026 it sends every visitor to domiastays.es (a script in Lodgify: Website builder, Settings, Advanced, *Head — Custom HTML*). While it does, leave *Booking website* empty in the manager's Settings and do not point a home's *Book online* link there.
 
 ## The short version
 
