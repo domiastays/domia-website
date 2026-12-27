@@ -315,7 +315,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .band{min-height:clamp(440px,60vw,660px)}
 .band__img,.ghero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band__shade,.ghero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,34,.08) 25%,rgba(8,20,34,.82) 100%)}
-.band__in{position:relative;display:grid;gap:16px;justify-items:start;padding-block:clamp(32px,5vw,64px)}
+.band__in{position:relative;isolation:isolate;display:grid;gap:16px;justify-items:start;padding-block:clamp(32px,5vw,64px)}
 .band .h2,.ghero .h1{color:var(--cream)}
 .band .lead,.ghero .lead{color:rgba(255,255,255,.9)}
 .band .btn{margin-top:8px}
@@ -762,9 +762,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
 .band--tall{min-height:clamp(540px,80vh,840px)}
 .band__quote .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .1em .14em 0;margin:0 -.1em -.14em 0}
 .band__quote .w > span{display:inline-block}
-/* home band: text sits over the sea on the right of the photo, away from the busy skyline */
-@media (min-width:760px){.band__in{grid-template-columns:1fr minmax(0,34rem)}.band__in > *{grid-column:2}.band .band__shade{background:linear-gradient(180deg,rgba(8,20,34,.05) 30%,rgba(8,20,34,.7) 100%),linear-gradient(90deg,rgba(8,20,34,0) 45%,rgba(8,20,34,.35) 100%)}}
-.band__quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,1.15rem + 1.8vw,2.6rem);line-height:1.1;color:var(--gold-light)}
+/* home band: a wide text block keeps every line low, over the sea and off the busy skyline; a soft pool of navy behind it does the rest */
+.band__in::before{content:"";position:absolute;z-index:-1;inset:-14% -10% -10%;background:radial-gradient(closest-side,rgba(8,20,34,.74),rgba(8,20,34,.6) 55%,rgba(8,20,34,0));pointer-events:none}
+@media (min-width:760px){.band__in{grid-template-columns:1fr fit-content(47rem)}.band__in > *,.band__in::before{grid-column:2}.band .band__shade{background:linear-gradient(180deg,rgba(8,20,34,.05) 30%,rgba(8,20,34,.7) 100%),linear-gradient(90deg,rgba(8,20,34,0) 45%,rgba(8,20,34,.35) 100%)}}
+.band__quote{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(1.75rem,1.25rem + 1.8vw,2.7rem);line-height:1.1;color:var(--cream);text-shadow:0 1px 14px rgba(8,20,34,.75)}
+.band--tall .h2{max-width:none}
 [data-parallax] .band__img,[data-parallax] .ghero__img{top:-9%;bottom:auto;height:118%;will-change:transform}
 
 /* ---------- movement: reveals, sheen, hover, progress ---------- */
