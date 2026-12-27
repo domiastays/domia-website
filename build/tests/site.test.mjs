@@ -364,6 +364,17 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   }
 }
 ok(`no page is wider than the screen at 320, 390, 768, 1024 or 1440 px (${pages.length} pages x 5 widths)`, wide.length === 0, wide.slice(0, 6).join(', '));
+
+const tight = [];
+for (const width of [320, 360, 375, 390]) {
+  const hp = await newPage({ viewport: { width, height: 640 } });
+  await hp.goto(BASE + 'index.html');
+  await hp.evaluate(() => document.fonts.ready);
+  const gap = await hp.evaluate(() => document.querySelector('.lang').getBoundingClientRect().left - document.querySelector('.brand span').getBoundingClientRect().right);
+  if (gap < 4) tight.push(width + ': ' + gap);
+  await hp.close();
+}
+ok('the name in the header never runs under the language buttons on small phones', tight.length === 0, tight.join(', '));
 ok('buttons, menu links and form fields are at least 40 px tall everywhere', small.length === 0, small.slice(0, 6).join(', '));
 
 /* ---------- legal notice, privacy policy, cookies ---------- */

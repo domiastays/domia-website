@@ -91,7 +91,6 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .hdr__in{display:flex;align-items:center;gap:20px;min-height:var(--hdr)}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.01em;line-height:1;color:var(--cream);white-space:nowrap}
 .mk{display:block;width:40px;height:auto;overflow:visible}
-@media (max-width:359px){.brand{gap:8px;font-size:1.22rem}.mk{width:32px}}
 /* the header logo, "Welcome home": a gold line draws the D, the window lights up, then a shine passes now and then.
    The plain styles are the resting state (window lit), which is also what Reduce Motion shows. */
 .mk__panes{fill:#fff6dc}
@@ -122,6 +121,9 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .lang a{position:relative}
 .lang a::after{content:"";position:absolute;inset:-8px -2px}
 .hdr__wa{display:none}
+/* small phones: the name, three languages and the menu button share one line */
+@media (max-width:389px){.hdr__in{gap:10px}.hdr__tools{gap:6px}.lang a{min-width:32px;padding-inline:5px}.brand{gap:7px;font-size:1.4rem}.mk{width:36px}}
+@media (max-width:359px){.brand{gap:6px;font-size:1.18rem}.mk{width:30px}}
 .menu-btn{display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border:0;border-radius:50%;background:transparent;color:inherit}
 .menu-btn .ic{width:26px;height:26px}
 .menu-btn__close,.menu-btn[aria-expanded=true] .menu-btn__open{display:none}
