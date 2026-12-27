@@ -91,6 +91,8 @@
       });
     }, innerWidth < 900 ? { threshold: 0 } : { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     $$(revealSel).forEach(function (el) {
+      // rows you swipe sideways stay still: a card must not rise or fade while a finger moves the row
+      if (innerWidth < 900 && el.closest('.cards--rail, .phones')) return;
       var n = 0, sib = el.previousElementSibling;
       while (sib && n < 6) { n++; sib = sib.previousElementSibling; }
       el.style.setProperty('--rv-d', (n * 0.07).toFixed(2) + 's');

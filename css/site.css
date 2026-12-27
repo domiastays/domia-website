@@ -259,7 +259,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 /* ---------- home cards ---------- */
 .cards{display:grid;gap:clamp(28px,3vw,44px) clamp(18px,2.2vw,30px)}
 .cards--grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.cards--rail{display:flex;gap:16px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.cards--rail{display:flex;gap:16px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
 .cards--rail::-webkit-scrollbar{display:none}
 .cards--rail .card{flex:0 0 min(78%,320px);scroll-snap-align:start}
 @media (min-width:720px){
@@ -299,7 +299,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .appshow__pick :checked + b{background:var(--gold-light);color:var(--navy)}
 .appshow__pick :focus-visible + b{outline:2px solid var(--gold);outline-offset:3px}
 .appshow:has([value=g]:checked) .phones--o,.appshow:has([value=o]:checked) .phones--g{display:none}
-.phones{display:flex;gap:28px;margin-inline:calc(var(--gutter)*-1);padding:2px var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.phones{display:flex;gap:28px;margin-inline:calc(var(--gutter)*-1);padding:2px var(--gutter);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
 .phones::-webkit-scrollbar{display:none}
 .phones li{flex:0 0 min(74%,270px);scroll-snap-align:start}
 .phones .h3{margin:22px 0 6px}
@@ -484,7 +484,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .hhead__where{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;color:var(--fg-soft)}
 .hhead__where .ic{color:var(--gold)}
 .gal{position:relative;margin-top:clamp(18px,2.6vw,30px)}
-.gal__track{display:flex;gap:8px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.gal__track{display:flex;gap:8px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
 .gal__track::-webkit-scrollbar{display:none}
 .gal__item{position:relative;flex:0 0 min(88%,430px);aspect-ratio:4/5;overflow:hidden;border-radius:12px;background:#E7E2D8;scroll-snap-align:center}
 .gal--1 .gal__item{flex-basis:100%}

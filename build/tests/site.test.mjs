@@ -363,6 +363,15 @@ for (const width of [320, 360, 390, 430, 768]) {
 }
 ok('phone: every D is whole on the screen and centred', offD.length === 0, offD.slice(0, 6).join(', '));
 
+/* ---------- rows swiped sideways only move sideways: nothing taller inside, no card rising as it slides in ---------- */
+const wobbly = [];
+await M.setViewportSize({ width: 390, height: 700 });
+for (const file of ['index.html', pages.find(f => /^properties_[^.]+\.html$/.test(f))]) {
+  await M.goto(BASE + file, { waitUntil: 'load' });
+  wobbly.push(...await M.evaluate(f => [...document.querySelectorAll('.cards--rail, .phones, .gal__track')].filter(e => e.clientHeight && (e.scrollHeight > e.clientHeight || getComputedStyle(e).overflowY !== 'hidden' || e.querySelector('.rv'))).map(e => f + ' .' + e.className), file));
+}
+ok('phone: rows you swipe sideways cannot move up and down', wobbly.length === 0, wobbly.join(', '));
+
 /* ---------- the preview WhatsApp shows for a link: a title, a text and a picture under 600 KB ---------- */
 const noPreview = [...pages.filter(f => f !== '404.html'), ...['guest/', 'team/', 'tracker/', 'oferta-proprietari/', 'contract-draft/', 'launch-map/', '10-night-rule/', 'damage-deposits/', 'law-brief/'].map(d => d + 'index.html'), 'tracker/form.html'].filter(f => {
   const h = fs.readFileSync(ROOT + '/' + f, 'utf8'), get = k => (h.match(new RegExp('<meta property="og:' + k + '" content="([^"]+)"')) || [])[1];
