@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <title>Calculadora de ingresos para propietarios | Domia Stays</title>
-<meta name="description" content="Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20% en apartamentos y el 24% en villas.">
+<meta name="description" content="Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20% en apartamentos y el 24% en villas, más 21% de IVA.">
 <link rel="canonical" href="https://domiastays.es/owner-calculator.es.html">
 <link rel="alternate" hreflang="en" href="https://domiastays.es/owner-calculator.html">
 <link rel="alternate" hreflang="es" href="https://domiastays.es/owner-calculator.es.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Domia Stays">
 <meta property="og:title" content="Calculadora de ingresos para propietarios | Domia Stays">
-<meta property="og:description" content="Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20% en apartamentos y el 24% en villas.">
+<meta property="og:description" content="Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20% en apartamentos y el 24% en villas, más 21% de IVA.">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://domiastays.es/owner-calculator.es.html">
 <meta property="og:image" content="https://domiastays.es/assets/brand/og-cover.jpg">
@@ -47,7 +47,7 @@
 <div class="wrap">
 <nav class="crumbs" aria-label="Ruta de navegación"><a href="owners.es.html">Propietarios</a><span aria-hidden="true">/</span><span>Calculadora de ingresos</span></nav>
 <h1 class="h1">Calculadora de ingresos</h1>
-<p class="lead phead__lead">Elige tu tipo de vivienda y mira lo que te deja una reserva en cada canal. Los huéspedes pagan un 10% de IVA en estancias de hasta 30 noches; la comisión de Domia (20% en apartamentos, 24% en villas) se calcula sobre los ingresos sin IVA, tras las comisiones de plataforma.</p>
+<p class="lead phead__lead">Elige tu tipo de vivienda y mira lo que te deja una reserva en cada canal. Los huéspedes pagan un 10% de IVA en estancias de hasta 30 noches; la comisión de Domia (20% en apartamentos, 24% en villas) se calcula sobre los ingresos sin IVA, tras las comisiones de plataforma, y lleva un 21% de IVA.</p>
 <div class="calc__grid" data-calc data-fee-label="Comisión de {channel} ({pct}%)" data-domia-label="Domia {pct}%">
 <div class="calc__panel calc__panel--main">
 <div class="calc__inputs">
@@ -55,14 +55,14 @@
 <div class="range"><label for="c-price">Precio de la reserva, IVA incluido</label><output for="c-price" data-out="price">€700</output><input id="c-price" type="range" min="300" max="4000" step="50" value="700" data-in="price"></div>
 <fieldset class="chan"><legend>Canal de reserva</legend><div class="chan__opts"><label><input type="radio" name="channel" value="0" data-fee="15.5" data-pct="15,5" data-name="Airbnb" checked><span>Airbnb <small>15,5%</small></span></label><label><input type="radio" name="channel" value="1" data-fee="16.5" data-pct="16,5" data-name="Booking.com"><span>Booking.com <small>16,5%</small></span></label><label><input type="radio" name="channel" value="2" data-fee="3" data-pct="3" data-name="Directo"><span>Directo <small>3%</small></span></label><label><input type="radio" name="channel" value="3" data-fee="12" data-pct="12" data-name="VRBO"><span>VRBO <small>12%</small></span></label></div></fieldset>
 </div>
-<ol class="flow"><li><span>Paga el huésped</span><b data-flow="price">€700</b></li><li class="flow__minus"><span>IVA 10%, para Hacienda</span><b data-flow="vat">−€64</b></li><li class="flow__minus"><span data-flow="feeLabel">Comisión de Airbnb (15,5%)</span><b data-flow="fee">−€109</b></li><li><span>Ingresos netos sin IVA</span><b data-flow="net">€528</b></li><li class="flow__minus"><span data-flow="domiaLabel">Domia 20%</span><b data-flow="domia">−€106</b></li><li class="flow__total"><span>Recibes</span><b data-flow="you" aria-live="polite">€422</b></li></ol>
+<ol class="flow"><li><span>Paga el huésped</span><b data-flow="price">€700</b></li><li class="flow__minus"><span>IVA 10%, para Hacienda</span><b data-flow="vat">−€64</b></li><li class="flow__minus"><span data-flow="feeLabel">Comisión de Airbnb (15,5%)</span><b data-flow="fee">−€109</b></li><li><span>Ingresos netos sin IVA</span><b data-flow="net">€528</b></li><li class="flow__minus"><span data-flow="domiaLabel">Domia 20%</span><b data-flow="domia">−€106</b></li><li class="flow__minus"><span>IVA 21% sobre la comisión de Domia</span><b data-flow="domiaVat">−€22</b></li><li class="flow__total"><span>Recibes</span><b data-flow="you" aria-live="polite">€400</b></li></ol>
 <h2 class="calc__h">A dónde va el dinero</h2>
-<div class="splitbar" aria-hidden="true"><span class="splitbar__you" data-split="you" style="width:60.3%"></span><span class="splitbar__domia" data-split="domia" style="width:15.1%"></span><span class="splitbar__fee" data-split="fee" style="width:15.5%"></span><span class="splitbar__vat" data-split="vat" style="width:9.1%"></span></div>
-<ul class="legend"><li class="legend__you">Tú (propietario) <b data-legend="you">€422 (60%)</b></li><li class="legend__domia">Domia Stays <b data-legend="domia">€106 (15%)</b></li><li class="legend__fee"><span data-legend="feeName">Airbnb</span> <b data-legend="fee">€109 (16%)</b></li><li class="legend__vat">IVA <b data-legend="vat">€64 (9%)</b></li></ul>
+<div class="splitbar" aria-hidden="true"><span class="splitbar__you" data-split="you" style="width:57.2%"></span><span class="splitbar__domia" data-split="domia" style="width:15.1%"></span><span class="splitbar__fee" data-split="fee" style="width:15.5%"></span><span class="splitbar__vat" data-split="vat" style="width:12.3%"></span></div>
+<ul class="legend"><li class="legend__you">Tú (propietario) <b data-legend="you">€400 (57%)</b></li><li class="legend__domia">Domia Stays <b data-legend="domia">€106 (15%)</b></li><li class="legend__fee"><span data-legend="feeName">Airbnb</span> <b data-legend="fee">€109 (16%)</b></li><li class="legend__vat">IVA (estancia + comisión) <b data-legend="vat">€86 (12%)</b></li></ul>
 </div>
 <div class="calc__panel">
 <h2 class="calc__h">Tu pago según el canal</h2>
-<ul class="chbars"><li><span>Airbnb</span><div class="chbars__track"><span data-chbar="0" style="width:83.0%"></span></div><b data-chval="0">€422</b></li><li><span>Booking.com</span><div class="chbars__track"><span data-chbar="1" style="width:81.8%"></span></div><b data-chval="1">€417</b></li><li><span>Directo</span><div class="chbars__track"><span data-chbar="2" style="width:96.7%"></span></div><b data-chval="2">€492</b></li><li><span>VRBO</span><div class="chbars__track"><span data-chbar="3" style="width:86.8%"></span></div><b data-chval="3">€442</b></li></ul>
+<ul class="chbars"><li><span>Airbnb</span><div class="chbars__track"><span data-chbar="0" style="width:82.9%"></span></div><b data-chval="0">€400</b></li><li><span>Booking.com</span><div class="chbars__track"><span data-chbar="1" style="width:81.8%"></span></div><b data-chval="1">€395</b></li><li><span>Directo</span><div class="chbars__track"><span data-chbar="2" style="width:96.7%"></span></div><b data-chval="2">€466</b></li><li><span>VRBO</span><div class="chbars__track"><span data-chbar="3" style="width:86.8%"></span></div><b data-chval="3">€419</b></li></ul>
 </div>
 <div class="calc__panel">
 <h2 class="calc__h">Estima tu año</h2>
@@ -70,7 +70,7 @@
 <div class="range"><label for="c-nights">Noches reservadas al mes</label><output for="c-nights"><span data-out="nights">20</span> noches</output><input id="c-nights" type="range" min="4" max="28" step="1" value="20" data-in="nights"></div>
 <div class="range"><label for="c-rate">Tarifa media por noche, IVA incluido</label><output for="c-rate"><span data-out="rate">€140</span> / noche</output><input id="c-rate" type="range" min="50" max="400" step="5" value="140" data-in="rate"></div>
 </div>
-<p class="annual"><span>Tu pago anual estimado</span><b><span data-out="annual" aria-live="polite">€20,270</span> <small>/ año</small></b></p>
+<p class="annual"><span>Tu pago anual estimado</span><b><span data-out="annual" aria-live="polite">€19,206</span> <small>/ año</small></b></p>
 <p class="small calc__note">Estimación antes de tus gastos y del impuesto sobre la renta. Cada tipo de vivienda parte de cifras habituales en Benidorm. Comisiones de plataforma en 2026: Airbnb 15,5% (solo al anfitrión), Booking.com en torno al 15% más pagos, VRBO 12%, directa en torno al 3% por pagos con tarjeta.</p>
 </div>
 </div>
