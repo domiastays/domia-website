@@ -83,7 +83,7 @@
 
   /* ----- things ease in each time they come on screen (with Reduce Motion they only fade, see site.css) ----- */
   if ('IntersectionObserver' in window) {
-    var revealSel = '.sechead, .split__head, .split__body > *, .cards .card, .deflist > div, .stats > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details, .earn, .steps li, .phones li';
+    var revealSel = '.sechead, .split__head, .split__body > *, .cards .card, .deflist > div, .dfig, .owners-teaser__in > div, .ohero__in > div, .closing__in > *, .intro__text > *, .band__in > *, .ghero__in > *, .phead .wrap > *, .area, .pics li, .cmp__col, .svc__group, .story > *, .ways li, .form, .review, .filters, .calc__panel, .hgrid__main > *, .earn__up, .chips li, .faq details, .earn, .steps li, .phones li';
     var revealIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         // plays again every time it comes back on screen, scrolling down or up
@@ -97,6 +97,13 @@
       el.classList.add('rv');
       revealIo.observe(el);
     });
+  }
+
+  /* ----- Benidorm numbers: the drawings draw themselves and the digits roll each time the row comes on screen ----- */
+  var stats = $('.stats');
+  if (stats && 'IntersectionObserver' in window && !reduceMotion) {
+    stats.classList.add('rolls');
+    new IntersectionObserver(function (entries) { stats.classList.toggle('is-on', entries[entries.length - 1].isIntersecting); }, { threshold: 0.1 }).observe(stats);
   }
 
   /* ----- numbers count up whenever they come on screen ----- */
