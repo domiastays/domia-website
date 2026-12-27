@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261227a';
+  var ASSET_VERSION = '20261227b';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -516,10 +516,10 @@
     var st = start(HOMES[2]), price = st.price, nights = st.nights, rate = st.rate;
     function chName(x) { return x[0] === 'direct' ? c.direct : x[0]; }
     function pctTxt(n) { return loc(ctx).comma ? String(n).replace('.', ',') : String(n); }
-    // guests pay 10% VAT inside the price; the platform fee is on the full price; Domia's commission is on what is left without VAT
+    // guests pay 10% VAT inside the price; the platform fee is on the full price; Domia's commission is on what is left without VAT, and carries 21% VAT
     var com = HOMES[2][3] / 100;
-    function payout(p, fee) { return (p / 1.1 - p * fee / 100) * (1 - com); }
-    var fee0 = CHANNELS[0][1], vat = price / 11, feeAmt = price * fee0 / 100, net = price - vat - feeAmt, domia = net * com, you = net - domia;
+    function payout(p, fee) { return (p / 1.1 - p * fee / 100) * (1 - com * 1.21); }
+    var fee0 = CHANNELS[0][1], vat = price / 11, feeAmt = price * fee0 / 100, net = price - vat - feeAmt, domia = net * com, domiaVat = domia * 0.21, you = net - domia - domiaVat;
     function neg(n) { return Math.round(n) === 0 ? '€0' : '−' + money(n); }
 
     s += '<section class="calc navy">\n<div class="wrap">\n';
@@ -542,13 +542,14 @@
     s += '<li class="flow__minus"><span data-flow="feeLabel">' + esc(fill(c.flowFee, { channel: chName(CHANNELS[0]), pct: pctTxt(fee0) })) + '</span><b data-flow="fee">' + neg(feeAmt) + '</b></li>';
     s += '<li><span>' + esc(c.flowNet) + '</span><b data-flow="net">' + money(net) + '</b></li>';
     s += '<li class="flow__minus"><span data-flow="domiaLabel">' + esc(fill(c.flowDomia, { pct: HOMES[2][3] })) + '</span><b data-flow="domia">' + neg(domia) + '</b></li>';
+    s += '<li class="flow__minus"><span>' + esc(c.flowDomiaVat) + '</span><b data-flow="domiaVat">' + neg(domiaVat) + '</b></li>';
     s += '<li class="flow__total"><span>' + esc(c.flowYou) + '</span><b data-flow="you" aria-live="polite">' + money(you) + '</b></li></ol>\n';
-    s += '<h2 class="calc__h">' + esc(c.split) + '</h2>\n<div class="splitbar" aria-hidden="true"><span class="splitbar__you" data-split="you" style="width:' + (you / price * 100).toFixed(1) + '%"></span><span class="splitbar__domia" data-split="domia" style="width:' + (domia / price * 100).toFixed(1) + '%"></span><span class="splitbar__fee" data-split="fee" style="width:' + (feeAmt / price * 100).toFixed(1) + '%"></span><span class="splitbar__vat" data-split="vat" style="width:' + (vat / price * 100).toFixed(1) + '%"></span></div>\n';
-    s += '<ul class="legend"><li class="legend__you">' + esc(c.splitYou) + ' <b data-legend="you">' + money(you) + ' (' + Math.round(you / price * 100) + '%)</b></li><li class="legend__domia">' + esc(c.splitDomia) + ' <b data-legend="domia">' + money(domia) + ' (' + Math.round(domia / price * 100) + '%)</b></li><li class="legend__fee"><span data-legend="feeName">' + esc(chName(CHANNELS[0])) + '</span> <b data-legend="fee">' + money(feeAmt) + ' (' + Math.round(feeAmt / price * 100) + '%)</b></li><li class="legend__vat">' + esc(c.splitVat) + ' <b data-legend="vat">' + money(vat) + ' (' + Math.round(vat / price * 100) + '%)</b></li></ul>\n</div>\n';
+    s += '<h2 class="calc__h">' + esc(c.split) + '</h2>\n<div class="splitbar" aria-hidden="true"><span class="splitbar__you" data-split="you" style="width:' + (you / price * 100).toFixed(1) + '%"></span><span class="splitbar__domia" data-split="domia" style="width:' + (domia / price * 100).toFixed(1) + '%"></span><span class="splitbar__fee" data-split="fee" style="width:' + (feeAmt / price * 100).toFixed(1) + '%"></span><span class="splitbar__vat" data-split="vat" style="width:' + ((vat + domiaVat) / price * 100).toFixed(1) + '%"></span></div>\n';
+    s += '<ul class="legend"><li class="legend__you">' + esc(c.splitYou) + ' <b data-legend="you">' + money(you) + ' (' + Math.round(you / price * 100) + '%)</b></li><li class="legend__domia">' + esc(c.splitDomia) + ' <b data-legend="domia">' + money(domia) + ' (' + Math.round(domia / price * 100) + '%)</b></li><li class="legend__fee"><span data-legend="feeName">' + esc(chName(CHANNELS[0])) + '</span> <b data-legend="fee">' + money(feeAmt) + ' (' + Math.round(feeAmt / price * 100) + '%)</b></li><li class="legend__vat">' + esc(c.splitVat) + ' <b data-legend="vat">' + money(vat + domiaVat) + ' (' + Math.round((vat + domiaVat) / price * 100) + '%)</b></li></ul>\n</div>\n';
 
     s += '<div class="calc__panel">\n<h2 class="calc__h">' + esc(c.byChannel) + '</h2>\n<ul class="chbars">' + CHANNELS.map(function (x, i) {
       var v = payout(price, x[1]);
-      return '<li><span>' + esc(chName(x)) + '</span><div class="chbars__track"><span data-chbar="' + i + '" style="width:' + (v / (price / 1.1 * (1 - com)) * 100).toFixed(1) + '%"></span></div><b data-chval="' + i + '">' + money(v) + '</b></li>';
+      return '<li><span>' + esc(chName(x)) + '</span><div class="chbars__track"><span data-chbar="' + i + '" style="width:' + (v / (price / 1.1 * (1 - com * 1.21)) * 100).toFixed(1) + '%"></span></div><b data-chval="' + i + '">' + money(v) + '</b></li>';
     }).join('') + '</ul>\n</div>\n';
 
     s += '<div class="calc__panel">\n<h2 class="calc__h">' + esc(c.year) + '</h2>\n<div class="calc__inputs">\n';

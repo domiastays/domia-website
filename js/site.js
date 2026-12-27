@@ -331,14 +331,14 @@
     var put = function (sel, text) { var el = $(sel, calc); if (el) el.textContent = text; };
     var wide = function (sel, part) { var el = $(sel, calc); if (el) el.style.width = (Math.max(0, Math.min(1, part)) * 100).toFixed(1) + '%'; };
     var pct = function (part) { return ' (' + Math.round(part * 100) + '%)'; };
-    // 10% VAT is inside the guest price; the platform fee is on the full price; Domia's commission (20% apartments, 24% villas) is on what is left without VAT
+    // 10% VAT is inside the guest price; the platform fee is on the full price; Domia's commission (20% apartments, 24% villas) is on what is left without VAT, and carries 21% VAT
     var com = 0.2;
-    var payout = function (p, f) { return (p / 1.1 - p * f / 100) * (1 - com); };
+    var payout = function (p, f) { return (p / 1.1 - p * f / 100) * (1 - com * 1.21); };
     var renderCalc = function () {
       var ch = radios.filter(function (r) { return r.checked; })[0] || radios[0];
       var home = $('input[name=home]:checked', calc);
       com = (home ? +home.dataset.com : 20) / 100;
-      var fee = +ch.dataset.fee, price = +priceIn.value, vat = price / 11, feeAmt = price * fee / 100, net = price - vat - feeAmt, domia = net * com, you = net - domia;
+      var fee = +ch.dataset.fee, price = +priceIn.value, vat = price / 11, feeAmt = price * fee / 100, net = price - vat - feeAmt, domia = net * com, domiaVat = domia * 0.21, you = net - domia - domiaVat;
       put('[data-flow=domiaLabel]', calc.dataset.domiaLabel.replace('{pct}', Math.round(com * 100)));
       put('[data-out=price]', euro(price));
       put('[data-flow=price]', euro(price));
@@ -347,16 +347,17 @@
       put('[data-flow=fee]', minus(feeAmt));
       put('[data-flow=net]', euro(net));
       put('[data-flow=domia]', minus(domia));
+      put('[data-flow=domiaVat]', minus(domiaVat));
       put('[data-flow=you]', euro(you));
-      wide('[data-split=you]', you / price); wide('[data-split=domia]', domia / price); wide('[data-split=fee]', feeAmt / price); wide('[data-split=vat]', vat / price);
+      wide('[data-split=you]', you / price); wide('[data-split=domia]', domia / price); wide('[data-split=fee]', feeAmt / price); wide('[data-split=vat]', (vat + domiaVat) / price);
       put('[data-legend=you]', euro(you) + pct(you / price));
       put('[data-legend=domia]', euro(domia) + pct(domia / price));
       put('[data-legend=feeName]', ch.dataset.name);
       put('[data-legend=fee]', euro(feeAmt) + pct(feeAmt / price));
-      put('[data-legend=vat]', euro(vat) + pct(vat / price));
+      put('[data-legend=vat]', euro(vat + domiaVat) + pct((vat + domiaVat) / price));
       radios.forEach(function (r, i) {
         var v = payout(price, +r.dataset.fee);
-        wide('[data-chbar="' + i + '"]', v / (price / 1.1 * (1 - com)));
+        wide('[data-chbar="' + i + '"]', v / (price / 1.1 * (1 - com * 1.21)));
         put('[data-chval="' + i + '"]', euro(v));
       });
       put('[data-out=nights]', nightsIn.value);
