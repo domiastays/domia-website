@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261222a';
+  var ASSET_VERSION = '20261227a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -203,6 +203,27 @@
     return null;
   }
 
+  /* ---------- the guest and owner app: phones with real screens, example data ---------- */
+
+  var APP_SCREENS = { g: ['stay', 'home', 'explore', 'help'], o: ['month', 'money', 'dates'] };
+  // On the home page two plain radio buttons switch between guests and owners (site.css shows the chosen list, so
+  // it works without scripts). The owners page shows only the owner screens.
+  function appShow(ctx, ownersOnly) {
+    var a = ctx.t.app;
+    function phones(k) {
+      return '<ul class="phones phones--' + k + '" tabindex="0" aria-label="' + esc(k === 'g' ? a.guests : a.owners) + '">' + a[k].map(function (it, i) {
+        return '<li><div class="phone"><img src="assets/app/' + k + '-' + APP_SCREENS[k][i] + '-' + ctx.lang + '.webp" width="640" height="1313" alt="" loading="lazy" decoding="async"></div><h3 class="h3">' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></li>';
+      }).join('') + '</ul>\n';
+    }
+    var s = '<section class="sec navy appshow" id="app">\n<div class="wrap">\n<div class="sechead sechead--stack"><span class="appshow__soon">' + esc(a.soon) + '</span><h2 class="h2">' + esc(ownersOnly ? a.ownersTitle : a.title) + '</h2><p class="lead">' + esc(ownersOnly ? a.ownersLead : a.lead) + '</p></div>\n';
+    if (!ownersOnly) {
+      s += '<fieldset class="appshow__pick"><legend class="sr">' + esc(a.who) + '</legend>' + [['g', a.guests], ['o', a.owners]].map(function (x, i) {
+        return '<label><input class="sr" type="radio" name="app-for" value="' + x[0] + '"' + (i ? '' : ' checked') + '><b>' + esc(x[1]) + '</b></label>';
+      }).join('') + '</fieldset>\n' + phones('g');
+    }
+    return s + phones('o') + '<p class="small muted">' + esc(a.note) + '</p>\n</div>\n</section>\n';
+  }
+
   /* ---------- home ---------- */
 
   // A small pause / play button on the home page video: anyone can stop the moving picture, and it starts the
@@ -273,6 +294,7 @@
     s += homesSec;
     s += '<section class="sec intro">\n<div class="wrap intro__in">\n<div class="intro__media">' + siteImg('bay-from-hills', c.introAlt, '(min-width: 900px) 36vw, 80vw') + '</div>\n';
     s += '<div class="intro__text"><h2 class="h2">' + esc(c.introTitle) + '</h2>\n<p class="lead">' + esc(c.introText) + '</p>\n' + includesList + '\n' + guestLink + '</div>\n</div>\n</section>\n';
+    s += appShow(ctx);
     var quote = ('“' + site.tagline + '”').split(' ').map(function (w, i) { return '<span class="w" style="--i:' + i + '"><span>' + esc(w) + '</span></span>'; }).join(' ');
     s += '<section class="band band--tall" data-parallax>\n' + siteImg('benidorm-dusk', h.benidormAlt, '100vw', { cls: 'band__img' }) + '\n<div class="band__shade"></div>\n<div class="wrap band__in">\n<p class="band__quote" lang="en">' + quote + '</p>\n<h2 class="h2">' + esc(h.benidormTitle) + '</h2>\n<p class="lead">' + esc(h.benidormText) + '</p>\n<a class="btn btn--gold" href="' + ctx.href('benidorm') + '">' + esc(h.benidormLink) + '</a>\n</div>\n</section>\n';
     s += statsSec + reviewsSec + ownersSec;
@@ -468,7 +490,9 @@
     s += '<section class="sec">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.legalTitle) + '</h2><p class="muted">' + esc(o.legalLead) + '</p></div>\n<div class="split__body">\n<ul class="chips">' + o.legalChips.map(function (c) { return '<li>' + icon('shield') + esc(c) + '</li>'; }).join('') + '</ul>\n';
     s += '<dl class="rows">' + o.legal.map(function (it) { return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '</dd></div>'; }).join('') + '</dl>\n<p class="legal-end">' + esc(o.legalEnd) + '</p>\n</div>\n</div>\n</section>\n';
 
-    s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.stepsTitle) + '</h2></div>\n<ol class="steps split__body">' + o.steps.map(function (it) { return '<li><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></li>'; }).join('') + '</ol>\n</div>\n</section>\n';
+    s += appShow(ctx, true);
+
+    s += '<section class="sec">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.stepsTitle) + '</h2></div>\n<ol class="steps split__body">' + o.steps.map(function (it) { return '<li><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></li>'; }).join('') + '</ol>\n</div>\n</section>\n';
 
     s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.fitTitle) + '</h2></div>\n<ul class="ticks ticks--grid split__body">' + o.fit.map(function (x) { return '<li>' + icon('check') + esc(x) + '</li>'; }).join('') + '</ul>\n</div>\n</section>\n';
 

@@ -269,6 +269,27 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .split .deflist > div:first-child,.split .deflist:not(.deflist--one) > div:nth-child(2){border-top:0;padding-top:0}
 @media (max-width:639px){.split .deflist:not(.deflist--one) > div:nth-child(2){border-top:1px solid var(--rule);padding-top:22px}}
 
+/* ---------- the guest and owner app ---------- */
+.appshow__soon{justify-self:start;padding:.25em .95em;border:1px solid var(--gold);border-radius:999px;font-size:.82rem;font-weight:500;color:var(--gold-light)}
+.appshow__pick{display:inline-flex;margin:0 0 clamp(28px,3.4vw,44px);padding:4px;border:1px solid var(--rule);border-radius:999px}
+.appshow__pick label{position:relative;cursor:pointer}
+.appshow__pick b{display:grid;place-items:center;min-height:44px;padding:0 1.5em;border-radius:999px;font-weight:500;color:var(--fg-soft);transition:background-color .2s,color .2s}
+.appshow__pick :checked + b{background:var(--gold-light);color:var(--navy)}
+.appshow__pick :focus-visible + b{outline:2px solid var(--gold);outline-offset:3px}
+.appshow:has([value=g]:checked) .phones--o,.appshow:has([value=o]:checked) .phones--g{display:none}
+.phones{display:flex;gap:28px;margin-inline:calc(var(--gutter)*-1);padding:2px var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.phones li{flex:0 0 min(74%,270px);scroll-snap-align:start}
+.phones .h3{margin:22px 0 6px}
+.phones p{color:var(--fg-soft);font-size:.95rem;text-wrap:pretty}
+.phones + .small,.phones + .phones + .small{margin-top:32px}
+.phone{padding:7px;border-radius:clamp(30px,3vw,38px);background:#050E18;box-shadow:0 0 0 1px rgba(225,209,185,.34),0 30px 50px -28px #000}
+.phone img{width:100%;border-radius:clamp(23px,2.5vw,31px)}
+@media (min-width:1000px){
+  .phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-inline:0;padding-inline:0;overflow:visible}
+  .phones--o{grid-template-columns:repeat(3,minmax(0,270px));justify-content:space-between}
+}
+
 /* ---------- image band + stats ---------- */
 .band,.ghero{position:relative;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
 .band{min-height:clamp(440px,60vw,660px)}

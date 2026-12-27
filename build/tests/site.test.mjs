@@ -410,6 +410,18 @@ for (const style of ['window', 'cinematic']) {
   await P.context().close();
 }
 
+/* ---------- the guest and owner app: the switch on the home page, owner screens only on the owners page ---------- */
+{
+  const P = await newPage({ viewport: { width: 1440, height: 900 } });
+  const shown = () => P.evaluate(() => ['g', 'o'].filter(k => { const e = document.querySelector('.phones--' + k); return e && e.offsetParent; }).join());
+  await P.goto(BASE + 'index.html', { waitUntil: 'load' });
+  const before = await shown(); await P.click('.appshow__pick label:nth-of-type(2)');
+  ok('app section: guests first, and the switch shows the owner screens instead', before === 'g' && await shown() === 'o', before);
+  await P.goto(BASE + 'owners.html', { waitUntil: 'load' });
+  ok('app section: the owners page shows only the owner screens', await shown() === 'o');
+  await P.context().close();
+}
+
 /* ---------- page weight of the home page ---------- */
 for (const [label, opts] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true }]]) {
   const P = await newPage(opts); let bytes = 0, video = 0; const kinds = {};
