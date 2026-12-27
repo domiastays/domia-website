@@ -121,7 +121,7 @@
       note: "Opens WhatsApp with your message ready to send. We reply personally, usually the same day.",
       rate: "Rates change with the season. We confirm the exact price for your dates.",
       email: "Email us instead", emailSubject: "Enquiry: {name}",
-      book: "Book online", bookShort: "Book or ask", orAsk: "or ask us first", onAirbnb: "See it on Airbnb", onBooking: "See it on Booking.com",
+      book: "Book online", bookDates: "See price and book", bookNote: "Shows the exact total for your dates on our secure booking page, run by Lodgify.", bookShort: "Book or ask", orAsk: "or ask us first", onAirbnb: "See it on Airbnb", onBooking: "See it on Booking.com",
       msg: "Hi Domia Stays, I'm interested in \"{name}\" ({area}).",
       msgDates: "Arrival {in}, departure {out}.", msgGuests: "We are {n}.", msgEnd: "Could you confirm availability and the rate?",
       dateError: "Departure has to be after arrival.",
@@ -348,7 +348,7 @@
         ["Applicable law", ["These terms are governed by Spanish law. Any dispute will be settled by the courts that the law designates. If you are a consumer, those are usually the courts where you live."]]
       ],
       booking: "Bookings made on {booking}, our booking website, or on platforms such as Airbnb and Booking.com follow the terms shown there when you book.",
-      bookingNoSite: "Bookings made on platforms such as Airbnb and Booking.com follow the terms shown there when you book.",
+      bookingNoSite: "Bookings made on our booking page, run by Lodgify, or on platforms such as Airbnb and Booking.com follow the terms shown there when you book.",
       licences: "Each home's tourist registration number is shown on its page."
     },
 
@@ -362,6 +362,7 @@
       sections: [
         ["What we collect, and when", [[
           ["When you contact us", "The forms on this website do not send anything themselves. They open WhatsApp or your email app with your message ready, and you decide whether to send it. If you do, we receive what you wrote: usually your name, your phone number or email address, your dates, the number of guests and your message."],
+          ["When you book online", "The booking page is run by Lodgify, our booking software. It asks for your name, email, phone number and payment details so we can handle your booking, and it has its own cookie notice."],
           ["When you stay in one of our homes", "Spanish law requires us to record the identity and stay details of every guest and send them to the Ministry of the Interior (SES.Hospedajes)."],
           ["When you are a property owner", "If you ask about our management service, we use your contact details and the details of your property to prepare a proposal and, if you go ahead, to manage your contract."],
           ["When you visit this website", "There are no cookies, analytics or advertising trackers. The website is hosted on GitHub Pages, whose servers record technical data such as your IP address in order to deliver the pages and keep them secure."]
@@ -513,7 +514,7 @@
       note: "Abre WhatsApp con tu mensaje listo para enviar. Respondemos personalmente, normalmente el mismo día.",
       rate: "Las tarifas cambian según la temporada. Te confirmamos el precio exacto para tus fechas.",
       email: "Prefiero escribir por email", emailSubject: "Consulta: {name}",
-      book: "Reservar online", bookShort: "Reservar o consultar", orAsk: "o consúltanos antes", onAirbnb: "Verlo en Airbnb", onBooking: "Verlo en Booking.com",
+      book: "Reservar online", bookDates: "Ver precio y reservar", bookNote: "Muestra el total exacto para tus fechas en nuestra página de reservas segura, gestionada por Lodgify.", bookShort: "Reservar o consultar", orAsk: "o consúltanos antes", onAirbnb: "Verlo en Airbnb", onBooking: "Verlo en Booking.com",
       msg: "Hola Domia Stays, me interesa \"{name}\" ({area}).",
       msgDates: "Llegada {in}, salida {out}.", msgGuests: "Somos {n}.", msgEnd: "¿Podéis confirmarme disponibilidad y tarifa?",
       dateError: "La salida tiene que ser posterior a la llegada.",
@@ -740,7 +741,7 @@
         ["Legislación aplicable", ["Estas condiciones se rigen por la ley española. Cualquier controversia se resolverá ante los juzgados y tribunales que correspondan según la ley; si eres consumidor, normalmente los de tu domicilio."]]
       ],
       booking: "Las reservas hechas en {booking}, nuestra web de reservas, o en plataformas como Airbnb y Booking.com se rigen por las condiciones que se muestran allí al reservar.",
-      bookingNoSite: "Las reservas hechas en plataformas como Airbnb y Booking.com se rigen por las condiciones que se muestran allí al reservar.",
+      bookingNoSite: "Las reservas hechas en nuestra página de reservas, gestionada por Lodgify, o en plataformas como Airbnb y Booking.com se rigen por las condiciones que se muestran allí al reservar.",
       licences: "El número de registro turístico de cada alojamiento figura en su página."
     },
 
@@ -754,6 +755,7 @@
       sections: [
         ["Qué datos tratamos y cuándo", [[
           ["Cuando nos contactas", "Los formularios de esta web no envían nada por sí mismos: abren WhatsApp o tu aplicación de correo con el mensaje preparado, y tú decides si lo envías. Si lo haces, recibimos lo que has escrito: normalmente tu nombre, tu teléfono o correo electrónico, tus fechas, el número de huéspedes y tu mensaje."],
+          ["Cuando reservas online", "La página de reservas la gestiona Lodgify, nuestro programa de reservas. Te pide nombre, email, teléfono y datos de pago para tramitar tu reserva, y tiene su propio aviso de cookies."],
           ["Cuando te alojas en una de nuestras viviendas", "La ley española nos obliga a registrar la identidad y los datos de la estancia de cada huésped y a comunicarlos al Ministerio del Interior (SES.Hospedajes)."],
           ["Cuando eres propietario", "Si te interesa nuestro servicio de gestión, usamos tus datos de contacto y los de tu vivienda para preparar una propuesta y, si seguimos adelante, para gestionar el contrato."],
           ["Cuando visitas esta web", "No usamos cookies, analítica ni rastreadores publicitarios. La web está alojada en GitHub Pages, cuyos servidores registran datos técnicos como tu dirección IP para servir las páginas y mantenerlas seguras."]
@@ -905,7 +907,7 @@
       note: "Deschide WhatsApp cu mesajul gata de trimis. Îți răspundem personal, de obicei în aceeași zi.",
       rate: "Tarifele variază în funcție de sezon. Îți confirmăm prețul exact pentru datele tale.",
       email: "Sau scrie-ne pe e-mail", emailSubject: "Cerere: {name}",
-      book: "Rezervă online", bookShort: "Rezervă sau întreabă", orAsk: "sau întreabă-ne mai întâi", onAirbnb: "Vezi pe Airbnb", onBooking: "Vezi pe Booking.com",
+      book: "Rezervă online", bookDates: "Vezi prețul și rezervă", bookNote: "Arată totalul exact pentru datele tale pe pagina noastră securizată de rezervări, operată de Lodgify.", bookShort: "Rezervă sau întreabă", orAsk: "sau întreabă-ne mai întâi", onAirbnb: "Vezi pe Airbnb", onBooking: "Vezi pe Booking.com",
       msg: "Bună, Domia Stays! Mă interesează „{name}” ({area}).",
       msgDates: "Sosire {in}, plecare {out}.", msgGuests: "Suntem {n}.", msgEnd: "Îmi puteți confirma disponibilitatea și tariful?",
       dateError: "Data plecării trebuie să fie după data sosirii.",
@@ -1132,7 +1134,7 @@
         ["Legea aplicabilă", ["Aceste condiții sunt guvernate de legea spaniolă. Orice litigiu va fi soluționat de instanțele stabilite de lege. Dacă ești consumator, acestea sunt de obicei instanțele de la domiciliul tău."]]
       ],
       booking: "Rezervările făcute pe {booking}, site-ul nostru de rezervări, sau pe platforme precum Airbnb și Booking.com urmează condițiile afișate acolo la rezervare.",
-      bookingNoSite: "Rezervările făcute pe platforme precum Airbnb și Booking.com urmează condițiile afișate acolo la rezervare.",
+      bookingNoSite: "Rezervările făcute pe pagina noastră de rezervări, operată de Lodgify, sau pe platforme precum Airbnb și Booking.com urmează condițiile afișate acolo la rezervare.",
       licences: "Numărul de înregistrare turistică al fiecărei locuințe apare pe pagina ei."
     },
 
@@ -1146,6 +1148,7 @@
       sections: [
         ["Ce colectăm și când", [[
           ["Când ne contactezi", "Formularele de pe acest site nu trimit nimic singure. Ele deschid WhatsApp sau aplicația de e-mail cu mesajul pregătit, iar tu decizi dacă îl trimiți. Dacă îl trimiți, primim ce ai scris: de obicei numele, telefonul sau adresa de e-mail, datele, numărul de oaspeți și mesajul."],
+          ["Când rezervi online", "Pagina de rezervări este operată de Lodgify, programul nostru de rezervări. Îți cere numele, emailul, telefonul și datele de plată ca să putem procesa rezervarea și are propria notificare despre cookie-uri."],
           ["Când stai într-una dintre locuințele noastre", "Legea spaniolă ne obligă să înregistrăm identitatea și detaliile sejurului fiecărui oaspete și să le trimitem Ministerului de Interne (SES.Hospedajes)."],
           ["Când ești proprietar", "Dacă ne întrebi despre serviciul de administrare, folosim datele tale de contact și detaliile proprietății pentru a pregăti o ofertă și, dacă mergi mai departe, pentru a gestiona contractul."],
           ["Când vizitezi acest site", "Nu există cookie-uri, analiză de trafic sau instrumente de publicitate. Site-ul este găzduit pe GitHub Pages, ale cărui servere înregistrează date tehnice, precum adresa IP, pentru a livra paginile și a le păstra în siguranță."]
