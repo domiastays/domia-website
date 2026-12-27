@@ -1,7 +1,7 @@
 # Notes for AI assistants working on this repository
 
 This is the Domia Stays website: a static site, English, Spanish and Romanian, served by GitHub Pages from `main`.
-It is **domiastays.es**. **domiastays.com** is a separate Lodgify booking site that is not in this repository; link to it, never copy it.
+It is **domiastays.es**. **domiastays.com** is the Lodgify website, not in this repository; since 27 Dec 2026 it sends every visitor to domiastays.es, so do not link to it.
 Read `README.md` first. The owner is not a developer and manages homes with `admin/index.html`, which also publishes straight to `main` through the GitHub API (its **Publish** button, a per-file three-way compare against the commit the folder last matched). Commits titled "Update from the property manager" are his.
 
 ## How it is built
