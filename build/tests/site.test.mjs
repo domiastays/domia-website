@@ -348,6 +348,21 @@ await M.evaluate(() => window.scrollTo(0, 2200)); await M.waitForTimeout(600);
 ok('phone: owners page keeps a WhatsApp button at the bottom once you scroll', await M.evaluate(() => { const b = document.querySelector('[data-bar]'); return !b.classList.contains('is-off') && b.getBoundingClientRect().bottom <= innerHeight + 1; }));
 ok('phone run: no script errors or failed requests', M.__errors.length === 0, [...new Set(M.__errors)].slice(0, 6).join(' | '));
 
+/* ---------- the D shapes on phones and tablets: whole, and the same space on both sides ---------- */
+const offD = [];
+for (const width of [320, 360, 390, 430, 768]) {
+  await M.setViewportSize({ width, height: 700 });
+  for (const [file, sels] of [['index.html', ['.hero__stage', '.intro__ring', '.dfig']], ['about.html', ['.story__media']], ['owners.html', ['.dfig']]]) {
+    await M.goto(BASE + file, { waitUntil: 'load' });
+    await M.addStyleTag({ content: '*{animation:none!important;transition:none!important}.rv{transform:none!important}' });
+    for (const sel of sels) {
+      const [l, r] = await M.evaluate(q => { const b = document.querySelector(q).getBoundingClientRect(); return [b.left, document.documentElement.clientWidth - b.right]; }, sel);
+      if (l < 0 || r < 0 || Math.abs(l - r) > 1.5) offD.push(`${width}:${file} ${sel} ${l}/${r}`);
+    }
+  }
+}
+ok('phone: every D is whole on the screen and centred', offD.length === 0, offD.slice(0, 6).join(', '));
+
 /* ---------- every page at five widths: nothing wider than the screen, tap targets big enough ---------- */
 const W = await newPage({ viewport: { width: 390, height: 844 } });
 const wide = [], small = [];
