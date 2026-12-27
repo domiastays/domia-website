@@ -2,6 +2,220 @@
   "version": 1,
   "properties": [
     {
+      "id": "cala-esmeralda",
+      "status": "published",
+      "featured": true,
+      "name": "Cala Esmeralda",
+      "type": "apartment",
+      "area": "Cala de Finestrat",
+      "town": "La Vila Joiosa",
+      "priceFrom": 80,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "guests": 6,
+      "size": 103,
+      "minNights": 0,
+      "tag": {
+        "en": "Shared pool",
+        "es": "Piscina comunitaria",
+        "ro": "Piscină comună"
+      },
+      "summary": {
+        "en": "A covered terrace above the pool, 450 metres from the beach.",
+        "es": "Una terraza cubierta sobre la piscina, a 450 metros de la playa.",
+        "ro": "O terasă acoperită deasupra piscinei, la 450 de metri de plajă."
+      },
+      "description": {
+        "en": "A bright 103 m² apartment on the third floor of the Cala Esmeralda complex. The living and dining area opens onto a covered terrace that looks over the community pool.\n\nIt sleeps six in two bedrooms: a double room, and a bunk room with two bunk beds. There are two bathrooms, one with a shower and one with a bathtub, and a full kitchen with oven, hob, microwave and dishwasher.\n\nCleaning costs €150 per stay. It is included in the total you see before you book.",
+        "es": "Un apartamento luminoso de 103 m² en la tercera planta del complejo Cala Esmeralda. El salón comedor se abre a una terraza cubierta con vistas a la piscina comunitaria.\n\nCaben seis personas en dos dormitorios: uno doble y otro con dos literas. Hay dos baños, uno con ducha y otro con bañera, y una cocina completa con horno, placa, microondas y lavavajillas.\n\nLa limpieza cuesta 150 € por estancia. Está incluida en el total que ves antes de reservar.",
+        "ro": "Un apartament luminos de 103 m², la etajul trei al complexului Cala Esmeralda. Livingul cu loc de luat masa se deschide spre o terasă acoperită, cu vedere la piscina complexului.\n\nPot dormi șase persoane în două dormitoare: unul dublu și unul cu două paturi supraetajate. Sunt două băi, una cu duș și una cu cadă, și o bucătărie completă cu cuptor, plită, microunde și mașină de spălat vase.\n\nCurățenia costă 150 € pe sejur. Este inclusă în totalul pe care îl vezi înainte să rezervi."
+      },
+      "amenities": [
+        "terrace",
+        "pool-shared",
+        "ac",
+        "heating",
+        "kitchen",
+        "coffee",
+        "dishwasher",
+        "washer",
+        "tv"
+      ],
+      "amenitiesExtra": [
+        {
+          "en": "Wi-Fi",
+          "es": "Wi-Fi",
+          "ro": "Wi-Fi"
+        }
+      ],
+      "photos": [
+        {
+          "file": "cala-esmeralda-01.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Covered terrace overlooking the community pool",
+            "es": "Terraza cubierta con vistas a la piscina comunitaria",
+            "ro": "Terasă acoperită cu vedere la piscina complexului"
+          }
+        },
+        {
+          "file": "cala-esmeralda-02.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Living room with sofa, Smart TV and terrace doors",
+            "es": "Salón con sofá, Smart TV y salida a la terraza",
+            "ro": "Living cu canapea, Smart TV și ieșire la terasă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-03.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Double bedroom with ceiling fan",
+            "es": "Dormitorio doble con ventilador de techo",
+            "ro": "Dormitor dublu cu ventilator de tavan"
+          }
+        },
+        {
+          "file": "cala-esmeralda-04.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Dining area for six with terrace access",
+            "es": "Comedor para seis con salida a la terraza",
+            "ro": "Loc de luat masa pentru șase, cu ieșire la terasă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-05.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Fully equipped kitchen",
+            "es": "Cocina totalmente equipada",
+            "ro": "Bucătărie complet utilată"
+          }
+        },
+        {
+          "file": "cala-esmeralda-06.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bunk room with two bunk beds",
+            "es": "Habitación con dos literas",
+            "ro": "Cameră cu două paturi supraetajate"
+          }
+        },
+        {
+          "file": "cala-esmeralda-07.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Terrace dining table with the blinds down",
+            "es": "Mesa de la terraza con los toldos bajados",
+            "ro": "Masa de pe terasă, cu storurile coborâte"
+          }
+        },
+        {
+          "file": "cala-esmeralda-08.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Open-plan living and dining area",
+            "es": "Salón comedor de planta abierta",
+            "ro": "Living și loc de luat masa, spațiu deschis"
+          }
+        },
+        {
+          "file": "cala-esmeralda-09.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Dining table and hallway",
+            "es": "Mesa de comedor y pasillo",
+            "ro": "Masa și holul"
+          }
+        },
+        {
+          "file": "cala-esmeralda-10.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Kitchen open to the dining area",
+            "es": "Cocina abierta al comedor",
+            "ro": "Bucătărie deschisă spre locul de luat masa"
+          }
+        },
+        {
+          "file": "cala-esmeralda-11.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Kitchen with sliding glass doors",
+            "es": "Cocina con puertas correderas de cristal",
+            "ro": "Bucătărie cu uși glisante din sticlă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-12.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Double bedroom with terrace access",
+            "es": "Dormitorio doble con salida a la terraza",
+            "ro": "Dormitor dublu cu ieșire la terasă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-13.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bunk beds with fresh linen and towels",
+            "es": "Literas con ropa de cama y toallas limpias",
+            "ro": "Paturi supraetajate cu lenjerie și prosoape curate"
+          }
+        },
+        {
+          "file": "cala-esmeralda-14.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bathroom with walk-in shower",
+            "es": "Baño con ducha",
+            "ro": "Baie cu duș"
+          }
+        },
+        {
+          "file": "cala-esmeralda-15.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bathroom with bathtub",
+            "es": "Baño con bañera",
+            "ro": "Baie cu cadă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-16.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Terrace with sliding doors to the living room",
+            "es": "Terraza con puertas correderas al salón",
+            "ro": "Terasă cu uși glisante spre living"
+          }
+        }
+      ],
+      "licence": "VT-503517-A",
+      "bookingUrl": "https://checkout.lodgify.com/en/valentin-olar/861014/reservation",
+      "airbnbUrl": "https://www.airbnb.com/rooms/1805072994919745240",
+      "bookingComUrl": ""
+    },
+    {
       "id": "mirador-del-levante",
       "status": "published",
       "featured": true,
