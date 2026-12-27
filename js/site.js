@@ -89,7 +89,7 @@
         // plays again every time it comes back on screen, scrolling down or up
         en.target.classList.toggle('is-in', en.isIntersecting);
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    }, innerWidth < 900 ? { threshold: 0 } : { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
     $$(revealSel).forEach(function (el) {
       var n = 0, sib = el.previousElementSibling;
       while (sib && n < 6) { n++; sib = sib.previousElementSibling; }

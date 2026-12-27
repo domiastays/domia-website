@@ -128,7 +128,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .menu-btn .ic{width:26px;height:26px}
 .menu-btn__close,.menu-btn[aria-expanded=true] .menu-btn__open{display:none}
 .menu-btn[aria-expanded=true] .menu-btn__close{display:block}
-.menu{position:fixed;inset:var(--hdr) 0 0;z-index:49;overflow:auto;background:var(--navy);border-top:1px solid rgba(225,209,185,.16)}
+.menu{position:fixed;inset:var(--hdr) 0 0;z-index:49;overflow:auto;overscroll-behavior:contain;background:var(--navy);border-top:1px solid rgba(225,209,185,.16)}
 .menu__in{display:flex;flex-direction:column;min-height:100%;padding-block:20px 28px}
 .menu__nav{display:grid}
 .menu__nav a{padding:13px 0;border-bottom:1px solid rgba(225,209,185,.14);font-family:var(--serif);font-size:1.9rem;font-weight:500;line-height:1.1;text-decoration:none;color:var(--cream)}
@@ -179,7 +179,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .hero__copy{order:2}
 .hero__copy .lead{margin-top:clamp(18px,2vw,26px);max-width:30em}
 /* every D on the site keeps the proportions of a real D: about as wide as it is tall, never stretched */
-.hero__stage{position:relative;aspect-ratio:1.04;width:min(calc(100% - 24px),calc(clamp(230px,40vh,420px)*1.04));margin-left:12px;--px:0;--py:0}
+.hero__stage{position:relative;aspect-ratio:1.04;width:min(calc(100% - 24px),calc(clamp(230px,40vh,420px)*1.04));margin-inline:auto;--px:0;--py:0}
 .hero__window{position:relative;height:100%;overflow:hidden;isolation:isolate;border-radius:0 999px 999px 0;background:var(--navy-deep);box-shadow:0 44px 80px -52px rgba(3,10,20,.95)}
 .hero__window::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,39,64,0) 58%,rgba(15,39,64,.36));pointer-events:none}
 /* "Logo" home page style: the video shows inside the D of the official monogram. The stage is exactly the box of the D
@@ -357,7 +357,7 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 @keyframes st-land{0%,50%{transform:none}56%{transform:scale(1.22)}64%,100%{transform:none}}
 
 /* ---------- the D figure (owners) ---------- */
-.dfig{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;--dw:clamp(300px,31vw,390px);aspect-ratio:1.04;width:var(--dw);padding:0 calc(var(--dw)*.22) 0 calc(var(--dw)*.115);border:1px solid rgba(225,209,185,.45);border-radius:0 999px 999px 0;background:linear-gradient(120deg,rgba(225,209,185,.09),rgba(225,209,185,0) 62%)}
+.dfig{position:relative;justify-self:center;display:flex;flex-direction:column;justify-content:center;gap:10px;--dw:clamp(300px,31vw,390px);aspect-ratio:1.04;width:var(--dw);padding:0 calc(var(--dw)*.22) 0 calc(var(--dw)*.115);border:1px solid rgba(225,209,185,.45);border-radius:0 999px 999px 0;background:linear-gradient(120deg,rgba(225,209,185,.09),rgba(225,209,185,0) 62%)}
 .dfig::after{content:"";position:absolute;inset:-11px -11px -11px 30%;border:1px solid rgba(225,209,185,.22);border-left:0;border-radius:0 999px 999px 0;pointer-events:none}
 .dfig b{font-family:var(--serif);font-weight:500;font-size:calc(var(--dw)*.29);line-height:.86;white-space:nowrap;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dfig span{font-size:1.02rem;line-height:1.45;color:var(--cream)}
@@ -410,7 +410,8 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .ftr{padding-block:clamp(48px,6vw,84px) 28px;background:var(--navy-deep);color:rgba(244,239,230,.78);font-size:.95rem}
 .ftr__top{display:grid;grid-template-columns:1fr 1fr;gap:36px 28px}
 .ftr__brand,.ftr__contact{grid-column:1/-1}
-.ftr__brand img{width:176px}
+/* the logo file has empty space on its left: pull it back so the logo lines up with the text */
+.ftr__brand img{width:176px;margin-left:-26px}
 .ftr__brand p{margin-top:18px;max-width:26em}
 .ftr h2{margin-bottom:14px;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--gold-light)}
 .ftr li{margin-bottom:2px}
@@ -433,10 +434,10 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .bar.is-off{transform:translateY(110%)}
 .bar__price{font-size:.85rem;color:rgba(244,239,230,.76)}
 .bar__price b{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--cream)}
-.has-bar{padding-bottom:72px}
+.has-bar .ftr{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(225,209,185,.4);border-radius:50%;background:var(--navy);color:var(--gold-light);box-shadow:0 12px 26px -10px rgba(8,20,34,.7)}
 .fab .ic{width:26px;height:26px}
-@media (min-width:900px){.bar{display:none}.has-bar{padding-bottom:0}}
+@media (min-width:900px){.bar{display:none}.has-bar .ftr{padding-bottom:28px}}
 
 /* ---------- inner page heads ---------- */
 .phead{padding-block:clamp(40px,6vw,88px) clamp(36px,5vw,64px)}
@@ -686,7 +687,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
 
 /* ---------- about ---------- */
 .story{display:grid;gap:32px;align-items:center}
-.story__media{aspect-ratio:.94;width:min(80vw,340px);overflow:hidden;isolation:isolate;margin-left:calc(var(--gutter)*-1);border-radius:0 999px 999px 0;background:#E7E2D8}
+.story__media{aspect-ratio:.94;width:min(100%,340px);overflow:hidden;isolation:isolate;margin-inline:auto;border-radius:0 999px 999px 0;background:#E7E2D8}
 .story__media img{width:100%;height:100%;object-fit:cover}
 .story__tag{margin-bottom:20px;font-style:italic}
 @media (min-width:900px){.story{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,104px)}.story__media{margin-left:0;width:min(100%,460px)}}
@@ -765,13 +766,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
 .marquee span{padding:0 22px;font-family:var(--serif);font-size:1.4rem;font-style:italic;color:var(--gold-light)}
 .marquee i{font-style:normal;font-size:.6rem;color:var(--gold)}
 .intro__in{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
-.intro__d{position:relative;aspect-ratio:.94;width:min(80vw,340px);margin-left:calc(var(--gutter)*-1);transform-origin:left center}
+/* 24px narrower than the screen's text column: the gold line runs 12px outside the D and must stay on the screen */
+.intro__d{position:relative;aspect-ratio:.94;width:min(calc(100% - 24px),340px);margin-inline:auto;--from:0;transform-origin:center}
 .intro__media{position:absolute;inset:0;overflow:hidden;isolation:isolate;border-radius:0 999px 999px 0;background:linear-gradient(#B4BAB6,#C8BFA8 40%,#7D7A5E 70%,#5A5038)}
 .intro__media img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover}
 .intro__ring{position:absolute;inset:-12px;border:1px solid var(--gold);border-radius:0 999px 999px 0;pointer-events:none;-webkit-mask-image:conic-gradient(from 270deg at 50% 50%,#000 var(--ring,360deg),transparent 0);mask-image:conic-gradient(from 270deg at 50% 50%,#000 var(--ring,360deg),transparent 0)}
 .intro__text .lead{margin:18px 0 30px}
 .intro__text .tlink{margin-top:24px}
-@media (min-width:900px){.intro__in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,104px)}.intro__d{margin-left:0;width:min(100%,460px)}}
+@media (min-width:900px){.intro__in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,104px)}.intro__d{margin-left:0;width:min(100%,460px);--from:-12%;transform-origin:left center}}
 /* the D is never hidden: the photo drifts slowly by itself and, in browsers with scroll-linked animation,
    the D glides in, the photo pans and the gold line draws in step with the scroll */
 @media (prefers-reduced-motion:no-preference){
@@ -781,7 +783,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
     .intro__d{view-timeline:--d block;animation:d-glide cubic-bezier(.2,.7,.2,1) both;animation-timeline:--d;animation-range:cover 0% cover 45%}
     .intro__media img{animation:d-drift 14s ease-in-out infinite alternate,d-pan linear both;animation-timeline:auto,--d}
     .intro__ring{animation:ring-draw linear both;animation-timeline:--d;animation-range:cover 15% cover 50%}
-    @keyframes d-glide{from{transform:translate3d(-12%,0,0) scale(.88)}to{transform:none}}
+    @keyframes d-glide{from{transform:translate3d(var(--from),0,0) scale(.88)}to{transform:none}}
     @keyframes d-pan{from{translate:0 -6.5%}to{translate:0 6.5%}}
   }
 }
@@ -849,4 +851,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
   @keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.12) translate3d(-1.2%,0,0)}}
   @keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
   @keyframes marquee{to{transform:translate3d(-50%,0,0)}}
+}
+
+/* ---------- phones and tablets ---------- */
+@media (max-width:899px){
+  /* blocks ease in quickly and all together, and are never empty: a fast flick must not run past blank space */
+  .js .rv{--rv-d:0s!important;opacity:.4;transition-duration:.45s}
+  .js .rv:not(.is-in){transform:translateY(16px)}
+  .js .band__quote.rv{opacity:1;transform:none}
+}
+/* fingers need about 44px: links keep their look, the area that reacts grows */
+@media (pointer:coarse){
+  a,button,summary,label,input,select{touch-action:manipulation}
+  .ftr li > a{padding-block:10px}
+  .tlink,.crumbs a,.ftr__legal a,.enq__alt a,.brand{position:relative}
+  .tlink::after,.crumbs a::after,.ftr__legal a::after,.enq__alt a::after,.brand::after{content:"";position:absolute;inset:-10px 0}
+  .vctl::after{content:"";position:absolute;inset:-5px}
 }
