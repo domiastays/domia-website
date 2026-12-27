@@ -124,7 +124,11 @@
       s += '<link rel="preload" as="image" href="' + esc(pl.src) + '"' + (pl.srcset ? ' imagesrcset="' + esc(pl.srcset) + '" imagesizes="' + esc(pl.sizes) + '"' : '') + (pl.media ? ' media="' + esc(pl.media) + '"' : '') + '>\n';
     });
     s += '<link rel="stylesheet" href="css/site.css?v=' + ASSET_VERSION + '">\n';
-    (o.jsonld || []).forEach(function (j) { s += '<script type="application/ld+json">' + JSON.stringify(j).replace(/</g, '\\u003c') + '</script>\n'; });
+    var ld = (o.jsonld || []).slice();
+    if (canonical && !o.noindex && ctx.file.indexOf('index.') !== 0) {
+      ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: site.name, item: L.abs(site, L.pageFile('index', ctx.lang)) }, { '@type': 'ListItem', position: 2, name: o.title.split(' | ')[0], item: canonical }] });
+    }
+    ld.forEach(function (j) { s += '<script type="application/ld+json">' + JSON.stringify(j).replace(/</g, '\\u003c') + '</script>\n'; });
     s += '</head>\n';
     return s;
   }
@@ -342,6 +346,8 @@
       address: { '@type': 'PostalAddress', addressLocality: site.locality, postalCode: site.postalCode, addressRegion: site.region, addressCountry: site.country }
     }];
     if (site.taxId) ld[0].taxID = site.taxId;
+    // the name Google shows above the search result
+    if (site.url) ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, alternateName: 'Domia', url: L.abs(site, 'index.html') });
     if (site.url) { ld[0].url = L.abs(site, 'index.html'); ld[0].image = L.abs(site, 'assets/brand/share-card.jpg'); ld[0].logo = L.abs(site, 'assets/brand/icon-512.png'); }
     return page(ctx, { title: h.title, desc: h.desc, bodyClass: 'p-home' + (cine ? ' p-home--cine' : ' p-home--window'), jsonld: ld, preloads: preloads }, s);
   }
@@ -494,6 +500,17 @@
       preloadImage: cover ? { src: L.photoPath(home, cover), srcset: L.photoPath(home, cover, true) + ' ' + Math.min(800, cover.w || 800) + 'w, ' + L.photoPath(home, cover) + ' ' + (cover.w || 1600) + 'w', sizes: '(min-width: 900px) 56vw, 88vw' } : null }, s);
   }
 
+  /* ---------- questions and answers: the section and its search-engine data ---------- */
+
+  function faqSec(q, vars) {
+    return '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(q.faqTitle) + '</h2></div>\n<div class="faq split__body">' + q.faq.map(function (it, i) {
+      return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(it[0]) + icon('chev-d') + '</summary><p>' + esc(fill(it[1], vars)) + '</p></details>';
+    }).join('') + '</div>\n</div>\n</section>\n';
+  }
+  function faqLd(q, vars) {
+    return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.faq.map(function (it) { return { '@type': 'Question', name: it[0], acceptedAnswer: { '@type': 'Answer', text: fill(it[1], vars) } }; }) };
+  }
+
   /* ---------- owners ---------- */
 
   function ownersBar(ctx, text, watch) {
@@ -530,6 +547,8 @@
 
     s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.fitTitle) + '</h2></div>\n<ul class="ticks ticks--grid split__body">' + o.fit.map(function (x) { return '<li>' + icon('check') + esc(x) + '</li>'; }).join('') + '</ul>\n</div>\n</section>\n';
 
+    s += faqSec(o, {});
+
     s += '<section class="sec navy oend">\n<div class="wrap closing__in">\n<h2 class="h2">' + esc(o.endTitle) + '</h2>\n<div class="closing__side"><p class="lead">' + esc(o.endText) + '</p><p class="btns"><a class="btn btn--gold" href="' + wa(ctx, t.wa.evaluation) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(o.endCta) + '</a><a class="btn btn--ghost" href="' + ctx.href('owner-calculator') + '">' + esc(o.calc) + '</a></p></div>\n</div>\n</section>\n';
 
     var site = ctx.site;
@@ -541,6 +560,7 @@
         address: { '@type': 'PostalAddress', addressLocality: site.locality, postalCode: site.postalCode, addressRegion: site.region, addressCountry: site.country } }
     }];
     if (site.url) { ld[0].url = L.abs(site, ctx.file); ld[0].provider.url = L.abs(site, 'index.html'); }
+    ld.push(faqLd(o, {}));
     return page(ctx, { title: o.title, desc: o.desc, bodyClass: 'p-owners', jsonld: ld, bar: ownersBar(ctx, t.wa.evaluation, '.ohero .btns, .oend .btns') }, s);
   }
 
@@ -644,12 +664,10 @@
     var vars = { from: site.checkInFrom, out: site.checkOutBy, phone: site.phone, email: site.email };
     s += pageHead(ctx, { h1: q.h1, lead: q.lead });
     s += '<section class="sec sec--flush">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(q.everyTitle) + '</h2></div>\n<dl class="deflist split__body">' + q.every.map(function (it) { return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
-    s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(q.faqTitle) + '</h2></div>\n<div class="faq split__body">' + q.faq.map(function (it, i) {
-      return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(it[0]) + icon('chev-d') + '</summary><p>' + esc(fill(it[1], vars)) + '</p></details>';
-    }).join('') + '</div>\n</div>\n</section>\n';
+    s += faqSec(q, vars);
     s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(q.knowTitle) + '</h2></div>\n<dl class="deflist deflist--one split__body">' + q.know.map(function (it) { return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
     s += closing(ctx, q.endTitle);
-    var ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q.faq.map(function (it) { return { '@type': 'Question', name: it[0], acceptedAnswer: { '@type': 'Answer', text: fill(it[1], vars) } }; }) }];
+    var ld = [faqLd(q, vars)];
     return page(ctx, { title: q.title, desc: q.desc, bodyClass: 'p-guest', jsonld: ld }, s);
   }
 

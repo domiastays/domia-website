@@ -13,7 +13,7 @@ const L_esc = (x) => globalThis.DomiaLib.esc(x);
 const ok = (name, cond, extra = '') => { results.push({ name, pass: !!cond, extra }); if (!cond) console.log('FAIL ' + name + (extra ? '  — ' + extra : '')); };
 const data = JSON.parse(fs.readFileSync(ROOT + '/content/properties.json', 'utf8')).properties.filter(h => h.status !== 'hidden');
 const site = JSON.parse(fs.readFileSync(ROOT + '/content/site.json', 'utf8'));
-const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
+const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)).sort();
 
 /* ================= A. static checks on every page ================= */
 let refs = 0;

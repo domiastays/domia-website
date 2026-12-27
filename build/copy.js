@@ -45,7 +45,7 @@
         introAlt: "Benidorm bay seen from the pine hills above Levante"
       },
       videoLabel: "Benidorm seen from the water",
-      homesTitle: "The homes",
+      homesTitle: "Holiday apartments in Benidorm",
       homesAll: "See all {n} homes",
       includes: [
         ["An easy arrival", "Check-in is from {from}, by smart lock, lockbox or with one of us at the door. Need to arrive earlier? Tell us and we will do our best to arrange it."],
@@ -92,7 +92,7 @@
     homes: {
       title: "Holiday homes in Benidorm: the collection | Domia Stays",
       desc: "Browse Domia Stays apartments in Benidorm and the Costa Blanca. Filter by area, guests and bedrooms, then ask about your dates.",
-      h1: "The collection",
+      h1: "Holiday homes in Benidorm",
       lead: "Homes across Benidorm and the Costa Blanca, each one managed by our team. Open any of them for photos, details and prices.",
       filters: "Filter the homes",
       area: "Area", allAreas: "All areas", guests: "Guests", anyGuests: "Any", guestsN: "{n}+", beds: "Bedrooms", anyBeds: "Any", bedsN: "{n}+",
@@ -132,7 +132,7 @@
 
     owners: {
       title: "Holiday rental management in Benidorm | Domia Stays",
-      desc: "Full management for your Benidorm apartment or villa: pricing, guests, cleaning, licences and monthly statements. 20% of net revenue for apartments, 24% for villas.",
+      desc: "Holiday rental management for your Benidorm apartment or villa: pricing, guests, cleaning, licences. 20% of net revenue for apartments, 24% for villas.",
       h1: "Your Benidorm apartment, managed from first photo to monthly payout.",
       lead: "Hand your apartment to a local team and watch it earn, without the day-to-day.",
       cta: "Get a free evaluation", calc: "Calculate your earnings",
@@ -198,6 +198,15 @@
       ],
       fitTitle: "Properties we work best with",
       fit: ["Well-located apartments", "Modern or renovated spaces", "Strong brand positioning", "In Benidorm and the Costa Blanca"],
+      faqTitle: "Questions owners ask",
+      faq: [
+        ["How much does holiday rental management in Benidorm cost?", "With us, 20% of net revenue for apartments, 24% for villas and 15% for seasonal lets of several months, plus 21% VAT on the commission. Net means after platform fees. There is no setup fee."],
+        ["What does the commission include?", "Pricing, bookings, guest messages, check-in and check-out, organising the cleaning, linen and repairs, guest registration with the police, and a statement every month."],
+        ["Do I need a tourist licence to rent out my apartment?", "Yes. The home has to be in the Comunitat Valenciana tourism register, and its number has to appear on every listing. Before we start, we check the town rules, your community's approval and the insurance, and then we handle the registration."],
+        ["How long can a guest stay?", "Up to 10 nights in a tourist let: that is the limit in the Comunitat Valenciana. Longer stays need a different kind of contract, such as a seasonal let, and we manage those too."],
+        ["Can you manage my apartment if I live abroad?", "Yes. Our team is in Benidorm for the keys, the cleaning and the repairs. You follow it through your monthly statement and reach us on WhatsApp, in English, Spanish or Romanian."],
+        ["Where will my home be listed?", "On Airbnb, Booking.com, VRBO and our own website, with one shared calendar so a night is never sold twice."]
+      ],
       endTitle: "Thinking of listing your property?",
       endText: "Send us the address and a few photos on WhatsApp. We'll come back with an honest estimate of what it could earn.",
       endCta: "List your property"
@@ -205,7 +214,7 @@
 
     calc: {
       title: "Owner earnings calculator | Domia Stays",
-      desc: "See what a booking pays you on Airbnb, Booking.com, VRBO or direct, after 10% VAT and platform fees. Domia's commission is 20% for apartments, 24% for villas, plus 21% VAT.",
+      desc: "See what a holiday rental in Benidorm pays you on Airbnb, Booking.com, VRBO or direct, after 10% VAT, platform fees and our commission.",
       crumb: "For owners",
       h1: "Owner earnings calculator",
       lead: "Pick your type of home and see what a booking pays you on each channel. Guests pay 10% VAT on stays of up to 30 nights; Domia's commission (20% for apartments, 24% for villas) is taken on revenue without VAT, after platform fees, plus 21% VAT on the commission.",
@@ -223,7 +232,7 @@
     benidorm: {
       title: "Benidorm guide: beaches, areas and what to do | Domia Stays",
       desc: "Where to stay in Benidorm: Levante, Poniente, the old town and Rincón de Loix, plus the things worth doing nearby.",
-      h1: "Benidorm",
+      h1: "Benidorm: where to stay and what to do",
       lead: "Two sweeping bays, 300+ days of sun and a skyline like nowhere else. Here's where our homes are, and what to do around them.",
       heroAlt: "Levante beach seen from the Balcón del Mediterráneo",
       areasTitle: "The neighbourhoods",
@@ -429,7 +438,7 @@
         introAlt: "La bahía de Benidorm vista desde los pinares sobre Levante"
       },
       videoLabel: "Benidorm visto desde el mar",
-      homesTitle: "Los alojamientos",
+      homesTitle: "Apartamentos vacacionales en Benidorm",
       homesAll: "Ver los {n} alojamientos",
       includes: [
         ["Una llegada sencilla", "La entrada es a partir de las {from}, con cerradura inteligente, caja de seguridad o uno de nosotros en la puerta. ¿Necesitas llegar antes? Dínoslo y haremos lo posible por organizarlo."],
@@ -475,7 +484,7 @@
     homes: {
       title: "Alojamientos en Benidorm: la colección | Domia Stays",
       desc: "Explora los apartamentos de Domia Stays en Benidorm y la Costa Blanca. Filtra por zona, huéspedes y dormitorios, y consulta tus fechas.",
-      h1: "La colección",
+      h1: "Alojamientos vacacionales en Benidorm",
       lead: "Alojamientos en Benidorm y la Costa Blanca, cada uno gestionado por nuestro equipo. Abre cualquiera para ver fotos, detalles y precios.",
       filters: "Filtrar alojamientos",
       area: "Zona", allAreas: "Todas las zonas", guests: "Huéspedes", anyGuests: "Cualquiera", guestsN: "{n}+", beds: "Dormitorios", anyBeds: "Cualquiera", bedsN: "{n}+",
@@ -515,7 +524,7 @@
 
     owners: {
       title: "Gestión de alquiler vacacional en Benidorm | Domia Stays",
-      desc: "Gestión integral de tu apartamento o villa en Benidorm: precios, huéspedes, limpieza, licencias e informes mensuales. 20% de los ingresos netos en apartamentos, 24% en villas.",
+      desc: "Gestión de tu apartamento o villa en Benidorm: precios, huéspedes, limpieza y licencias. 20% de los ingresos netos en apartamentos, 24% en villas.",
       h1: "Tu apartamento en Benidorm, gestionado desde la primera foto hasta el pago mensual.",
       lead: "Confía tu apartamento a un equipo local y déjalo rentar, sin el día a día.",
       cta: "Solicitar evaluación gratis", calc: "Calcula tus ingresos",
@@ -581,6 +590,15 @@
       ],
       fitTitle: "Propiedades con las que mejor trabajamos",
       fit: ["Apartamentos bien ubicados", "Espacios modernos o reformados", "Buen posicionamiento de marca", "En Benidorm y la Costa Blanca"],
+      faqTitle: "Lo que preguntan los propietarios",
+      faq: [
+        ["¿Cuánto cuesta la gestión de un alquiler vacacional en Benidorm?", "Con nosotros, el 20% de los ingresos netos en apartamentos, el 24% en villas y el 15% en alquileres de temporada de varios meses, más el 21% de IVA sobre la comisión. Neto significa después de las comisiones de plataforma. No hay cuota de alta."],
+        ["¿Qué incluye la comisión?", "Precios, reservas, mensajes con los huéspedes, entradas y salidas, la organización de la limpieza, la ropa de cama y las reparaciones, el registro de viajeros y un informe cada mes."],
+        ["¿Necesito licencia turística para alquilar mi apartamento?", "Sí. La vivienda tiene que estar inscrita en el Registro de Turismo de la Comunitat Valenciana, y su número debe aparecer en cada anuncio. Antes de empezar comprobamos las normas del municipio, la aprobación de la comunidad y el seguro, y después tramitamos el registro."],
+        ["¿Cuántas noches puede quedarse un huésped?", "Hasta 10 noches en una vivienda turística: es el límite en la Comunitat Valenciana. Las estancias más largas necesitan otro tipo de contrato, como el alquiler de temporada, y también las gestionamos."],
+        ["¿Podéis gestionar mi apartamento si vivo en el extranjero?", "Sí. Nuestro equipo está en Benidorm para las llaves, la limpieza y las reparaciones. Tú lo sigues con el informe mensual y nos escribes por WhatsApp en español, inglés o rumano."],
+        ["¿Dónde se anunciará mi vivienda?", "En Airbnb, Booking.com, VRBO y nuestra propia web, con un calendario único para que una noche nunca se venda dos veces."]
+      ],
       endTitle: "¿Pensando en publicar tu propiedad?",
       endText: "Envíanos la dirección y unas fotos por WhatsApp. Te responderemos con una estimación honesta de lo que podría rentar.",
       endCta: "Publica tu propiedad"
@@ -588,7 +606,7 @@
 
     calc: {
       title: "Calculadora de ingresos para propietarios | Domia Stays",
-      desc: "Lo que te deja una reserva en Airbnb, Booking.com, VRBO o directa, tras el 10% de IVA y las comisiones de plataforma. Domia cobra el 20% en apartamentos y el 24% en villas, más 21% de IVA.",
+      desc: "Lo que te deja un alquiler vacacional en Benidorm en Airbnb, Booking.com, VRBO o directo, tras el 10% de IVA, las plataformas y nuestra comisión.",
       crumb: "Propietarios",
       h1: "Calculadora de ingresos",
       lead: "Elige tu tipo de vivienda y mira lo que te deja una reserva en cada canal. Los huéspedes pagan un 10% de IVA en estancias de hasta 30 noches; la comisión de Domia (20% en apartamentos, 24% en villas) se calcula sobre los ingresos sin IVA, tras las comisiones de plataforma, y lleva un 21% de IVA.",
@@ -606,7 +624,7 @@
     benidorm: {
       title: "Guía de Benidorm: playas, zonas y qué hacer | Domia Stays",
       desc: "Dónde alojarse en Benidorm: Levante, Poniente, el casco antiguo y Rincón de Loix, y lo que merece la pena hacer cerca.",
-      h1: "Benidorm",
+      h1: "Benidorm: dónde alojarse y qué hacer",
       lead: "Dos grandes bahías, más de 300 días de sol y un skyline único. Aquí están nuestros alojamientos, y qué hacer a su alrededor.",
       heroAlt: "La playa de Levante vista desde el Balcón del Mediterráneo",
       areasTitle: "Los barrios",
@@ -812,7 +830,7 @@
         introAlt: "Golful Benidorm văzut de pe dealurile cu pini de deasupra plajei Levante"
       },
       videoLabel: "Benidorm văzut dinspre mare",
-      homesTitle: "Locuințele",
+      homesTitle: "Apartamente de vacanță în Benidorm",
       homesAll: "Vezi toate cele {n} locuințe",
       includes: [
         ["O sosire ușoară", "Check-in de la {from}, cu yală inteligentă, cutie de chei sau cu unul dintre noi la ușă. Vrei să ajungi mai devreme? Spune-ne și facem tot posibilul să găsim o soluție."],
@@ -858,7 +876,7 @@
     homes: {
       title: "Locuințe de vacanță în Benidorm: colecția | Domia Stays",
       desc: "Descoperă apartamentele Domia Stays din Benidorm și de pe Costa Blanca. Filtrează după zonă, oaspeți și dormitoare, apoi întreabă-ne de datele tale.",
-      h1: "Colecția",
+      h1: "Locuințe de vacanță în Benidorm",
       lead: "Locuințe în Benidorm și pe Costa Blanca, fiecare administrată de echipa noastră. Deschide oricare pentru fotografii, detalii și prețuri.",
       filters: "Filtrează locuințele",
       area: "Zonă", allAreas: "Toate zonele", guests: "Oaspeți", anyGuests: "Oricâți", guestsN: "{n}+", beds: "Dormitoare", anyBeds: "Oricâte", bedsN: "{n}+",
@@ -898,7 +916,7 @@
 
     owners: {
       title: "Administrare închirieri de vacanță în Benidorm | Domia Stays",
-      desc: "Administrare completă pentru apartamentul sau vila ta din Benidorm: prețuri, oaspeți, curățenie, licențe și rapoarte lunare. 20% din venitul net pentru apartamente, 24% pentru vile.",
+      desc: "Administrăm apartamentul sau vila ta din Benidorm: prețuri, oaspeți, curățenie și licențe. 20% din venitul net pentru apartamente, 24% pentru vile.",
       h1: "Apartamentul tău din Benidorm, administrat de la prima fotografie până la plata lunară.",
       lead: "Încredințează apartamentul unei echipe locale și lasă-l să aducă venit, fără grijile de zi cu zi.",
       cta: "Cere o evaluare gratuită", calc: "Calculează-ți veniturile",
@@ -964,6 +982,15 @@
       ],
       fitTitle: "Proprietățile potrivite pentru noi",
       fit: ["Apartamente bine amplasate", "Spații moderne sau renovate", "Prezentare de calitate", "În Benidorm și pe Costa Blanca"],
+      faqTitle: "Ce ne întreabă proprietarii",
+      faq: [
+        ["Cât costă administrarea unei închirieri de vacanță în Benidorm?", "La noi, 20% din venitul net pentru apartamente, 24% pentru vile și 15% pentru închirieri sezoniere de câteva luni, plus TVA de 21% la comision. Net înseamnă după comisioanele platformelor. Nu există taxă de înscriere."],
+        ["Ce include comisionul?", "Prețurile, rezervările, mesajele cu oaspeții, check-in și check-out, organizarea curățeniei, a lenjeriei și a reparațiilor, înregistrarea oaspeților la poliție și un raport în fiecare lună."],
+        ["Am nevoie de licență turistică pentru a-mi închiria apartamentul?", "Da. Locuința trebuie înscrisă în Registrul de Turism al Comunității Valenciene, iar numărul ei trebuie să apară în fiecare anunț. Înainte de a începe verificăm regulile orașului, acordul asociației de proprietari și asigurarea, apoi ne ocupăm de înregistrare."],
+        ["Câte nopți poate sta un oaspete?", "Până la 10 nopți într-o locuință turistică: aceasta este limita în Comunitatea Valenciană. Sejururile mai lungi au nevoie de alt tip de contract, cum ar fi închirierea sezonieră, și le administrăm și pe acestea."],
+        ["Îmi puteți administra apartamentul dacă locuiesc în străinătate?", "Da. Echipa noastră este în Benidorm pentru chei, curățenie și reparații. Tu urmărești totul prin raportul lunar și ne scrii pe WhatsApp în română, engleză sau spaniolă."],
+        ["Unde va fi publicată locuința mea?", "Pe Airbnb, Booking.com, VRBO și pe site-ul nostru, cu un singur calendar, astfel încât o noapte să nu fie vândută de două ori."]
+      ],
       endTitle: "Te gândești să-ți închiriezi proprietatea?",
       endText: "Trimite-ne adresa și câteva fotografii pe WhatsApp. Revenim cu o estimare onestă a cât ar putea câștiga.",
       endCta: "Înscrie-ți proprietatea"
@@ -971,7 +998,7 @@
 
     calc: {
       title: "Calculator de venituri pentru proprietari | Domia Stays",
-      desc: "Vezi cât îți aduce o rezervare pe Airbnb, Booking.com, VRBO sau direct, după TVA de 10% și comisioanele platformelor. Comisionul Domia este 20% pentru apartamente, 24% pentru vile, plus TVA de 21%.",
+      desc: "Cât îți aduce o închiriere de vacanță în Benidorm pe Airbnb, Booking.com, VRBO sau direct, după TVA de 10%, platforme și comisionul nostru.",
       crumb: "Pentru proprietari",
       h1: "Calculator de venituri",
       lead: "Alege tipul locuinței și vezi cât îți aduce o rezervare pe fiecare canal. Oaspeții plătesc TVA de 10% pentru sejururi de până la 30 de nopți; comisionul Domia (20% pentru apartamente, 24% pentru vile) se aplică la venitul fără TVA, după comisioanele platformelor, plus TVA de 21% la comision.",
@@ -989,7 +1016,7 @@
     benidorm: {
       title: "Ghid Benidorm: plaje, zone și ce să faci | Domia Stays",
       desc: "Unde să stai în Benidorm: Levante, Poniente, orașul vechi și Rincón de Loix, plus lucrurile care merită făcute în apropiere.",
-      h1: "Benidorm",
+      h1: "Benidorm: unde să stai și ce să faci",
       lead: "Două golfuri largi, peste 300 de zile cu soare și o siluetă urbană unică. Iată unde sunt locuințele noastre și ce poți face în jur.",
       heroAlt: "Plaja Levante văzută din Balcón del Mediterráneo",
       areasTitle: "Cartierele",
