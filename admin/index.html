@@ -358,7 +358,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
      Generated pages are rebuilt by Save, so this folder's copy always wins for them. */
   var REPO = 'domiastays/domia-website', BRANCH = 'main', BASE_KEY = 'publish-base', TOKEN_KEY = 'gh-token';
   var NO_REACH = 'Your publishing key cannot reach the website on GitHub. Make a new key and choose the domia-website repository (Help and publishing).';
-  var TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new?name=Domia+property+manager&description=Publish+the+website+from+the+property+manager&expires_in=366&contents=write';
+  var TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new?name=Domia+property+manager&description=Publish+the+website+from+the+property+manager&expires_in=365&contents=write';
   function skipPath(p) { return p.split('/').some(function (x) { return x.charAt(0) === '.' || x === 'node_modules' || x === 'Thumbs.db' || x === 'desktop.ini'; }); }
   function isGenerated(p) { return p.indexOf('/') < 0 && ((state.lastOut && p in state.lastOut.files) || Build.HOME_PAGE_PATTERN.test(p) || p === 'sitemap.xml'); }
   function toHex(buf) { return Array.from(new Uint8Array(buf), function (b) { return (b < 16 ? '0' : '') + b.toString(16); }).join(''); }
