@@ -135,6 +135,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     <div class="top__brand"><img src="../assets/brand/monogram-gold.svg" alt=""><span>Domia Stays <small>Property manager</small></span></div>
     <div class="top__status">
       <span id="status"><span class="dot"></span>No website folder open</span>
+      <button class="btn btn--line btn--sm" id="install-app" type="button" hidden>Install as an app</button>
       <a class="btn btn--line btn--sm" id="open-site" href="../index.html" target="_blank" rel="noopener" hidden>View website</a>
       <button class="btn btn--gold btn--sm" id="save-all" type="button" hidden>Save changes</button>
       <button class="btn btn--line btn--sm" id="publish" type="button" hidden>Publish</button>
@@ -897,6 +898,11 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
   window.addEventListener('beforeunload', function (ev) { if (state.dirty) { ev.preventDefault(); ev.returnValue = ''; } });
 
   $('#publish').addEventListener('click', function () { publish(); });
+  // Chrome offers to install the manager as an app (Dock icon); show our own button for it
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); installEvt = ev; $('#install-app').hidden = false; });
+  window.addEventListener('appinstalled', function () { $('#install-app').hidden = true; toast('Installed. Open "Domia manager" from your Dock or Launchpad.'); });
+  $('#install-app').addEventListener('click', async function () { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('#install-app').hidden = true; });
   window.DomiaAdmin = { state: state, connect: connect, saveAll: saveAll, publish: publish };
   render();
   idb('readonly', function (s) { return s.get(TOKEN_KEY); }).then(function (t) { state.token = t || ''; if (state.tab === 'help' && state.root) render(); }).catch(function () { state.token = ''; });
