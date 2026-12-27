@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garanția pentru daune · Damage deposits</title>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="../assets/brand/icon-512.png"><link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F5F0,#0A1C2F);--card:light-dark(#fff,#10263D);--ink:light-dark(#1A2430,#F1ECE3);--soft:light-dark(#55616F,#AEB8C3);--navy:#0F2740;--gold:#B08547;--goldl:#E1D1B9;--rule:light-dark(rgba(15,39,64,.14),rgba(225,209,185,.18));--ok:light-dark(#2F6B4F,#8FD0AE);--warn:light-dark(#9A5B12,#E9B872);--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:5;background:rgba(10,28,47,.95);color:#F1ECE3}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
+.top b{font-family:var(--serif);font-size:21px;font-weight:600;flex:none}
+.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.scroll a{flex:none;text-decoration:none;font-size:14px;padding:10px;border-radius:99px;color:rgba(241,236,227,.8)}
+.scroll a:hover{background:rgba(255,255,255,.08)}
+.lang{display:flex;border:1px solid rgba(225,209,185,.4);border-radius:99px;flex:none}
+.lang button{font:600 14px var(--sans);background:none;border:0;color:#F1ECE3;min-height:40px;min-width:44px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[lang=ro] [lang=en],html[lang=en] [lang=ro]{display:none!important}
+.hero{background:var(--navy);color:#F1ECE3;padding:48px 0 56px;border:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero p{color:rgba(241,236,227,.8)}
+.kick{color:var(--gold);font-weight:600;font-size:15px;display:block;margin-bottom:8px}
+.hero .kick{color:var(--goldl)}
+.map{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(225,209,185,.2);border-radius:14px;padding:12px 14px}
+.row .ch{font-weight:600}
+.row .ch small{display:block;font-weight:400;font-size:13px;color:rgba(241,236,227,.65)}
+.row .tool{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(225,209,185,.14);white-space:nowrap}
+.pill.g{background:var(--gold);color:var(--navy);font-weight:600}
+.share{height:6px;border-radius:9px;background:rgba(225,209,185,.15);margin-top:6px;overflow:hidden}
+.share i{display:block;height:100%;background:linear-gradient(90deg,#AD8040,#E1D1B9)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.card h3{margin-bottom:6px}
+.card p{font-size:15px;color:var(--soft);margin:0 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.tag.w{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.big{font-family:var(--serif);font-size:44px;line-height:1;color:var(--gold)}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy);font:600 18px var(--serif)}
+.steps b{display:block}
+.steps span{color:var(--soft);font-size:15px}
+.tl{display:grid;gap:8px;margin-top:20px}
+.tl div{display:grid;grid-template-columns:170px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.tl i{display:block;height:12px;border-radius:9px;background:var(--rule);position:relative}
+.tl i em{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--gold)}
+.tl b{text-align:right;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.st{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.todo{background:var(--rule)}.st.done{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.st.prog{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.quote{background:var(--card);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:18px 20px;margin-top:14px}
+.quote p{margin:0;font-size:17px}
+button.copy{margin-top:10px;font:600 14px var(--sans);min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--gold);background:none;color:var(--ink);cursor:pointer}
+.flag{color:var(--warn);font-weight:600}
+.src{font-size:14px;color:var(--soft)}
+.src li{margin-bottom:4px;overflow-wrap:anywhere}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:110px minmax(0,1fr) 92px;font-size:13px}}
+@media(max-width:600px){.top b{display:none}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <b>Domia Stays</b>
+  <nav class="scroll" aria-label="Secțiuni">
+    <a href="#canale"><span lang="ro">Canale</span><span lang="en">Channels</span></a>
+    <a href="#plan"><span lang="ro">Planul</span><span lang="en">The plan</span></a>
+    <a href="#termene"><span lang="ro">Termene</span><span lang="en">Deadlines</span></a>
+    <a href="#asigurare"><span lang="ro">Asigurare</span><span lang="en">Insurance</span></a>
+    <a href="#lege"><span lang="ro">Lege</span><span lang="en">Legal</span></a>
+    <a href="#proprietari"><span lang="ro">Proprietari</span><span lang="en">Owners</span></a>
+    <a href="#status">Status</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Limba / Language"><button id="bro" aria-pressed="true">RO</button><button id="ben" aria-pressed="false">EN</button></div>
+</div></header>
+
+<section class="hero" id="start"><div class="wrap">
+  <div>
+    <span class="kick" lang="ro">Studiu · garanția pentru daune · decembrie 2026</span>
+    <span class="kick" lang="en">Study · damage deposits · December 2026</span>
+    <h1 lang="ro">Nu există o singură garanție automată pentru toate canalele. Protejăm fiecare rezervare după platforma de pe care vine.</h1>
+    <h1 lang="en">No single automatic deposit works on every channel. We protect each booking according to where it came from.</h1>
+    <p lang="ro">Lodgify blochează automat garanția pe card doar pentru rezervările directe (site, Google) și Vrbo. Pentru Booking.com, care aduce 60–70% din rezervări, folosim programul de daune Booking și, la vile, o garanție luată prin Chekin. Pe Airbnb garanțiile nu sunt permise; acolo ne bazăm pe AirCover. Totul costă 0 € în plus pe lună.</p>
+    <p lang="en">Lodgify holds a deposit on the guest's card automatically only for direct bookings (website, Google) and Vrbo. For Booking.com, which brings 60–70% of bookings, we use Booking's damage programme, plus a Chekin card hold for villas. Airbnb does not allow deposits, so there we rely on AirCover. None of this adds a monthly cost.</p>
+  </div>
+  <div class="map" aria-label="Harta canalelor">
+    <div class="row"><div class="ch">Booking.com<small lang="ro">60–70% din rezervări</small><small lang="en">60–70% of bookings</small><div class="share"><i style="width:65%"></i></div></div><div class="tool"><span class="pill g" lang="ro">Program de daune</span><span class="pill g" lang="en">Damage programme</span><span class="pill" lang="ro">+ vile: garanție prin Chekin</span><span class="pill" lang="en">+ villas: Chekin card hold</span></div></div>
+    <div class="row"><div class="ch">Airbnb<small lang="ro">fără garanții permise</small><small lang="en">deposits not allowed</small><div class="share"><i style="width:20%"></i></div></div><div class="tool"><span class="pill g">AirCover</span><span class="pill" lang="ro">reclamație în 14 zile</span><span class="pill" lang="en">claim within 14 days</span></div></div>
+    <div class="row"><div class="ch">Vrbo<div class="share"><i style="width:7%"></i></div></div><div class="tool"><span class="pill g" lang="ro">Lodgify: blocare automată pe card</span><span class="pill g" lang="en">Lodgify: automatic card hold</span></div></div>
+    <div class="row"><div class="ch"><span lang="ro">Site direct + Google</span><span lang="en">Direct site + Google</span><div class="share"><i style="width:8%"></i></div></div><div class="tool"><span class="pill g" lang="ro">Lodgify: blocare automată pe card</span><span class="pill g" lang="en">Lodgify: automatic card hold</span></div></div>
+    <p style="font-size:13px;margin:4px 0 0" lang="ro">Barele arată ponderea estimată a fiecărui canal, după planul de lansare; nu sunt date reale încă.</p>
+    <p style="font-size:13px;margin:4px 0 0" lang="en">Bars show each channel's estimated share from the launch plan, not real data yet.</p>
+  </div>
+</div></section>
+
+<section id="canale"><div class="wrap">
+  <span class="kick" lang="ro">Ce permite fiecare canal</span><span class="kick" lang="en">What each channel allows</span>
+  <h2 lang="ro">Ce putem face automat în Lodgify și ce nu</h2>
+  <h2 lang="en">What Lodgify can do automatically, and what it can't</h2>
+  <div class="grid">
+    <div class="card"><span class="tag ok" lang="ro">Automat în Lodgify</span><span class="tag ok" lang="en">Automatic in Lodgify</span><h3 lang="ro">Site direct, Google și Vrbo</h3><h3 lang="en">Direct site, Google and Vrbo</h3>
+      <p lang="ro">Lodgify pune automat o blocare (nu o plată) pe cardul oaspetelui, prin Stripe, Braintree, Payyo sau Authorize.Net. Funcția există doar pe planurile Professional și Ultimate, deci o aveți deja. Lodgify nu taxează blocarea; comisionul de tranzacție se aplică doar sumei reținute pentru o daună.</p>
+      <p lang="en">Lodgify places a hold (not a charge) on the guest's card through Stripe, Braintree, Payyo or Authorize.Net. It is a Professional and Ultimate feature, so you already have it. Lodgify charges nothing for the hold; its transaction fee applies only to an amount you capture for damage.</p></div>
+    <div class="card"><span class="tag w" lang="ro">Nu se sincronizează</span><span class="tag w" lang="en">Not synced</span><h3>Booking.com</h3>
+      <p lang="ro">Lodgify nu trimite garanția către Booking.com, așa că o setăm direct în extranetul Booking (Proprietate → Politici). Două variante: o garanție clasică, plătită de oaspete, sau programul de daune, în care oaspetele nu plătește nimic înainte și cerem banii după plecare, în 14 zile.</p>
+      <p lang="en">Lodgify does not send the deposit to Booking.com, so we set it in the Booking extranet (Property → Policies). Two options: a classic deposit the guest pays, or the damage programme, where the guest pays nothing upfront and we request payment within 14 days of check-out.</p>
+      <p lang="ro"><span class="flag">Atenție:</span> la programul de daune, Booking doar mediază. Banii vin numai dacă oaspetele acceptă.</p>
+      <p lang="en"><span class="flag">Watch out:</span> in the damage programme Booking only mediates. Money arrives only if the guest agrees.</p></div>
+    <div class="card"><span class="tag w" lang="ro">Fără garanție</span><span class="tag w" lang="en">No deposit</span><h3>Airbnb</h3>
+      <p lang="ro">Airbnb nu permite garanții pentru majoritatea gazdelor. Suma din Lodgify apare doar ca text pe anunț. În schimb, AirCover rambursează daunele produse de oaspeți, până la 3 milioane $ pe rezervare, dacă oaspetele nu plătește.</p>
+      <p lang="en">Airbnb does not allow deposits for most hosts. A Lodgify amount shows only as text on the listing. Instead, AirCover reimburses guest damage up to $3 million per booking when the guest won't pay.</p>
+      <p lang="ro">Excluse: uzura normală, consumabilele, petele pe lenjerie. Din aprilie 2026 dovezile sunt mai stricte; fotografiile generate cu AI sunt respinse.</p>
+      <p lang="en">Excluded: normal wear, consumables, linen stains. Since April 2026 evidence rules are stricter, and AI-made photos are rejected.</p></div>
+  </div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+  <span class="kick" lang="ro">Recomandarea</span><span class="kick" lang="en">Recommendation</span>
+  <h2 lang="ro">Planul pe care îl propun, pas cu pas</h2>
+  <h2 lang="en">The setup I recommend, step by step</h2>
+  <ol class="steps">
+    <li><div><b lang="ro">Site direct, Google, Vrbo: blocare automată în Lodgify</b><b lang="en">Direct, Google, Vrbo: automatic hold in Lodgify</b>
+      <span lang="ro">Settings → Policies → Security Deposit → „Authorize deposit on card”. Apoi Settings → Payments → la Stripe, bifați blocarea automată. Oaspetele trebuie să fi plătit deja o dată cu cardul, ca datele cardului să fie salvate.</span>
+      <span lang="en">Settings → Policies → Security Deposit → “Authorize deposit on card”. Then Settings → Payments → under Stripe, keep automatic pre-authorization on. The guest must already have paid once by card so the card is saved.</span></div></li>
+    <li><div><b lang="ro">Fereastra de protecție: de la 2 zile înainte de plecare până la 3 zile după</b><b lang="en">Protection window: 2 days before check-out to 3 days after</b>
+      <span lang="ro">Banca eliberează orice blocare după cel mult 5 zile. La un sejur de 7 nopți vara, o blocare pusă la sosire ar expira înainte de plecare. De aceea o punem aproape de plecare, ca să acopere inspecția de la curățenie.</span>
+      <span lang="en">Banks release any hold after 5 days at most. On a 7-night summer stay, a hold placed at arrival would expire before check-out. So we place it near check-out, to cover the cleaning inspection.</span></div></li>
+    <li><div><b lang="ro">Booking.com, apartamente: programul de daune</b><b lang="en">Booking.com, apartments: the damage programme</b>
+      <span lang="ro">Fără plată înainte, deci fără rezervări pierdute. Pe anunț apare „vi se poate cere până la X €”, ceea ce descurajează oaspeții neglijenți.</span>
+      <span lang="en">Nothing paid upfront, so no lost bookings. The listing shows “you may be charged up to €X”, which deters careless guests.</span></div></li>
+    <li><div><b lang="ro">Booking.com, vile și grupuri mari: garanție blocată prin Chekin</b><b lang="en">Booking.com, villas and large groups: card hold through Chekin</b>
+      <span lang="ro">Declarăm garanția în politicile Booking (sumă, metodă, când se eliberează). Chekin o cere automat în check-in-ul online, pe care oaspetele îl face oricum pentru SES.Hospedajes.</span>
+      <span lang="en">We declare the deposit in the Booking policies (amount, method, release). Chekin asks for it automatically during the online check-in the guest already does for SES.Hospedajes.</span></div></li>
+    <li><div><b lang="ro">Airbnb: fără garanție, doar AirCover și un proces de dovezi</b><b lang="en">Airbnb: no deposit, AirCover plus an evidence routine</b>
+      <span lang="ro">Nu cerem garanție nici prin Chekin pentru Airbnb, ca să nu încălcăm regulile platformei.</span>
+      <span lang="en">We don't take a deposit through Chekin on Airbnb bookings either, to stay inside Airbnb's rules.</span></div></li>
+    <li><div><b lang="ro">La fiecare curățenie: fotografii în Turno</b><b lang="en">Every turnover: photos in Turno</b>
+      <span lang="ro">Fotografii fixe pe cameră la fiecare curățenie, plus inventarul de 130 de obiecte ca referință. Fără dovezi, nicio platformă nu plătește.</span>
+      <span lang="en">Fixed photos per room at every turnover, with the 130-item inventory as the baseline. Without evidence no platform pays.</span></div></li>
+  </ol>
+  <h3 style="margin-top:32px" lang="ro">Sume orientative</h3><h3 style="margin-top:32px" lang="en">Suggested amounts</h3>
+  <div class="grid">
+    <div class="card"><div class="big">200 €</div><p lang="ro">Studio și apartament cu 1–2 dormitoare</p><p lang="en">Studio and 1–2 bedroom apartment</p></div>
+    <div class="card"><div class="big">300 €</div><p lang="ro">Apartament cu 3 dormitoare</p><p lang="en">3-bedroom apartment</p></div>
+    <div class="card"><div class="big">500 €</div><p lang="ro">Vilă fără piscină</p><p lang="en">Villa without pool</p></div>
+    <div class="card"><div class="big">750 €</div><p lang="ro">Vilă cu piscină sau grup de peste 6 persoane</p><p lang="en">Villa with pool, or a group over 6 people</p></div>
+  </div>
+  <p class="src" style="margin-top:12px" lang="ro">Sumele sunt propunerea mea, nu un standard verificat din piața din Benidorm. Le ajustăm după primele 3–6 luni.</p>
+  <p class="src" style="margin-top:12px" lang="en">These amounts are my proposal, not a verified Benidorm market standard. We adjust them after the first 3–6 months.</p>
+</div></section>
+
+<section id="termene"><div class="wrap">
+  <span class="kick" lang="ro">Termene</span><span class="kick" lang="en">Deadlines</span>
+  <h2 lang="ro">Cât timp avem să cerem banii, după plecare</h2>
+  <h2 lang="en">How long we have to claim, after check-out</h2>
+  <div class="tl" id="tl"></div>
+  <p class="src" style="margin-top:12px" lang="ro">La Airbnb termenul se scurtează dacă vine următorul oaspete: reclamația trebuie făcută înainte de următorul check-in. De aceea inspecția se face în ziua plecării.</p>
+  <p class="src" style="margin-top:12px" lang="en">On Airbnb the deadline is cut short by the next guest: the claim must be in before the next check-in. That is why the inspection happens on check-out day.</p>
+</div></section>
+
+<section id="asigurare"><div class="wrap">
+  <span class="kick" lang="ro">Asigurare și protecție plătită</span><span class="kick" lang="en">Insurance and paid protection</span>
+  <h2 lang="ro">Ce există peste garanție și dacă merită acum</h2>
+  <h2 lang="en">What sits above the deposit, and whether it's worth it now</h2>
+  <table class="stack">
+    <thead><tr lang="ro"><th>Opțiune</th><th>Cost</th><th>Funcționează în Spania?</th><th>Verdict</th></tr><tr lang="en"><th>Option</th><th>Cost</th><th>Works in Spain?</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Safely (Lodgify)</td><td lang="ro">pe rezervare</td><td lang="en">per booking</td><td lang="ro">Nu. Doar SUA.</td><td lang="en">No. USA only.</td><td lang="ro">Exclus</td><td lang="en">Ruled out</td></tr>
+      <tr><td>Truvi (ex-Superhog)</td><td lang="ro">10,90–31,95 $ pe rezervare (preț publicat în SUA)</td><td lang="en">$10.90–31.95 per booking (published US price)</td><td lang="ro"><span class="flag">Neverificat</span> pentru Spania, preț la cerere</td><td lang="en"><span class="flag">Not verified</span> for Spain, price on request</td><td lang="ro">De cerut ofertă</td><td lang="en">Ask for a quote</td></tr>
+      <tr><td lang="ro">Chekin, plan de protecție</td><td lang="en">Chekin protection plan</td><td lang="ro">Oaspetele plătește o taxă fixă; prețul nu e publicat</td><td lang="en">Guest pays a fixed fee; price not published</td><td lang="ro">Da, Chekin e spaniol</td><td lang="en">Yes, Chekin is Spanish</td><td lang="ro">Alternativă bună dacă Booking nu plătește</td><td lang="en">Good fallback if Booking claims fail</td></tr>
+      <tr><td lang="ro">Asigurarea locuinței proprietarului</td><td lang="en">Owner's home insurance</td><td lang="ro">plătită de proprietar</td><td lang="en">paid by the owner</td><td lang="ro">Da, dacă acoperă explicit uzul turistic</td><td lang="en">Yes, if it explicitly covers tourist use</td><td lang="ro">Obligatoriu de cerut la semnare</td><td lang="en">Require it at signing</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px" lang="ro"><b>Recomandarea mea:</b> pornim fără protecție plătită. După 6 luni ne uităm câte daune au fost și câte am recuperat pe Booking.com. Dacă multe cereri sunt refuzate, adăugăm planul Chekin, plătit de oaspete.</p>
+  <p style="margin-top:16px" lang="en"><b>My recommendation:</b> start without paid protection. After 6 months, look at how many damages happened and how many we recovered on Booking.com. If many requests are refused, add the Chekin plan, paid by the guest.</p>
+</div></section>
+
+<section id="lege"><div class="wrap">
+  <span class="kick" lang="ro">Spania și Comunitatea Valenciană</span><span class="kick" lang="en">Spain and the Valencian Community</span>
+  <h2 lang="ro">Ce trebuie să respectăm</h2><h2 lang="en">What we must respect</h2>
+  <div class="grid">
+    <div class="card"><h3 lang="ro">Anunțat înainte de rezervare</h3><h3 lang="en">Stated before booking</h3><p lang="ro">Suma, metoda (blocare pe card), când se eliberează și pentru ce se poate reține trebuie să apară în anunț și în condițiile rezervării. Altfel oaspetele, ca și consumator, o poate contesta.</p><p lang="en">The amount, the method (card hold), when it is released and what it can cover must be in the listing and booking terms. Otherwise the guest, as a consumer, can dispute it.</p></div>
+    <div class="card"><h3 lang="ro">Doar daune dovedite</h3><h3 lang="en">Only proven damage</h3><p lang="ro">Reținem doar costul real, cu fotografii și factură. Uzura normală nu se taxează.</p><p lang="en">We keep only the real cost, with photos and an invoice. Normal wear is not charged.</p></div>
+    <div class="card"><h3 lang="ro">Datele cardului</h3><h3 lang="en">Card data</h3><p lang="ro">Nu păstrăm niciodată numere de card. Stripe și Chekin le țin în siguranță (PCI și RGPD).</p><p lang="en">We never store card numbers. Stripe and Chekin hold them securely (PCI and GDPR).</p></div>
+    <div class="card"><h3 lang="ro">De confirmat cu avocatul</h3><h3 lang="en">To confirm with the lawyer</h3><p lang="ro"><span class="flag">Neverificat:</span> nu am găsit în Decretul-lege valencian 9/2024 reguli speciale despre garanții. „Fianza” din legea închirierilor (LAU) nu se aplică sejururilor turistice. Cereți avocatului să confirme și să scrie clauza în condițiile pentru oaspeți.</p><p lang="en"><span class="flag">Not verified:</span> I found no specific deposit rules in Valencian Decree-law 9/2024. The LAU rental “fianza” does not apply to tourist stays. Ask the lawyer to confirm and to write the clause into the guest terms.</p></div>
+  </div>
+</div></section>
+
+<section id="proprietari"><div class="wrap">
+  <span class="kick" lang="ro">Pentru proprietari</span><span class="kick" lang="en">For owners</span>
+  <h2 lang="ro">Cum le explicăm proprietarilor</h2><h2 lang="en">How we explain it to owners</h2>
+  <p lang="ro">Text propus pentru oferta către proprietari (nu promite că recuperăm orice daună, pentru că nicio platformă nu garantează asta):</p>
+  <p lang="en">Proposed text for the owner proposal (it does not promise to recover every damage, because no platform guarantees that):</p>
+  <div class="quote" lang="ro"><p id="qro"><b>Protecție împotriva daunelor.</b> Fiecare rezervare este protejată după platforma de pe care vine: garanție blocată pe card la rezervările directe și pe Vrbo, programul de daune Booking.com sau garanție pentru vile, și protecția AirCover pe Airbnb. Verificăm locuința cu fotografii după fiecare sejur și urmărim recuperarea oricărei daune de la oaspete sau de la platformă.</p></div>
+  <div class="quote" lang="en"><p id="qen"><b>Damage protection.</b> Every booking is protected according to its platform: a card hold on direct and Vrbo bookings, Booking.com's damage programme or a deposit for villas, and AirCover on Airbnb. We check the home with photos after every stay and pursue recovery of any damage from the guest or the platform.</p></div>
+  <button class="copy" id="cp"><span lang="ro">Copiază textul</span><span lang="en">Copy text</span></button>
+  <h3 style="margin-top:28px" lang="ro">O decizie pentru dumneavoastră</h3><h3 style="margin-top:28px" lang="en">One decision for you</h3>
+  <p lang="ro">Cine plătește o daună pe care nu o putem recupera? Propunerea mea pentru contract: agenția cere banii de la oaspete și de la platformă; ce nu se recuperează se acoperă din asigurarea locuinței proprietarului; agenția plătește doar daunele produse de echipa ei.</p>
+  <p lang="en">Who pays for damage we cannot recover? My proposal for the contract: the agency claims from the guest and the platform; whatever isn't recovered goes to the owner's home insurance; the agency pays only for damage its own team causes.</p>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <span class="kick">Status</span>
+  <h2 lang="ro">Pașii de configurare</h2><h2 lang="en">Setup steps</h2>
+  <table class="stack">
+    <thead><tr lang="ro"><th>#</th><th>Pas</th><th>Unde</th><th>Status</th></tr><tr lang="en"><th>#</th><th>Step</th><th>Where</th><th>Status</th></tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+  <h3 style="margin-top:36px" lang="ro">Surse</h3><h3 style="margin-top:36px" lang="en">Sources</h3>
+  <ul class="src">
+    <li>Lodgify — Configure a security deposit (updated 26 Nov 2026): https://help.lodgify.com/hc/en-us/articles/360022990433</li>
+    <li>Lodgify — Security deposit with OTAs: https://help.lodgify.com/hc/en-us/articles/360017733240</li>
+    <li>Lodgify — Safely damage protection (USA only, 4 Dec 2026): https://help.lodgify.com/hc/en-us/articles/10963327932956</li>
+    <li>Hostfully — Booking.com damage deposit and damage programme (Nov 2026): https://www.hostfully.com/blog/booking-com-damage-policy/</li>
+    <li>Hostfully — Airbnb Host damage protection (2026): https://www.hostfully.com/blog/airbnb-damage-policy/</li>
+    <li>Airbnb — Security deposits: https://www.airbnb.com/help/article/140</li>
+    <li>RapidEye — Damage waiver providers, fees (Jul 2026): https://rapideyeinspections.com/research/vacation-rental-damage-waiver-providers/</li>
+    <li>Chekin — Deposits and damage protection: https://chekin.com/en/property-damage-protection-and-deposits/</li>
+  </ul>
+</div></section>
+
+<script>
+{
+  const STEPS = [
+    ['Scoateți cardul „Garanție pentru daune” din oferta pentru proprietari','Remove the “damage guarantee” card from the owner proposal','Oferta RO / Owner proposal','done'],
+    ['Alegeți sumele garanției pe tip de proprietate','Choose deposit amounts per property type','Horatiu','todo'],
+    ['Conectați Stripe ca procesator de carduri în Lodgify','Connect Stripe as the card gateway in Lodgify','Lodgify → Settings → Payments','todo'],
+    ['Politică cu „Authorize deposit on card”, fereastră: plecare −2 zile până la +3 zile','Policy with “Authorize deposit on card”, window: check-out −2 to +3 days','Lodgify → Settings → Policies','todo'],
+    ['Lăsați bifată blocarea automată','Keep automatic pre-authorization on','Lodgify → Settings → Payments → Stripe','todo'],
+    ['Programul de daune pentru apartamente','Damage programme for apartments','Booking extranet → Policies','todo'],
+    ['Garanție declarată pentru vile și grupuri mari','Declared deposit for villas and large groups','Booking extranet → Policies','todo'],
+    ['Pasul de garanție în check-in, doar pentru vile pe Booking; cereți prețul','Deposit step in check-in, Booking villas only; ask for pricing','Chekin','todo'],
+    ['Fără garanție pe Airbnb; reguli ale casei clare','No deposit on Airbnb; clear house rules','Airbnb','todo'],
+    ['Listă obligatorie de fotografii la fiecare curățenie','Mandatory photo checklist at every turnover','Turno','todo'],
+    ['Clauza de daune în condițiile oaspeților și în contract','Damage clause in guest terms and owner contract','Avocat / Lawyer','todo'],
+    ['Copie după asigurarea locuinței, cu uz turistic','Copy of home insurance covering tourist use','Proprietar / Owner','todo'],
+    ['Test cu o rezervare directă de probă','Test with one trial direct booking','Lodgify','todo']
+  ];
+  const LBL = {todo:['De făcut','To do'], prog:['În lucru','In progress'], done:['Gata','Done']};
+  const TL = [
+    ['Lodgify (direct, Vrbo)', 3, '3 zile', '3 days'],
+    ['Booking.com', 14, '14 zile', '14 days'],
+    ['Airbnb', 14, '≤ 14 zile', '≤ 14 days'],
+    ['Chekin', 3, 'după setare', 'as set']
+  ];
+  const tb = document.getElementById('tb');
+  tb.innerHTML = STEPS.map((s, i) => `<tr><td>${i + 1}</td><td><span lang="ro">${s[0]}</span><span lang="en">${s[1]}</span></td><td>${s[2]}</td><td><span class="st ${s[3]}"><span lang="ro">${LBL[s[3]][0]}</span><span lang="en">${LBL[s[3]][1]}</span></span></td></tr>`).join('');
+  document.getElementById('tl').innerHTML = TL.map(t => `<div><span>${t[0]}</span><i><em style="left:0;width:${t[1] / 14 * 100}%"></em></i><b><span lang="ro">${t[2]}</span><span lang="en">${t[3]}</span></b></div>`).join('');
+
+  const root = document.documentElement, bro = document.getElementById('bro'), ben = document.getElementById('ben');
+  const set = l => {
+    root.lang = l; bro.setAttribute('aria-pressed', l === 'ro'); ben.setAttribute('aria-pressed', l === 'en');
+    for (const td of document.querySelectorAll('.stack td')) delete td.dataset.l;
+    for (const t of document.querySelectorAll('.stack')) { const h = t.querySelector(`thead tr[lang=${l}]`); t.querySelectorAll('tbody td').forEach(td => { let i = 0, p = td; while (p = p.previousElementSibling) if (!p.lang || p.lang === l) i++; td.dataset.l = h.cells[i]?.textContent || ''; }); }
+    try { localStorage.setItem('dd-lang', l); } catch (e) {}
+  };
+  bro.onclick = () => set('ro'); ben.onclick = () => set('en');
+  let saved = 'ro'; try { saved = localStorage.getItem('dd-lang') || 'ro'; } catch (e) {}
+  set(saved);
+
+  document.getElementById('cp').onclick = async () => {
+    const txt = document.getElementById(root.lang === 'en' ? 'qen' : 'qro').textContent;
+    try { await navigator.clipboard.writeText(txt); document.getElementById('cp').firstElementChild.textContent = 'Copiat'; document.getElementById('cp').lastElementChild.textContent = 'Copied'; } catch (e) {}
+  };
+}
+</script>
+</body>
+</html>
