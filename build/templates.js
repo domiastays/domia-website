@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261227b';
+  var ASSET_VERSION = '20261227c';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -31,6 +31,33 @@
   function loc(ctx) { return LOC[ctx.lang] || LOC.en; }
   /* "Domia Stays Group S.L." already ends with a full stop: never print two */
   function sentence(x) { x = String(x || '').trim(); return /[.!?]$/.test(x) ? x : x + '.'; }
+  // The header logo: the shapes and golds of assets/brand/monogram-gold.svg, unchanged, placed inline so its parts can move.
+  var PANES = ['M98.14 135.1h7.33v7.33h-7.33z', 'M108.66 135.1h7.33v7.33h-7.33z', 'M108.66 145.62h7.33v7.33h-7.33z', 'M98.14 145.62h7.33v7.33h-7.33z'];
+  var MARK = '<svg class="mk" viewBox="0 0 233.34 214.95" width="40" height="37" aria-hidden="true"><defs><linearGradient id="mk-gold" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="180.47" y2="42.23"><stop offset="0" stop-color="#b38a4e"/><stop offset="1" stop-color="#fadca5"/></linearGradient><linearGradient id="mk-shine"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="mk-glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>'
+    + '<path id="mk-d" pathLength="1" d="m180.21 80.57c-14.6-40.97-58.54-43.76-77.16-43.76h-54.08v2.64h8.21c3.25 0 5.88 2.63 5.88 5.88v81.45l11.69-9.57v-77.92h27.53c11.62 0 29.21.27 48.69 17.02 21.15 18.18 28.36 62.28 10.76 92.46-5.62 9.64-12.46 15.99-19.17 20.19v-39.84l5.93 5.22 2.34-2.66-42.13-37.1-54.23 44.41 2.24 2.74 6.35-5.2v32.7c0 3.93-3.16 7.13-7.09 7.18l-4.1.05c-.29 0-.52.24-.52.52 0 .29.23.53.52.53h34.48c.29 0 .53-.23.53-.52s-.23-.52-.52-.52l-4.52-.05c-3.93-.04-7.09-3.24-7.09-7.17v-42.27l33.86-27.73 30.41 26.78v44.99c-11.23 5.87-21.38 6.06-23.86 6.02-.32 0-.57.25-.57.57s.26.58.58.57c55.53-.68 79.59-56.75 65.04-97.57z"/><path id="mk-w" d="' + PANES.join('') + '"/><clipPath id="mk-clip"><use href="#mk-d"/><use href="#mk-w"/></clipPath></defs>'
+    + '<circle class="mk__glow" cx="107" cy="144" r="36" fill="url(#mk-glow)"/><g class="mk__gold" fill="url(#mk-gold)"><use href="#mk-d"/><use href="#mk-w"/></g><g class="mk__panes">' + PANES.map(function (d, i) { return '<path style="--i:' + i + '" d="' + d + '"/>'; }).join('') + '</g>'
+    + '<g clip-path="url(#mk-clip)"><rect class="mk__shine" width="80" height="215" fill="url(#mk-shine)"/></g><use class="mk__line" href="#mk-d"/></svg>';
+
+  // Small gold drawings above the Benidorm numbers on the home page, in the order of the numbers: beach, sun, the two bays, the flight.
+  var STAT_PICS = [
+    '<path class="dr" pathLength="1" d="M52 74 L64 26"/><path class="dr" pathLength="1" style="--d:3" d="M36 38 C 42 16, 74 6, 98 34 C 88 30, 84 32, 80 37 C 74 30, 64 29, 59 35 C 52 31, 44 33, 36 38Z"/><path class="dr" pathLength="1" style="--d:5" d="M66 74 L92 74 L108 60 M72 74 v8 M90 74 v8"/><path class="dr" pathLength="1" style="--d:2" d="M6 84 H118 C 130 84 136 78 154 78"/><path class="soft wave" d="M8 94 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>',
+    '<g class="rays"><path class="dr" pathLength="1" style="--d:3" d="M109.0 64.0L122.0 64.0"/><path class="dr" pathLength="1" style="--d:3.4" d="M106.8 75.1L114.2 78.2"/><path class="dr" pathLength="1" style="--d:3.8" d="M100.5 84.5L109.7 93.7"/><path class="dr" pathLength="1" style="--d:4.2" d="M91.1 90.8L94.2 98.2"/><path class="dr" pathLength="1" style="--d:4.6" d="M80.0 93.0L80.0 106.0"/><path class="dr" pathLength="1" style="--d:5" d="M68.9 90.8L65.8 98.2"/><path class="dr" pathLength="1" style="--d:5.4" d="M59.5 84.5L50.3 93.7"/><path class="dr" pathLength="1" style="--d:5.8" d="M53.2 75.1L45.8 78.2"/><path class="dr" pathLength="1" style="--d:6.2" d="M51.0 64.0L38.0 64.0"/><path class="dr" pathLength="1" style="--d:6.6" d="M53.2 52.9L45.8 49.8"/><path class="dr" pathLength="1" style="--d:7" d="M59.5 43.5L50.3 34.3"/><path class="dr" pathLength="1" style="--d:7.4" d="M68.9 37.2L65.8 29.8"/><path class="dr" pathLength="1" style="--d:7.8" d="M80.0 35.0L80.0 22.0"/><path class="dr" pathLength="1" style="--d:8.2" d="M91.1 37.2L94.2 29.8"/><path class="dr" pathLength="1" style="--d:8.6" d="M100.5 43.5L109.7 34.3"/><path class="dr" pathLength="1" style="--d:9" d="M106.8 52.9L114.2 49.8"/></g><circle class="dr" pathLength="1" cx="80" cy="64" r="21"/><path class="bg" stroke="none" d="M10 78h140v34H10z"/><path class="dr" pathLength="1" style="--d:2" d="M12 78 H148"/><path class="soft wave" d="M34 88 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/><path class="soft wave w2" d="M56 97 q8 -5 16 0 t16 0 t16 0"/>',
+    '<path class="dr" pathLength="1" d="M4 44 C 8 82, 58 88, 68 56 L72 46 H90 L94 56 C 104 88, 150 82, 156 44"/><path class="dr" pathLength="1" style="--d:5" d="M72 46 V34 h7 V46 M79 34 V26 a5 5 0 0 1 10 0 V46 M84 21 v-6 M82 17.500 h4"/><path class="soft wave" d="M22 68 q5 -4 10 0 t10 0 t10 0"/><path class="soft wave w2" d="M106 52 q6 -4 12 0 t12 0 t12 0"/><path class="soft wave w2" d="M112 63 q6 -4 12 0 t12 0"/><g class="boat"><path class="bg" d="M28 60 h16 l-3 5 h-10z"/><path d="M35 60 V45 L44 57 H35"/></g>',
+    '<path class="soft" stroke-dasharray="1 6" d="M10 82 C 40 14, 104 8, 146 58"/><path class="dr" pathLength="1" d="M4 88 H156"/><path class="dr" pathLength="1" style="--d:2" d="M7 88 V74 h6 V88 M3 74 h14 l-2 -7 h-10z"/><g class="pin"><path class="dr" pathLength="1" style="--d:4" d="M137 88 V64 h7 a12 12 0 0 1 0 24"/><path class="dr" pathLength="1" style="--d:6" d="M134 80 L144 71 L154 80"/></g><path class="plane f" d="M13 0 C13 -1.500 11 -2 9 -2 L4 -2 L-2 -10 L-5 -10 L-2 -2 L-7 -2 L-10 -5 L-12 -5 L-10.500 0 L-12 5 L-10 5 L-7 2 L-2 2 L-5 10 L-2 10 L4 2 L9 2 C11 2 13 1.500 13 0Z"/>'
+  ];
+
+  // "300+" or "45 min" as rolling digits, with the plain text for screen readers. Anything else is shown as written.
+  function statFigure(text) {
+    var m = /^(\d+)(\+?)\s*(\D*)$/.exec(text);
+    if (!m) return '<span class="num">' + esc(text) + '</span>';
+    var reels = m[1].split('').map(function (c, i) {
+      var s = '', n = +c + 11;
+      for (var k = 0; k < n; k++) s += '<b>' + k % 10 + '</b>';
+      return '<span class="reel" style="--d:' + i + '"><i style="--n:' + n + '">' + s + '</i></span>';
+    }).join('');
+    return '<span class="num"><span class="sr">' + esc(text) + '</span><span class="num__in" aria-hidden="true">' + reels + (m[2] ? '<span class="num__plus">+</span>' : '') + (m[3] ? '<span class="num__unit">' + esc(m[3]) + '</span>' : '') + '</span></span>';
+  }
+
   function siteImg(name, alt, sizes, opts) {
     opts = opts || {};
     var d = IMG[name], sw = Math.min(900, d[0]);
@@ -106,7 +133,7 @@
     }).join('');
     s += '<a class="skip" href="#main">' + esc(t.skip) + '</a>\n';
     s += '<header class="hdr">\n<div class="wrap hdr__in">\n';
-    s += '<a class="brand" href="' + ctx.href('index') + '" aria-label="' + esc(ctx.site.name) + '"><img src="assets/brand/monogram-gold.svg" alt="" width="38" height="35"><span>' + esc(ctx.site.name) + '</span></a>\n';
+    s += '<a class="brand" href="' + ctx.href('index') + '" aria-label="' + esc(ctx.site.name) + '">' + MARK + '<span>' + esc(ctx.site.name) + '</span></a>\n';
     s += '<nav class="nav" aria-label="' + esc(t.nav.main) + '">' + links + '</nav>\n';
     s += '<div class="hdr__tools"><div class="lang" role="group" aria-label="' + esc(t.nav.language) + '">' + langs + '</div>';
     s += '<a class="btn btn--ghost btn--sm hdr__wa" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.short) + '</a>';
@@ -254,7 +281,7 @@
       homesSec += '<section class="sec sec--homes">\n<div class="wrap">\n<div class="sechead"><h2 class="h2">' + esc(h.homesTitle) + '</h2><a class="tlink" href="' + ctx.href('properties') + '">' + esc(fill(h.homesAll, { n: homes.length })) + icon('arrow') + '</a></div>\n';
       homesSec += '<ul class="cards cards--rail">' + featured.map(function (x, i) { return card(ctx, x, { index: i, eager: false }); }).join('') + '</ul>\n</div>\n</section>\n';
     }
-    var statsSec = '<section class="sec sec--stats">\n<div class="wrap">\n<dl class="stats">' + h.stats.map(function (st) { return '<div><dt data-countup>' + esc(st[0]) + '</dt><dd>' + esc(st[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
+    var statsSec = '<section class="sec sec--stats">\n<div class="wrap">\n<dl class="stats">' + h.stats.map(function (st, i) { return '<div style="--c:' + i + '"><dt>' + (STAT_PICS[i] ? '<svg class="stats__pic" viewBox="0 0 160 104" aria-hidden="true">' + STAT_PICS[i] + '</svg>' : '') + statFigure(st[0]) + '</dt><dd>' + esc(st[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
     var reviews = ctx.reviews.slice(0, 3);
     var reviewsSec = reviews.length ? '<section class="sec sec--line">\n<div class="wrap">\n<div class="sechead"><h2 class="h2">' + esc(h.reviewsTitle) + '</h2></div>\n' + reviewList(ctx, reviews) + '\n</div>\n</section>\n' : '';
     var ownersSec = '<section class="sec navy owners-teaser">\n<div class="wrap owners-teaser__in">\n<div>\n<h2 class="h2">' + esc(h.ownersTitle) + '</h2>\n<p class="lead">' + esc(h.ownersText) + '</p>\n<p class="btns"><a class="btn btn--gold" href="' + ctx.href('owners') + '">' + esc(h.ownersCta) + '</a><a class="btn btn--ghost" href="' + ctx.href('owner-calculator') + '">' + esc(h.ownersCalc) + '</a></p>\n</div>\n' +
@@ -292,7 +319,8 @@
     }
 
     s += homesSec;
-    s += '<section class="sec intro">\n<div class="wrap intro__in">\n<div class="intro__media">' + siteImg('bay-from-hills', c.introAlt, '(min-width: 900px) 36vw, 80vw') + '</div>\n';
+    // not lazy: the photo is fetched quietly after the first screen, so it is already there when the visitor scrolls to it
+    s += '<section class="sec intro">\n<div class="wrap intro__in">\n<div class="intro__d">\n<div class="intro__media"><img src="assets/img/bay-from-hills-d.webp" srcset="assets/img/bay-from-hills-d-sm.webp 640w, assets/img/bay-from-hills-d.webp 1000w" sizes="(min-width: 900px) 460px, min(80vw, 340px)" width="1000" height="1300" alt="' + esc(c.introAlt) + '" fetchpriority="low"></div>\n<span class="intro__ring" aria-hidden="true"></span>\n</div>\n';
     s += '<div class="intro__text"><h2 class="h2">' + esc(c.introTitle) + '</h2>\n<p class="lead">' + esc(c.introText) + '</p>\n' + includesList + '\n' + guestLink + '</div>\n</div>\n</section>\n';
     s += appShow(ctx);
     var quote = ('“' + site.tagline + '”').split(' ').map(function (w, i) { return '<span class="w" style="--i:' + i + '"><span>' + esc(w) + '</span></span>'; }).join(' ');
