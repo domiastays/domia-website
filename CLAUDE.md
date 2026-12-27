@@ -13,6 +13,8 @@ Read `README.md` first. The owner is not a developer and manages homes with `adm
 - Design: `css/site.css`, behaviour: `js/site.js`. Bump `ASSET_VERSION` in `build/templates.js` when either changes.
 - URLs are stable: `name.html`, `name.es.html` and `name.ro.html`, homes are `properties_<id>.html`. Keep every link relative. The site must work at a domain root, under `/domia-website/`, and opened from disk.
 
+- Standalone pages in their own folders (`guest`, `team`, `tracker`, `oferta-proprietari`, `contract-draft`, `launch-map`) are hand-made, not generated. This repository is public: never put owner or guest data, team keys or the launch map's link key in it.
+
 ## Before you finish a change
 
 Run the tests (`build/tests/README.md`). They cover every link, all three languages, phone and desktop, the forms, the calculator and the property manager.

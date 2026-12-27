@@ -37,7 +37,7 @@ Nothing goes online until you publish, so you can experiment freely.
 
 ## The manager as an app
 
-The manager is also online, so Chrome can install it as an app in your Dock: open https://domiastays.github.io/domia-website/admin/ in Chrome, then click the three dots → **Cast, save and share** → **Install Domia manager**. It works exactly like the file: it edits the website folder on your Mac, and **Publish** sends the changes online. When the site moves to domiastays.es the address becomes https://domiastays.es/admin/, so install it again from there.
+The manager is also online, so Chrome can install it as an app in your Dock: open https://domiastays.es/admin/ in Chrome, then click the three dots → **Cast, save and share** → **Install Domia manager**. It works exactly like the file: it edits the website folder on your Mac, and **Publish** sends the changes online.
 
 ## Publishing
 
@@ -55,9 +55,9 @@ GitHub Desktop still works as before (**Commit to main**, then **Push origin**).
 
 ## Pointing your domain at this site
 
-The site's official address is set to `https://domiastays.es` (manager, Settings). Until the domain is connected, the site is served at `https://domiastays.github.io/domia-website/`.
+The site's official address is set to `https://domiastays.es` (manager, Settings), connected on 27 December 2026.
 
-To connect the domain:
+How the domain was connected:
 
 1. On GitHub: repository **Settings → Pages → Custom domain**, enter `domiastays.es`, **Save**.
 2. At the company where the domain is registered, in DNS settings:
@@ -67,6 +67,18 @@ To connect the domain:
 3. Wait for GitHub to show the domain as verified (minutes to a few hours), then tick **Enforce HTTPS**.
 
 Source: [GitHub's guide to custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## Other pages on domiastays.es
+
+These are separate pages, not part of the generated site. None is in the menu or the sitemap.
+
+- `oferta-proprietari/`: the Romanian offer for owners, with its PDF
+- `contract-draft/`: the owner contract draft
+- `guest/` and `team/`: the guest app and its team page (`guest/build/README.md`)
+- `tracker/`: the property tracker and onboarding form (needs the private team link)
+- `launch-map/`: the launch map, encrypted; it opens only with the full private link
+
+The old addresses under `domiastays.github.io` (repository `domiastays.github.io`) send visitors here. Change these pages here, not there.
 
 ## What is in this folder
 
