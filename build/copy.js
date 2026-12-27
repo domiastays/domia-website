@@ -66,6 +66,29 @@
       reviewsTitle: "What guests say"
     },
 
+    // the guest and owner app on the home page and the owners page; screens in assets/app/<screen>-<language>.webp
+    app: {
+      title: "One app for guests and owners",
+      lead: "Guests get the home and the area on their phone. Owners see their calendar and where every euro goes. In English, Spanish and Romanian.",
+      soon: "Coming soon",
+      who: "Show the app for",
+      guests: "Guests",
+      owners: "Owners",
+      note: "Real screens from the app, with example data.",
+      ownersTitle: "Your home, on your phone",
+      ownersLead: "An app for our owners, in English, Spanish and Romanian. Open it whenever you want to see what is happening with your home.",
+      g: [
+        ["Before you arrive", "Check-in time, directions and a short to-do list. The door code and Wi-Fi appear on arrival day."],
+        ["How things work", "The TV, the hob, the parking. Short answers, written for your home."],
+        ["What to do nearby", "Beaches, restaurants and day trips, and how far they are from the door."],
+        ["Help from our team", "Write or call, or tell us what is wrong in a couple of taps."]
+      ],
+      o: [
+        ["Your calendar", "See which nights are booked, which are free and which you keep for yourself."],
+        ["Where the money goes", "VAT, platform fees, our commission and costs, each on its own line. The last line is what you receive."],
+        ["Your own dates", "Pick the days you want to use your home and send us the request."]
+      ]
+    },
     homes: {
       title: "Holiday homes in Benidorm: the collection | Domia Stays",
       desc: "Browse Domia Stays apartments in Benidorm and the Costa Blanca. Filter by area, guests and bedrooms, then ask about your dates.",
@@ -427,6 +450,28 @@
       reviewsTitle: "Lo que dicen los huéspedes"
     },
 
+    app: {
+      title: "Una app para huéspedes y propietarios",
+      lead: "Los huéspedes llevan la casa y la zona en el móvil. Los propietarios ven su calendario y a dónde va cada euro. En español, inglés y rumano.",
+      soon: "Próximamente",
+      who: "Ver la app para",
+      guests: "Huéspedes",
+      owners: "Propietarios",
+      note: "Pantallas reales de la app, con datos de ejemplo.",
+      ownersTitle: "Tu vivienda, en tu móvil",
+      ownersLead: "Una app para nuestros propietarios, en español, inglés y rumano. Ábrela cuando quieras ver qué pasa con tu vivienda.",
+      g: [
+        ["Antes de llegar", "Hora de entrada, cómo llegar y una lista breve de tareas. El código de la puerta y el Wi-Fi aparecen el día de llegada."],
+        ["Cómo funciona todo", "La tele, la placa, el aparcamiento. Respuestas cortas, escritas para tu casa."],
+        ["Qué hacer cerca", "Playas, restaurantes y excursiones, y a qué distancia están."],
+        ["Ayuda de nuestro equipo", "Escribe, llama o cuéntanos qué falla en un par de toques."]
+      ],
+      o: [
+        ["Tu calendario", "Mira qué noches están reservadas, cuáles están libres y cuáles te guardas para ti."],
+        ["A dónde va el dinero", "IVA, comisiones de las plataformas, nuestra comisión y gastos, cada uno en su línea. La última es lo que recibes."],
+        ["Tus propias fechas", "Elige los días en que quieres usar tu vivienda y envíanos la solicitud."]
+      ]
+    },
     homes: {
       title: "Alojamientos en Benidorm: la colección | Domia Stays",
       desc: "Explora los apartamentos de Domia Stays en Benidorm y la Costa Blanca. Filtra por zona, huéspedes y dormitorios, y consulta tus fechas.",
@@ -788,6 +833,28 @@
       reviewsTitle: "Ce spun oaspeții"
     },
 
+    app: {
+      title: "O aplicație pentru oaspeți și proprietari",
+      lead: "Oaspeții au locuința și zona pe telefon. Proprietarii văd calendarul și unde merge fiecare euro. În română, engleză și spaniolă.",
+      soon: "În curând",
+      who: "Arată aplicația pentru",
+      guests: "Oaspeți",
+      owners: "Proprietari",
+      note: "Ecrane reale din aplicație, cu date de exemplu.",
+      ownersTitle: "Locuința ta, pe telefonul tău",
+      ownersLead: "O aplicație pentru proprietarii noștri, în română, engleză și spaniolă. O deschizi oricând vrei să vezi ce se întâmplă cu locuința ta.",
+      g: [
+        ["Înainte de sosire", "Ora de check-in, indicații și o listă scurtă de pregătiri. Codul ușii și Wi-Fi-ul apar în ziua sosirii."],
+        ["Cum funcționează", "Televizorul, plita, parcarea. Răspunsuri scurte, scrise pentru locuința ta."],
+        ["Ce poți face în zonă", "Plaje, restaurante și excursii, și la ce distanță sunt."],
+        ["Ajutor de la echipa noastră", "Scrie, sună sau spune-ne ce nu merge din câteva atingeri."]
+      ],
+      o: [
+        ["Calendarul tău", "Vezi ce nopți sunt rezervate, care sunt libere și pe care le păstrezi pentru tine."],
+        ["Unde merg banii", "TVA, comisioanele platformelor, comisionul nostru și cheltuielile, fiecare pe rândul lui. Ultimul rând este ce primești."],
+        ["Datele tale", "Alege zilele în care vrei să folosești locuința și trimite-ne cererea."]
+      ]
+    },
     homes: {
       title: "Locuințe de vacanță în Benidorm: colecția | Domia Stays",
       desc: "Descoperă apartamentele Domia Stays din Benidorm și de pe Costa Blanca. Filtrează după zonă, oaspeți și dormitoare, apoi întreabă-ne de datele tale.",

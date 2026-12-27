@@ -80,6 +80,7 @@ admin/index.html                    the property manager
 build/                              the page generator (lib, copy, templates, generate, cli)
 css/site.css, js/site.js            design and behaviour
 assets/properties/<home>/           photos of each home (large and -sm web sizes)
+assets/app/                         screens of the guest and owner app (example data), one per language
 assets/img, assets/video            site photography and the hero video
 assets/brand, assets/fonts          logo files and the two brand fonts
 assets/originals/                   the original full-size media (not used by the site)
