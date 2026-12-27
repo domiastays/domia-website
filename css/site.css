@@ -320,14 +320,14 @@ label > span{display:block;margin-bottom:5px;font-size:.82rem;font-weight:500;co
 .band .lead,.ghero .lead{color:rgba(255,255,255,.9)}
 .band .btn{margin-top:8px}
 .sec--stats{padding-block:clamp(36px,5vw,64px) clamp(56px,8vw,112px)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;text-align:center}
 .stats dt{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,1.9rem + 2.8vw,4.2rem);line-height:1;color:var(--navy)}
-.stats dd{margin-top:10px;font-size:1rem;color:var(--fg-soft);max-width:16em}
+.stats dd{margin-top:10px;font-size:1rem;color:var(--fg-soft);max-width:16em;margin-inline:auto;text-wrap:balance}
 @media (min-width:820px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.stats__pic{width:min(100%,210px);height:auto;margin-bottom:18px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.stats__pic{width:min(100%,210px);height:auto;margin:0 auto 18px;display:block;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .stats__pic .soft{stroke:var(--navy);opacity:.32}.stats__pic .f{fill:var(--gold);stroke:none}.stats__pic .bg{fill:var(--paper)}
 .stats__pic .plane{offset-path:path("M10 82 C 40 14, 104 8, 146 58");offset-distance:50%}
-.num,.num__in{display:flex;align-items:baseline}
+.num,.num__in{display:flex;align-items:baseline;justify-content:center}
 .num__unit{margin-left:.3em;font-style:italic;font-size:.5em;color:var(--gold-dark)}
 .num__plus{align-self:flex-start;margin-left:.04em;font-size:.7em;color:var(--gold-dark)}
 /* each digit is a strip of figures behind a one-line window; it rests on the real figure */
