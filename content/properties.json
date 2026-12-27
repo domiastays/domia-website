@@ -417,7 +417,7 @@
     },
     {
       "id": "balcon-del-mar",
-      "status": "published",
+      "status": "hidden",
       "featured": true,
       "name": "Balcón del Mar",
       "type": "apartment",
