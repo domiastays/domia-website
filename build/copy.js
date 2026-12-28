@@ -91,6 +91,7 @@
     },
     homes: {
       mapTitle: "Where the homes are", mapNote: "Choose an area to see its homes. Prices are per night, from the lowest. The map is a drawing, not to scale.",
+      mapExample: "Homes marked Example, and their prices, only show how the map works. Our real homes are being added now.",
       mapIsland: "Benidorm Island", mapPin: "{area}: {homes}, from {price} per night",
       title: "Holiday homes in Benidorm: the collection | Domia Stays",
       desc: "Browse Domia Stays apartments in Benidorm and the Costa Blanca. Filter by area, guests and bedrooms, then ask about your dates.",
@@ -551,6 +552,7 @@
     },
     homes: {
       mapTitle: "Dónde están los alojamientos", mapNote: "Elige una zona para ver sus alojamientos. Precio por noche, desde el más bajo. El mapa es un dibujo, no está a escala.",
+      mapExample: "Los alojamientos marcados como Ejemplo, y sus precios, solo muestran cómo funciona el mapa. Ya estamos añadiendo nuestros alojamientos reales.",
       mapIsland: "Isla de Benidorm", mapPin: "{area}: {homes}, desde {price} por noche",
       title: "Alojamientos en Benidorm: la colección | Domia Stays",
       desc: "Explora los apartamentos de Domia Stays en Benidorm y la Costa Blanca. Filtra por zona, huéspedes y dormitorios, y consulta tus fechas.",
@@ -1011,6 +1013,7 @@
     },
     homes: {
       mapTitle: "Unde sunt locuințele", mapNote: "Alege o zonă ca să vezi locuințele. Preț pe noapte, de la cel mai mic. Harta este un desen, nu este la scară.",
+      mapExample: "Locuințele marcate Exemplu și prețurile lor arată doar cum funcționează harta. Adăugăm acum locuințele noastre reale.",
       mapIsland: "Insula Benidorm", mapPin: "{area}: {homes}, de la {price} pe noapte",
       title: "Locuințe de vacanță în Benidorm: colecția | Domia Stays",
       desc: "Descoperă apartamentele Domia Stays din Benidorm și de pe Costa Blanca. Filtrează după zonă, oaspeți și dormitoare, apoi întreabă-ne de datele tale.",

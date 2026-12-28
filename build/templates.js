@@ -392,7 +392,7 @@
         var low = prices.length ? money(Math.min.apply(null, prices)) : '', count = here.length === 1 ? c.count1 : fill(c.countN, { n: here.length });
         return [a, a.replace(/^Playa de /, ''), low || String(here.length), '<button type="button" data-pin="' + esc(a) + '" aria-pressed="false" aria-label="' + esc(low ? fill(c.mapPin, { area: a, homes: count, price: low }) : a + ': ' + count) + '">', '</button>'];
       });
-      if (pins.length > 1) s += '<div class="homesmap">\n<div class="homesmap__txt"><h2 class="h3">' + esc(c.mapTitle) + '</h2><p class="small muted">' + esc(c.mapNote) + '</p></div>\n' + bayMap(ctx, pins) + '</div>\n';
+      if (pins.length > 1) s += '<div class="homesmap">\n<div class="homesmap__txt"><h2 class="h3">' + esc(c.mapTitle) + '</h2><p class="small muted">' + esc(c.mapNote) + '</p>' + (homes.some(function (x) { return x.example; }) ? '<p class="small map__ex"><span class="pill pill--example">' + esc(c.exampleTag) + '</span> ' + esc(c.mapExample) + '</p>' : '') + '</div>\n' + bayMap(ctx, pins) + '</div>\n';
       s += '<ul class="cards cards--grid" data-cards>' + homes.map(function (x, i) { return card(ctx, x, { index: i, summary: true, eager: i < 3, h: 'h2' }); }).join('') + '</ul>\n';
       s += '<div class="empty" data-empty hidden><p class="h3">' + esc(c.empty) + '</p><p>' + esc(c.emptyHelp) + '</p><p class="btns"><button class="btn btn--navy" type="button" data-clear>' + esc(c.clear) + '</button><a class="btn btn--ghost" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.cta) + '</a></p></div>\n';
     } else {

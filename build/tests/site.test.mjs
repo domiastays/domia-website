@@ -158,6 +158,7 @@ if (none) {
 // --- the map: a pin filters to its area, a second click clears it, and the select and the pins stay in step
 await D.goto(BASE + 'properties.html', { waitUntil: 'load' });
 ok('map: one pin for each area that has homes', (await D.locator('[data-pin]').evaluateAll(p => p.map(x => x.dataset.pin))).sort().join() === [...areas].sort().join());
+ok('map: says that example homes and prices are examples', (await D.locator('.map__ex').count()) === (data.some(h => h.example) ? 1 : 0));
 let pinsOk = true;
 for (const a of areas) { await D.click(`[data-pin="${a}"]`); if ((await visible()).join() !== data.filter(h => h.area === a).map(h => h.name).join() || (await D.locator('[data-pin][aria-pressed=true]').getAttribute('data-pin')) !== a || (await D.inputValue('[data-filters] select[name=area]')) !== a) pinsOk = false; }
 ok('map: each pin shows exactly the homes in that area', pinsOk);
