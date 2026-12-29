@@ -1,6 +1,6 @@
 # Tests
 
-Two scripts check the site in a real browser. They need Node 18+, Google Chrome and Playwright
+These scripts check the site in a real browser. They need Node 18+, Google Chrome and Playwright
 (`npm install playwright` anywhere, then point `PLAYWRIGHT_MODULE` at it if it is not in this folder).
 
 1. Serve the website folder: `python3 -m http.server 8765` (run it inside the folder).
@@ -10,6 +10,7 @@ Two scripts check the site in a real browser. They need Node 18+, Google Chrome 
 SITE_URL=http://127.0.0.1:8765/ node build/tests/site.test.mjs
 SITE_URL=http://127.0.0.1:8765/ node build/tests/admin.test.mjs
 SITE_URL=http://127.0.0.1:8765/ node build/tests/publish.test.mjs
+SITE_URL=http://127.0.0.1:8765/ node build/tests/form.test.mjs
 ```
 
 Optional settings: `CHROME_PATH` (path to Chrome if it is not installed in the usual place),
@@ -29,3 +30,6 @@ Two things it cannot cover: Chrome's own "choose a folder" window, and reopening
 **publish.test.mjs** checks the manager's **Publish** button against a stand-in for GitHub kept in memory
 (nothing real is contacted): the key setup, publishing when the site changed both here and online, nothing to
 publish, a file changed in both places, new and deleted files, junk files, and an expired key.
+
+**form.test.mjs** brings a home in from an onboarding form with a stand-in for Google: the right answers arrive,
+owner details, addresses, codes and photo links never do, later changes are offered, and text written by hand is kept.
