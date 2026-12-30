@@ -390,7 +390,7 @@ for (const file of ['index.html', pages.find(f => /^properties_[^.]+\.html$/.tes
 ok('phone: rows you swipe sideways cannot move up and down', wobbly.length === 0, wobbly.join(', '));
 
 /* ---------- the preview WhatsApp shows for a link: a title, a text and a picture under 600 KB ---------- */
-const noPreview = [...pages.filter(f => f !== '404.html'), ...['guest/', 'team/', 'tracker/', 'oferta-proprietari/', 'contract-draft/', 'launch-map/', '10-night-rule/', 'damage-deposits/', 'law-brief/'].map(d => d + 'index.html'), 'tracker/form.html'].filter(f => {
+const noPreview = [...pages.filter(f => f !== '404.html'), ...['guest/', 'team/', 'tracker/', 'oferta-proprietari/', 'contract-draft/', 'launch-map/', '10-night-rule/', 'damage-deposits/', 'law-brief/', 'interview/'].map(d => d + 'index.html'), 'tracker/form.html'].filter(f => {
   const h = fs.readFileSync(ROOT + '/' + f, 'utf8'), get = k => (h.match(new RegExp('<meta property="og:' + k + '" content="([^"]+)"')) || [])[1];
   const img = ROOT + '/' + (get('image') || '').replace(/^https:\/\/[^/]+\//, '');
   return !get('title') || !get('description') || !get('image') || !fs.existsSync(img) || fs.statSync(img).size > 6e5;
