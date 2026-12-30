@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261227l';
+  var ASSET_VERSION = '20261230a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -21,6 +21,17 @@
   // typical Benidorm nightly rate (VAT included), occupancy % and nights per stay, studio to villa with pool, from the same calculator
   // [typical nightly rate, occupancy %, nights per booking, Domia commission %]: villas 24%, apartments 20%
   var HOMES = [[95, 65, 5, 20], [115, 65, 5, 20], [140, 65, 5, 20], [185, 65, 6, 20], [240, 60, 7, 24], [320, 60, 7, 24]];
+
+  // Hand-drawn map of the bay: where each area sits, in % of the map, and whether its name goes above or below the pin.
+  var MAP = {
+    'Sierra Cortina': [22, 29, 'up'], 'Cala de Finestrat': [21, 70, 'down'], 'Playa de Poniente': [40, 54, 'up'],
+    'Casco Antiguo': [53.5, 72, 'down'], 'Playa de Levante': [63.5, 46, 'up'], 'Rincón de Loix': [87, 66, 'up']
+  };
+  // Owner pages by area (owners-<id>.html): [area, photo]. Their words are ownerAreas.<id> in build/copy.js.
+  var OWNER_AREAS = {
+    levante: ['Playa de Levante', 'levante-summer'], poniente: ['Playa de Poniente', 'poniente-aerial'],
+    'old-town': ['Casco Antiguo', 'old-town-balcon'], 'cala-de-finestrat': ['Cala de Finestrat', 'cove']
+  };
 
   // what changes with the language besides the words in build/copy.js
   var LOC = {
@@ -240,6 +251,13 @@
     return null;
   }
 
+  // pins: [area, visible name, pill HTML, opening tag, closing tag]
+  function bayMap(ctx, pins) {
+    return '<div class="map"><svg class="map__art" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path class="map__land" d="M0 0H100V57C93 56 89 51 85 46C83 43 81 42 80 40C75 29 62 27 57 37L55.500 43L52 43.500L50.500 38C46 28 35 29 30 41C29 45.500 27.500 45.500 26.500 43C25 37.500 18 37 15.500 42C11 46 5 43 0 45Z"/><path class="map__hill" d="M0 9L8 6L13 8L24 2L28 4.500V7H31V5.500L43 10L57 6L70 10L84 5L100 9V13C84 17 70 14 56 16C40 18 28 14 14 17C8 18 4 16 0 17ZM100 26V50C96 46 93 42 93 37C93 32 96 28 100 26Z"/><path class="map__sand" d="M80 40C75 29 62 27 57 37M50.500 38C46 28 35 29 30 41M26.500 43C25 37.500 18 37 15.500 42"/><path class="map__isle" d="M61 56.500L64 52.500L68 56.500Z"/><path class="map__wave" d="M36 52q1.500-1 3 0t3 0t3 0M67 45q1.500-1 3 0t3 0t3 0M6 55q1.500-1 3 0t3 0t3 0"/></svg>'
+      + '<span class="map__isl" aria-hidden="true">' + esc(ctx.t.homes.mapIsland) + '</span>'
+      + pins.map(function (p) { var m = MAP[p[0]]; return p[3].replace('>', ' class="pin pin--' + m[2] + '" style="left:' + m[0] + '%;top:' + m[1] + '%">') + '<span class="pin__name">' + esc(p[1]) + '</span><span class="pin__pill">' + p[2] + '</span>' + p[4]; }).join('') + '</div>\n';
+  }
+
   /* ---------- the guest and owner app: phones with real screens, example data ---------- */
 
   var APP_SCREENS = { g: ['stay', 'home', 'explore', 'help'], o: ['month', 'money', 'dates'] };
@@ -369,6 +387,12 @@
       for (var bN = 1; bN <= maxBeds; bN++) s += '<option value="' + bN + '">' + esc(fill(c.bedsN, { n: bN })) + '</option>';
       s += '</select></label>\n<label><span>' + esc(c.sort) + '</span><select name="sort"><option value="">' + esc(c.sortRec) + '</option><option value="low">' + esc(c.sortLow) + '</option><option value="high">' + esc(c.sortHigh) + '</option></select></label>\n';
       s += '<p class="filters__count" data-count data-one="' + esc(c.count1) + '" data-many="' + esc(c.countN) + '" aria-live="polite">' + esc(homes.length === 1 ? c.count1 : fill(c.countN, { n: homes.length })) + '</p>\n</form>\n';
+      var pins = ctx.areas.filter(function (a) { return MAP[a]; }).map(function (a) {
+        var here = homes.filter(function (x) { return x.area === a; }), prices = here.map(function (x) { return x.priceFrom; }).filter(Boolean);
+        var low = prices.length ? money(Math.min.apply(null, prices)) : '', count = here.length === 1 ? c.count1 : fill(c.countN, { n: here.length });
+        return [a, a.replace(/^Playa de /, ''), low || String(here.length), '<button type="button" data-pin="' + esc(a) + '" aria-pressed="false" aria-label="' + esc(low ? fill(c.mapPin, { area: a, homes: count, price: low }) : a + ': ' + count) + '">', '</button>'];
+      });
+      if (pins.length > 1) s += '<div class="homesmap">\n<div class="homesmap__txt"><h2 class="h3">' + esc(c.mapTitle) + '</h2><p class="small muted">' + esc(c.mapNote) + '</p>' + (homes.some(function (x) { return x.example; }) ? '<p class="small map__ex"><span class="pill pill--example">' + esc(c.exampleTag) + '</span> ' + esc(c.mapExample) + '</p>' : '') + '</div>\n' + bayMap(ctx, pins) + '</div>\n';
       s += '<ul class="cards cards--grid" data-cards>' + homes.map(function (x, i) { return card(ctx, x, { index: i, summary: true, eager: i < 3, h: 'h2' }); }).join('') + '</ul>\n';
       s += '<div class="empty" data-empty hidden><p class="h3">' + esc(c.empty) + '</p><p>' + esc(c.emptyHelp) + '</p><p class="btns"><button class="btn btn--navy" type="button" data-clear>' + esc(c.clear) + '</button><a class="btn btn--ghost" href="' + wa(ctx, t.wa.general) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.wa.cta) + '</a></p></div>\n';
     } else {
@@ -519,6 +543,32 @@
     return '<div class="bar bar--single" data-bar data-watch="' + watch + '"><a class="btn btn--gold btn--block" href="' + wa(ctx, text) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(ctx.t.owners.cta) + '</a></div>\n';
   }
 
+  function ownerAreaMap(ctx, current, title, text) {
+    var w = ctx.t.ownerAreas;
+    return '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(title) + '</h2><p class="muted">' + esc(text) + '</p></div>\n<nav class="split__body" aria-label="' + esc(title) + '">' + bayMap(ctx, Object.keys(OWNER_AREAS).map(function (id) {
+      return [OWNER_AREAS[id][0], w[id].name, icon('home'), '<a href="' + ctx.href('owners-' + id) + '"' + (id === current ? ' aria-current="page"' : '') + '>', '</a>'];
+    })) + '</nav>\n</div>\n</section>\n';
+  }
+
+  function ownerArea(id) {
+    return function (ctx) {
+      var t = ctx.t, w = t.ownerAreas, a = w[id], s = '', waText = fill(w.wa, { area: a.name });
+      function list(title, items, note, cls) {
+        return '<section class="sec ' + cls + '">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(title) + '</h2>' + (note ? '<p class="small muted">' + esc(note) + '</p>' : '') + '</div>\n<dl class="deflist deflist--one split__body">' + items.map(function (it) { return '<div><dt>' + esc(it[0]) + '</dt><dd>' + esc(it[1]) + '</dd></div>'; }).join('') + '</dl>\n</div>\n</section>\n';
+      }
+      s += '<section class="ohero navy">\n<div class="wrap">\n<nav class="crumbs" aria-label="' + loc(ctx).crumbs + '"><a href="' + ctx.href('owners') + '">' + esc(w.crumb) + '</a><span aria-hidden="true">/</span><span>' + esc(a.name) + '</span></nav>\n<div class="ohero__in">\n<div>\n<h1 class="h1">' + esc(a.h1) + '</h1>\n<p class="lead">' + esc(a.lead) + '</p>\n<p class="btns"><a class="btn btn--gold" href="' + wa(ctx, waText) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(t.owners.cta) + '</a><a class="btn btn--ghost" href="' + ctx.href('owner-calculator') + '">' + esc(t.owners.calc) + '</a></p>\n</div>\n';
+      s += '<div class="story__media">' + siteImg(OWNER_AREAS[id][1], a.alt, '(min-width: 900px) 460px, 340px', { eager: true }) + '</div>\n</div>\n</div>\n</section>\n';
+      s += list(w.guests, a.guests, '', '');
+      s += list(w.legal, a.legal, w.legalNote, 'navy');
+      s += list(w.run, a.run, '', '');
+      s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(w.cost) + '</h2></div>\n<div class="split__body">\n<p class="lead">' + esc(w.costText) + '</p>\n<p class="btns"><a class="btn btn--navy" href="' + ctx.href('owner-calculator') + '">' + esc(t.owners.calc) + '</a><a class="btn btn--ghost" href="' + ctx.href('owners') + '">' + esc(w.all) + '</a></p>\n</div>\n</div>\n</section>\n';
+      s += faqSec({ faqTitle: w.faqTitle, faq: a.faq }, {});
+      s += ownerAreaMap(ctx, id, w.where, w.whereText);
+      s += closing(ctx, w.end, w.endText, waText);
+      return page(ctx, { title: a.title, desc: a.desc, bodyClass: 'p-owners p-oarea', jsonld: [faqLd({ faq: a.faq }, {})] }, s);
+    };
+  }
+
   function owners(ctx) {
     var t = ctx.t, o = t.owners, s = '';
     s += '<section class="ohero navy">\n<div class="wrap ohero__in">\n<div>\n<h1 class="h1">' + esc(o.h1) + '</h1>\n<p class="lead">' + esc(o.lead) + '</p>\n<p class="btns"><a class="btn btn--gold" href="' + wa(ctx, t.wa.evaluation) + '" target="_blank" rel="noopener">' + icon('whatsapp') + esc(o.cta) + '</a><a class="btn btn--ghost" href="' + ctx.href('owner-calculator') + '">' + esc(o.calc) + '</a></p>\n</div>\n';
@@ -548,6 +598,8 @@
     s += '<section class="sec">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.stepsTitle) + '</h2></div>\n<ol class="steps split__body">' + o.steps.map(function (it) { return '<li><h3>' + esc(it[0]) + '</h3><p>' + esc(it[1]) + '</p></li>'; }).join('') + '</ol>\n</div>\n</section>\n';
 
     s += '<section class="sec sec--line">\n<div class="wrap split">\n<div class="split__head"><h2 class="h2">' + esc(o.fitTitle) + '</h2></div>\n<ul class="ticks ticks--grid split__body">' + o.fit.map(function (x) { return '<li>' + icon('check') + esc(x) + '</li>'; }).join('') + '</ul>\n</div>\n</section>\n';
+
+    s += ownerAreaMap(ctx, '', t.ownerAreas.more, t.ownerAreas.moreText);
 
     s += faqSec(o, {});
 
@@ -767,10 +819,11 @@
   }
 
   var api = {
-    ASSET_VERSION: ASSET_VERSION, IMG: IMG,
+    ASSET_VERSION: ASSET_VERSION, IMG: IMG, MAP: MAP,
     pages: { index: home, properties: collection, owners: owners, 'owner-calculator': calculator, benidorm: benidorm, about: about, 'guest-info': guest, contact: contact, legal: legal, privacy: privacy },
     homePage: homePage, notFound: notFound
   };
+  Object.keys(OWNER_AREAS).forEach(function (id) { api.pages['owners-' + id] = ownerArea(id); });
   g.DomiaTemplates = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

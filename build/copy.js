@@ -90,6 +90,9 @@
       ]
     },
     homes: {
+      mapTitle: "Where the homes are", mapNote: "Choose an area to see its homes. Prices are per night, from the lowest. The map is a drawing, not to scale.",
+      mapExample: "Homes marked Example, and their prices, only show how the map works. Our real homes are being added now.",
+      mapIsland: "Benidorm Island", mapPin: "{area}: {homes}, from {price} per night",
       title: "Holiday homes in Benidorm: the collection | Domia Stays",
       desc: "Browse Domia Stays apartments in Benidorm and the Costa Blanca. Filter by area, guests and bedrooms, then ask about your dates.",
       h1: "Holiday homes in Benidorm",
@@ -212,6 +215,72 @@
       endCta: "List your property"
     },
 
+    ownerAreas: {
+      "crumb": "For owners",
+      "guests": "What guests come here for",
+      "where": "Where it is",
+      "whereText": "Choose another area to see what we say about it.",
+      "run": "How we would look after your home here",
+      "legal": "Before your home can take guests",
+      "legalNote": "Rules checked in December 2026. Town halls change them, so we check again before you sign anything.",
+      "cost": "What it costs",
+      "costText": "Our commission is 20% of net revenue for apartments, 24% for villas and 15% for seasonal lets of several months. Net means after platform fees. VAT of 21% is added to the commission, and there is no setup fee.",
+      "all": "See everything included",
+      "faqTitle": "Questions owners ask",
+      "more": "Owning a home in a certain area?",
+      "moreText": "What guests look for, how we would run the home and which town rules apply.",
+      "end": "Tell us about your home",
+      "endText": "Send the address and a few photos on WhatsApp. We'll tell you honestly what it could earn and whether it can be registered.",
+      "wa": "Hi Domia Stays, I own a home in {area} and would like a free evaluation. Here are the details:",
+      "levante": {
+        name: "Levante",
+        title: "Holiday rental management in Levante, Benidorm | Domia Stays",
+        desc: "Own an apartment near Levante beach in Benidorm? How we would manage it, what guests come for, and the town rules to check first.",
+        h1: "Your apartment in Levante, looked after all year",
+        lead: "Levante is the Benidorm most visitors picture first: the beach, the promenade and the busiest streets. We take care of the guests, the cleaning and the paperwork.",
+        alt: "Levante beach and its promenade seen from the old town viewpoint",
+        guests: [["The beach", "About two kilometres of sand, with the promenade right behind it."], ["Everything on foot", "Restaurants, shops and nightlife are close, so many guests don't need a car."], ["A lively stay", "People choose Levante for the atmosphere. Quieter streets and higher floors deserve a mention in the listing."]],
+        run: [["Clear house rules", "Quiet hours and the maximum number of guests are stated before booking and again before arrival."], ["Fast turnarounds", "Tourist stays are limited to 10 nights, so cleaning and linen are planned around every departure."], ["Honest listing", "If the street is lively at night, we say so. It prevents bad reviews."]],
+        legal: [["The town hall report", "Benidorm issues a compatibility report for each home. The home needs at least 38 m² or its own parking space."], ["Your building's approval", "The owners' community has to agree to tourist use."], ["Occupancy licence", "It must be valid and match the home as it is today. Renovations that were never approved can stop the process."], ["Tourism register number", "Once registered, the number goes on every listing. We don't list a home without one."]],
+        faq: [["Can I still register an apartment in Levante?", "Benidorm has not stopped new registrations, but it decides home by home. We check the size, the parking, the building's approval and the occupancy licence before you commit."], ["Will short stays bother my neighbours?", "It is the first thing we plan for: clear quiet hours, a limit on guests, and a local person who answers when something is wrong."]]
+      },
+      "poniente": {
+        name: "Poniente",
+        title: "Holiday rental management in Poniente, Benidorm | Domia Stays",
+        desc: "Own an apartment near Poniente beach in Benidorm? How we would manage it, what guests come for, and the town rules to check first.",
+        h1: "Your apartment in Poniente, run with care",
+        lead: "Poniente is the longer, calmer bay on the other side of the old town. It suits families and guests who want space. We take care of the stay from booking to payout.",
+        alt: "Poniente beach from the air, with the Intempo towers behind it",
+        guests: [["Room on the sand", "Around three kilometres of beach, wider and calmer than Levante."], ["The promenade", "The wave-shaped seafront walk runs along the bay to the old town."], ["Evenings", "West-facing terraces catch the sunset. If yours does, it belongs in the first photo."]],
+        run: [["Set up for families", "A cot, a high chair and a full kitchen matter more here than a bigger television."], ["Photos at the right hour", "We plan the terrace photos for late afternoon light."], ["Arrival by car", "We send parking instructions before arrival, with the space number if your home has one."]],
+        legal: [["The town hall report", "Benidorm issues a compatibility report for each home. The home needs at least 38 m² or its own parking space."], ["Your building's approval", "The owners' community has to agree to tourist use."], ["Occupancy licence", "It must be valid and match the home as it is today. Renovations that were never approved can stop the process."], ["Tourism register number", "Once registered, the number goes on every listing. We don't list a home without one."]],
+        faq: [["Can I still register an apartment in Poniente?", "Benidorm has not stopped new registrations, but it decides home by home. We check the size, the parking, the building's approval and the occupancy licence before you commit."], ["Can I keep some weeks for myself?", "Yes. Tell us your dates early and we block them in the calendar before guests can book them."]]
+      },
+      "old-town": {
+        name: "Old Town",
+        title: "Holiday rental management in Benidorm Old Town | Domia Stays",
+        desc: "Own a home in Benidorm's Old Town? How we would manage it, what guests come for, and the town rules to check first, such as the 38 m² minimum.",
+        h1: "Your home in the Old Town, easy for every guest",
+        lead: "Narrow lanes, tapas bars and the white viewpoint between two beaches. Homes here have character. Our job is to make them simple to reach and simple to stay in.",
+        alt: "The white balustrade of the Balcón del Mediterráneo in Benidorm's old town",
+        guests: [["Character", "Guests come for the lanes, the tapas and the church square rather than for a resort."], ["Two beaches", "Levante and Poniente are both a short walk away."], ["Couples and short breaks", "Smaller homes work well here when the photos show them honestly."]],
+        run: [["An arrival people can follow", "Many streets are narrow or closed to cars. We send a map with the drop-off point, the nearest parking and photos of the door."], ["Stairs and suitcases", "If there is no lift, the listing says so and gives the floor."], ["Thicker curtains, better windows", "In a lively street, small improvements help guests sleep. We suggest them before the first stay."]],
+        legal: [["Size first", "Benidorm asks for at least 38 m² or a parking space that belongs to the home. Many small Old Town flats need this checked before anything else."], ["Your building's approval", "The owners' community has to agree to tourist use."], ["Occupancy licence", "It must be valid and match the home as it is today. Renovations that were never approved can stop the process."], ["Tourism register number", "Once registered, the number goes on every listing. We don't list a home without one."]],
+        faq: [["My flat is under 38 m². Can it be a tourist let?", "Only if it has a parking space linked to it, according to the town plan interpretation of October 2025. If it doesn't, a seasonal let of several months may be possible, and we can talk it through."], ["There is no parking. Is that a problem for guests?", "Usually not, if they know in advance. We send the nearest car parks and a drop-off point before arrival."]]
+      },
+      "cala-de-finestrat": {
+        name: "Cala de Finestrat",
+        title: "Holiday rental management in Cala de Finestrat | Domia Stays",
+        desc: "Own a home in La Cala de Finestrat? New tourist registrations are paused there. See what that means for you and how we would manage your home.",
+        h1: "Your home in La Cala, managed by the book",
+        lead: "La Cala is a small sheltered beach just west of Benidorm, loved by families. The rules here are stricter than in Benidorm, so we begin with the paperwork.",
+        alt: "The sheltered bay of La Cala de Finestrat, with Benidorm behind it",
+        guests: [["A small, sheltered beach", "A sandy cove with its own promenade of cafés and restaurants."], ["Pools and space", "Many buildings have a shared pool, which families look for."], ["Benidorm next door", "Close enough for an evening out, far enough to sleep well."]],
+        run: [["Pool rules in the guide", "Opening hours and rules of your complex are in the guest guide, in the guest's language."], ["Made for families", "A cot, beach toys and a washing machine bring good reviews here."], ["Complete totals", "Guests see the cleaning cost in the total before they book."]],
+        legal: [["New registrations are paused", "In March 2025 the Finestrat town hall stopped issuing the report needed to register new tourist homes while it writes its own rules. We have found no announcement that this has ended."], ["Already registered?", "We check that the registration is valid and in your name, and then we can start."], ["Check which town you are in", "Some buildings around La Cala belong to Villajoyosa, which paused new tourist-home licences in parts of the town in October 2026."], ["Not registered yet?", "A seasonal let of several months, for work or study for example, follows different rules. We can look at whether it suits your home."]],
+        faq: [["Can I get a new tourist licence in La Cala?", "Not at the moment, as far as we know. Finestrat paused the town report in March 2025 and Villajoyosa paused new licences in parts of the town in October 2026. Send us the address and we will check the current position."], ["I am buying a home that already has a licence. Can I keep it?", "Don't assume so. Ask a lawyer to confirm it before you sign, because it depends on the registration and on the town's rules at that moment."]]
+      }
+    },
     calc: {
       title: "Owner earnings calculator | Domia Stays",
       desc: "See what a holiday rental in Benidorm pays you on Airbnb, Booking.com, VRBO or direct, after 10% VAT, platform fees and our commission.",
@@ -483,6 +552,9 @@
       ]
     },
     homes: {
+      mapTitle: "Dónde están los alojamientos", mapNote: "Elige una zona para ver sus alojamientos. Precio por noche, desde el más bajo. El mapa es un dibujo, no está a escala.",
+      mapExample: "Los alojamientos marcados como Ejemplo, y sus precios, solo muestran cómo funciona el mapa. Ya estamos añadiendo nuestros alojamientos reales.",
+      mapIsland: "Isla de Benidorm", mapPin: "{area}: {homes}, desde {price} por noche",
       title: "Alojamientos en Benidorm: la colección | Domia Stays",
       desc: "Explora los apartamentos de Domia Stays en Benidorm y la Costa Blanca. Filtra por zona, huéspedes y dormitorios, y consulta tus fechas.",
       h1: "Alojamientos vacacionales en Benidorm",
@@ -605,6 +677,72 @@
       endCta: "Publica tu propiedad"
     },
 
+    ownerAreas: {
+      "crumb": "Propietarios",
+      "guests": "Qué buscan aquí los huéspedes",
+      "where": "Dónde está",
+      "whereText": "Elige otra zona para ver qué contamos de ella.",
+      "run": "Cómo cuidaríamos tu vivienda aquí",
+      "legal": "Antes de recibir huéspedes",
+      "legalNote": "Normas comprobadas en diciembre de 2026. Los ayuntamientos las cambian, así que volvemos a comprobarlas antes de que firmes nada.",
+      "cost": "Cuánto cuesta",
+      "costText": "Nuestra comisión es del 20% de los ingresos netos en apartamentos, el 24% en villas y el 15% en alquileres de temporada de varios meses. Neto significa después de las comisiones de plataforma. A la comisión se le suma el 21% de IVA y no hay cuota de alta.",
+      "all": "Ver todo lo que incluye",
+      "faqTitle": "Lo que preguntan los propietarios",
+      "more": "¿Tienes una vivienda en una zona concreta?",
+      "moreText": "Qué buscan los huéspedes, cómo gestionaríamos la vivienda y qué normas municipales se aplican.",
+      "end": "Háblanos de tu vivienda",
+      "endText": "Envíanos la dirección y unas fotos por WhatsApp. Te diremos con sinceridad cuánto podría rentar y si se puede registrar.",
+      "wa": "Hola Domia Stays, tengo una vivienda en {area} y me gustaría una evaluación gratuita. Estos son los datos:",
+      "levante": {
+        name: "Levante",
+        title: "Gestión de alquiler vacacional en Levante, Benidorm | Domia Stays",
+        desc: "¿Tienes un apartamento junto a la playa de Levante, en Benidorm? Cómo lo gestionaríamos, qué buscan los huéspedes y qué normas comprobar.",
+        h1: "Tu apartamento en Levante, cuidado todo el año",
+        lead: "Levante es el Benidorm que casi todos imaginan primero: la playa, el paseo y las calles más animadas. Nos ocupamos de los huéspedes, la limpieza y los trámites.",
+        alt: "La playa de Levante y su paseo desde el mirador del casco antiguo",
+        guests: [["La playa", "Unos dos kilómetros de arena, con el paseo justo detrás."], ["Todo a pie", "Restaurantes, tiendas y ocio están cerca, así que muchos huéspedes no necesitan coche."], ["Una estancia animada", "Levante se elige por el ambiente. Las calles tranquilas y los pisos altos merecen mención en el anuncio."]],
+        run: [["Normas claras", "Las horas de silencio y el máximo de huéspedes se indican antes de reservar y otra vez antes de llegar."], ["Cambios rápidos", "Las estancias turísticas tienen un límite de 10 noches, así que planificamos limpieza y ropa de cama en cada salida."], ["Un anuncio sincero", "Si la calle es animada por la noche, lo decimos. Así se evitan malas reseñas."]],
+        legal: [["El informe del ayuntamiento", "Benidorm emite un informe de compatibilidad para cada vivienda. Debe tener al menos 38 m² o una plaza de aparcamiento propia."], ["La aprobación del edificio", "La comunidad de propietarios tiene que aceptar el uso turístico."], ["Licencia de ocupación", "Debe estar en vigor y coincidir con la vivienda actual. Una reforma no aprobada puede frenar el trámite."], ["Número del Registro de Turismo", "Una vez inscrita, el número aparece en cada anuncio. No publicamos viviendas sin número."]],
+        faq: [["¿Todavía puedo registrar un apartamento en Levante?", "Benidorm no ha suspendido los nuevos registros, pero decide vivienda por vivienda. Comprobamos la superficie, el aparcamiento, la aprobación de la comunidad y la licencia de ocupación antes de que te comprometas."], ["¿Molestarán las estancias cortas a mis vecinos?", "Es lo primero que planificamos: horas de silencio claras, un límite de huéspedes y una persona local que responde si algo va mal."]]
+      },
+      "poniente": {
+        name: "Poniente",
+        title: "Gestión de alquiler vacacional en Poniente, Benidorm | Domia Stays",
+        desc: "¿Tienes un apartamento junto a la playa de Poniente, en Benidorm? Cómo lo gestionaríamos, qué buscan los huéspedes y qué normas comprobar.",
+        h1: "Tu apartamento en Poniente, gestionado con cuidado",
+        lead: "Poniente es la bahía más larga y tranquila, al otro lado del casco antiguo. Encaja con familias y con quien busca espacio. Nos ocupamos de la estancia desde la reserva hasta el pago.",
+        alt: "La playa de Poniente desde el aire, con las torres Intempo detrás",
+        guests: [["Espacio en la arena", "Unos tres kilómetros de playa, más ancha y tranquila que Levante."], ["El paseo", "El paseo marítimo de formas onduladas recorre la bahía hasta el casco antiguo."], ["Las tardes", "Las terrazas orientadas al oeste ven la puesta de sol. Si la tuya la ve, debe ser la primera foto."]],
+        run: [["Preparado para familias", "Una cuna, una trona y una cocina completa importan aquí más que una televisión grande."], ["Fotos a la hora adecuada", "Planificamos las fotos de la terraza con la luz de última hora de la tarde."], ["Llegada en coche", "Enviamos las indicaciones de aparcamiento antes de la llegada, con el número de plaza si la vivienda tiene."]],
+        legal: [["El informe del ayuntamiento", "Benidorm emite un informe de compatibilidad para cada vivienda. Debe tener al menos 38 m² o una plaza de aparcamiento propia."], ["La aprobación del edificio", "La comunidad de propietarios tiene que aceptar el uso turístico."], ["Licencia de ocupación", "Debe estar en vigor y coincidir con la vivienda actual. Una reforma no aprobada puede frenar el trámite."], ["Número del Registro de Turismo", "Una vez inscrita, el número aparece en cada anuncio. No publicamos viviendas sin número."]],
+        faq: [["¿Todavía puedo registrar un apartamento en Poniente?", "Benidorm no ha suspendido los nuevos registros, pero decide vivienda por vivienda. Comprobamos la superficie, el aparcamiento, la aprobación de la comunidad y la licencia de ocupación antes de que te comprometas."], ["¿Puedo reservarme algunas semanas?", "Sí. Dinos tus fechas con tiempo y las bloqueamos en el calendario antes de que alguien pueda reservarlas."]]
+      },
+      "old-town": {
+        name: "Casco Antiguo",
+        title: "Gestión de alquiler vacacional en el casco antiguo de Benidorm | Domia Stays",
+        desc: "¿Tienes una vivienda en el casco antiguo de Benidorm? Cómo la gestionaríamos, qué buscan los huéspedes y qué normas comprobar, como los 38 m².",
+        h1: "Tu vivienda en el casco antiguo, fácil para cada huésped",
+        lead: "Calles estrechas, bares de tapas y el mirador blanco entre dos playas. Aquí las viviendas tienen carácter. Nuestro trabajo es que sea fácil llegar y fácil quedarse.",
+        alt: "La balaustrada blanca del Balcón del Mediterráneo en el casco antiguo de Benidorm",
+        guests: [["Carácter", "Vienen por las callejuelas, las tapas y la plaza de la iglesia, más que por un complejo turístico."], ["Dos playas", "Levante y Poniente quedan a un paseo corto."], ["Parejas y escapadas", "Las viviendas pequeñas funcionan bien aquí cuando las fotos las muestran como son."]],
+        run: [["Una llegada fácil de seguir", "Muchas calles son estrechas o están cerradas al tráfico. Enviamos un mapa con el punto de parada, el aparcamiento más cercano y fotos de la puerta."], ["Escaleras y maletas", "Si no hay ascensor, el anuncio lo dice e indica la planta."], ["Mejores cortinas y ventanas", "En una calle animada, pequeñas mejoras ayudan a dormir. Las proponemos antes de la primera estancia."]],
+        legal: [["Primero, la superficie", "Benidorm pide al menos 38 m² o una plaza de aparcamiento de la propia vivienda. En muchos pisos pequeños del casco antiguo es lo primero que hay que comprobar."], ["La aprobación del edificio", "La comunidad de propietarios tiene que aceptar el uso turístico."], ["Licencia de ocupación", "Debe estar en vigor y coincidir con la vivienda actual. Una reforma no aprobada puede frenar el trámite."], ["Número del Registro de Turismo", "Una vez inscrita, el número aparece en cada anuncio. No publicamos viviendas sin número."]],
+        faq: [["Mi piso tiene menos de 38 m². ¿Puede ser vivienda turística?", "Solo si tiene una plaza de aparcamiento vinculada, según la interpretación del plan general de octubre de 2025. Si no, puede ser posible un alquiler de temporada de varios meses, y lo vemos contigo."], ["No hay aparcamiento. ¿Es un problema para los huéspedes?", "Normalmente no, si lo saben con antelación. Enviamos los aparcamientos más cercanos y un punto de parada antes de la llegada."]]
+      },
+      "cala-de-finestrat": {
+        name: "Cala de Finestrat",
+        title: "Gestión de alquiler vacacional en la Cala de Finestrat | Domia Stays",
+        desc: "¿Tienes una vivienda en la Cala de Finestrat? Los nuevos registros turísticos están suspendidos. Qué significa para ti y cómo la gestionaríamos.",
+        h1: "Tu vivienda en La Cala, gestionada con todo en regla",
+        lead: "La Cala es una playa pequeña y resguardada justo al oeste de Benidorm, muy querida por las familias. Las normas son más estrictas que en Benidorm, así que empezamos por los papeles.",
+        alt: "La bahía resguardada de la Cala de Finestrat, con Benidorm detrás",
+        guests: [["Una playa pequeña y resguardada", "Una cala de arena con su propio paseo de cafés y restaurantes."], ["Piscina y espacio", "Muchos edificios tienen piscina comunitaria, algo que buscan las familias."], ["Benidorm al lado", "Cerca para salir una noche y lejos para dormir bien."]],
+        run: [["Las normas de la piscina, en la guía", "Los horarios y las normas de tu urbanización están en la guía del huésped, en su idioma."], ["Pensado para familias", "Una cuna, juguetes de playa y una lavadora traen buenas reseñas aquí."], ["Totales completos", "El huésped ve el coste de la limpieza en el total antes de reservar."]],
+        legal: [["Los nuevos registros están suspendidos", "En marzo de 2025 el Ayuntamiento de Finestrat dejó de emitir el informe necesario para registrar nuevas viviendas turísticas mientras redacta su propia normativa. No hemos encontrado ningún anuncio de que haya terminado."], ["¿Ya está registrada?", "Comprobamos que el registro es válido y está a tu nombre, y entonces podemos empezar."], ["Comprueba en qué municipio estás", "Algunos edificios de La Cala pertenecen a Villajoyosa, que en octubre de 2026 suspendió las nuevas licencias de vivienda turística en parte del municipio."], ["¿Aún sin registrar?", "Un alquiler de temporada de varios meses, por ejemplo por trabajo o estudios, sigue otras normas. Podemos ver si encaja con tu vivienda."]],
+        faq: [["¿Puedo conseguir una licencia turística nueva en La Cala?", "Por lo que sabemos, ahora mismo no. Finestrat suspendió el informe municipal en marzo de 2025 y Villajoyosa suspendió nuevas licencias en parte del municipio en octubre de 2026. Envíanos la dirección y comprobamos la situación actual."], ["Voy a comprar una vivienda que ya tiene licencia. ¿Puedo conservarla?", "No lo des por hecho. Pide a un abogado que lo confirme antes de firmar, porque depende del registro y de las normas municipales en ese momento."]]
+      }
+    },
     calc: {
       title: "Calculadora de ingresos para propietarios | Domia Stays",
       desc: "Lo que te deja un alquiler vacacional en Benidorm en Airbnb, Booking.com, VRBO o directo, tras el 10% de IVA, las plataformas y nuestra comisión.",
@@ -876,6 +1014,9 @@
       ]
     },
     homes: {
+      mapTitle: "Unde sunt locuințele", mapNote: "Alege o zonă ca să vezi locuințele. Preț pe noapte, de la cel mai mic. Harta este un desen, nu este la scară.",
+      mapExample: "Locuințele marcate Exemplu și prețurile lor arată doar cum funcționează harta. Adăugăm acum locuințele noastre reale.",
+      mapIsland: "Insula Benidorm", mapPin: "{area}: {homes}, de la {price} pe noapte",
       title: "Locuințe de vacanță în Benidorm: colecția | Domia Stays",
       desc: "Descoperă apartamentele Domia Stays din Benidorm și de pe Costa Blanca. Filtrează după zonă, oaspeți și dormitoare, apoi întreabă-ne de datele tale.",
       h1: "Locuințe de vacanță în Benidorm",
@@ -998,6 +1139,72 @@
       endCta: "Înscrie-ți proprietatea"
     },
 
+    ownerAreas: {
+      "crumb": "Pentru proprietari",
+      "guests": "Ce caută oaspeții aici",
+      "where": "Unde se află",
+      "whereText": "Alege altă zonă ca să vezi ce spunem despre ea.",
+      "run": "Cum am avea grijă de locuința ta aici",
+      "legal": "Înainte de a primi oaspeți",
+      "legalNote": "Reguli verificate în decembrie 2026. Primăriile le schimbă, așa că le verificăm din nou înainte să semnezi ceva.",
+      "cost": "Cât costă",
+      "costText": "Comisionul nostru este de 20% din venitul net pentru apartamente, 24% pentru vile și 15% pentru închirieri sezoniere de câteva luni. Net înseamnă după comisioanele platformelor. La comision se adaugă TVA de 21% și nu există taxă de înscriere.",
+      "all": "Vezi tot ce este inclus",
+      "faqTitle": "Ce ne întreabă proprietarii",
+      "more": "Ai o locuință într-o anumită zonă?",
+      "moreText": "Ce caută oaspeții, cum am administra locuința și ce reguli ale primăriei se aplică.",
+      "end": "Povestește-ne despre locuința ta",
+      "endText": "Trimite-ne adresa și câteva fotografii pe WhatsApp. Îți spunem sincer cât ar putea câștiga și dacă poate fi înregistrată.",
+      "wa": "Bună, Domia Stays! Am o locuință în zona {area} și aș dori o evaluare gratuită. Iată detaliile:",
+      "levante": {
+        name: "Levante",
+        title: "Administrare închirieri de vacanță în Levante, Benidorm | Domia Stays",
+        desc: "Ai un apartament lângă plaja Levante din Benidorm? Cum l-am administra, ce caută oaspeții și ce reguli ale primăriei verificăm mai întâi.",
+        h1: "Apartamentul tău din Levante, îngrijit tot anul",
+        lead: "Levante este Benidormul pe care mulți și-l imaginează primul: plaja, faleza și cele mai animate străzi. Ne ocupăm de oaspeți, curățenie și acte.",
+        alt: "Plaja Levante și faleza ei, văzute de la belvederea din centrul vechi",
+        guests: [["Plaja", "Aproximativ doi kilometri de nisip, cu faleza chiar în spate."], ["Totul pe jos", "Restaurantele, magazinele și viața de noapte sunt aproape, așa că mulți oaspeți nu au nevoie de mașină."], ["Un sejur animat", "Levante este ales pentru atmosferă. Străzile liniștite și etajele înalte merită menționate în anunț."]],
+        run: [["Reguli clare", "Orele de liniște și numărul maxim de oaspeți sunt anunțate înainte de rezervare și din nou înainte de sosire."], ["Schimburi rapide", "Sejururile turistice au o limită de 10 nopți, așa că planificăm curățenia și lenjeria la fiecare plecare."], ["Un anunț sincer", "Dacă strada este animată noaptea, o spunem. Așa evităm recenziile proaste."]],
+        legal: [["Raportul primăriei", "Benidorm emite un raport de compatibilitate pentru fiecare locuință. Aceasta trebuie să aibă cel puțin 38 m² sau un loc de parcare propriu."], ["Acordul clădirii", "Asociația de proprietari trebuie să accepte utilizarea turistică."], ["Licența de ocupare", "Trebuie să fie valabilă și să corespundă locuinței de azi. O renovare neaprobată poate opri procesul."], ["Numărul din Registrul de Turism", "După înregistrare, numărul apare în fiecare anunț. Nu publicăm locuințe fără număr."]],
+        faq: [["Mai pot înregistra un apartament în Levante?", "Benidorm nu a oprit înregistrările noi, dar decide pentru fiecare locuință în parte. Verificăm suprafața, parcarea, acordul asociației și licența de ocupare înainte să te angajezi."], ["Îi vor deranja sejururile scurte pe vecinii mei?", "Este primul lucru pe care îl planificăm: ore de liniște clare, o limită de oaspeți și o persoană din zonă care răspunde când ceva nu e în regulă."]]
+      },
+      "poniente": {
+        name: "Poniente",
+        title: "Administrare închirieri de vacanță în Poniente, Benidorm | Domia Stays",
+        desc: "Ai un apartament lângă plaja Poniente din Benidorm? Cum l-am administra, ce caută oaspeții și ce reguli ale primăriei verificăm mai întâi.",
+        h1: "Apartamentul tău din Poniente, administrat cu grijă",
+        lead: "Poniente este golful mai lung și mai liniștit, de cealaltă parte a centrului vechi. Se potrivește familiilor și celor care vor spațiu. Ne ocupăm de sejur de la rezervare până la plată.",
+        alt: "Plaja Poniente văzută din aer, cu turnurile Intempo în spate",
+        guests: [["Loc pe nisip", "Aproximativ trei kilometri de plajă, mai lată și mai liniștită decât Levante."], ["Faleza", "Faleza cu forme de val urmează golful până la centrul vechi."], ["Serile", "Terasele orientate spre vest prind apusul. Dacă a ta îl prinde, trebuie să fie prima fotografie."]],
+        run: [["Pregătit pentru familii", "Un pătuț, un scaun de masă pentru copii și o bucătărie completă contează aici mai mult decât un televizor mare."], ["Fotografii la ora potrivită", "Planificăm fotografiile terasei în lumina de după-amiază târziu."], ["Sosire cu mașina", "Trimitem indicațiile de parcare înainte de sosire, cu numărul locului dacă locuința are unul."]],
+        legal: [["Raportul primăriei", "Benidorm emite un raport de compatibilitate pentru fiecare locuință. Aceasta trebuie să aibă cel puțin 38 m² sau un loc de parcare propriu."], ["Acordul clădirii", "Asociația de proprietari trebuie să accepte utilizarea turistică."], ["Licența de ocupare", "Trebuie să fie valabilă și să corespundă locuinței de azi. O renovare neaprobată poate opri procesul."], ["Numărul din Registrul de Turism", "După înregistrare, numărul apare în fiecare anunț. Nu publicăm locuințe fără număr."]],
+        faq: [["Mai pot înregistra un apartament în Poniente?", "Benidorm nu a oprit înregistrările noi, dar decide pentru fiecare locuință în parte. Verificăm suprafața, parcarea, acordul asociației și licența de ocupare înainte să te angajezi."], ["Pot păstra câteva săptămâni pentru mine?", "Da. Spune-ne datele din timp și le blocăm în calendar înainte să le poată rezerva cineva."]]
+      },
+      "old-town": {
+        name: "Centrul Vechi",
+        title: "Administrare închirieri în centrul vechi din Benidorm | Domia Stays",
+        desc: "Ai o locuință în centrul vechi din Benidorm? Cum am administra-o, ce caută oaspeții și ce reguli verificăm mai întâi, precum cei 38 m².",
+        h1: "Locuința ta din centrul vechi, ușor de găsit și de folosit",
+        lead: "Străzi înguste, baruri cu tapas și belvederea albă dintre două plaje. Locuințele de aici au personalitate. Noi facem ca sosirea și sejurul să fie simple.",
+        alt: "Balustrada albă a Balcón del Mediterráneo din centrul vechi al Benidormului",
+        guests: [["Personalitate", "Oaspeții vin pentru străduțe, tapas și piața bisericii, nu pentru un complex turistic."], ["Două plaje", "Levante și Poniente sunt la o plimbare scurtă."], ["Cupluri și escapade", "Locuințele mici merg bine aici când fotografiile le arată așa cum sunt."]],
+        run: [["O sosire ușor de urmat", "Multe străzi sunt înguste sau închise mașinilor. Trimitem o hartă cu locul de oprire, cea mai apropiată parcare și fotografii cu ușa."], ["Scări și valize", "Dacă nu există lift, anunțul o spune și precizează etajul."], ["Draperii și ferestre mai bune", "Pe o stradă animată, mici îmbunătățiri ajută la somn. Le propunem înainte de primul sejur."]],
+        legal: [["Întâi, suprafața", "Benidorm cere cel puțin 38 m² sau un loc de parcare al locuinței. La multe apartamente mici din centrul vechi, acesta e primul lucru de verificat."], ["Acordul clădirii", "Asociația de proprietari trebuie să accepte utilizarea turistică."], ["Licența de ocupare", "Trebuie să fie valabilă și să corespundă locuinței de azi. O renovare neaprobată poate opri procesul."], ["Numărul din Registrul de Turism", "După înregistrare, numărul apare în fiecare anunț. Nu publicăm locuințe fără număr."]],
+        faq: [["Apartamentul meu are sub 38 m². Poate fi închiriat turistic?", "Doar dacă are un loc de parcare asociat, conform interpretării planului urbanistic din octombrie 2025. Dacă nu, ar putea fi posibilă o închiriere sezonieră de câteva luni și o discutăm împreună."], ["Nu există parcare. Este o problemă pentru oaspeți?", "De obicei nu, dacă știu din timp. Trimitem cele mai apropiate parcări și un loc de oprire înainte de sosire."]]
+      },
+      "cala-de-finestrat": {
+        name: "Cala de Finestrat",
+        title: "Administrare închirieri de vacanță în Cala de Finestrat | Domia Stays",
+        desc: "Ai o locuință în Cala de Finestrat? Înregistrările turistice noi sunt suspendate. Ce înseamnă pentru tine și cum am administra locuința.",
+        h1: "Locuința ta din La Cala, administrată după reguli",
+        lead: "La Cala este o plajă mică și adăpostită, chiar la vest de Benidorm, îndrăgită de familii. Regulile sunt mai stricte decât în Benidorm, așa că începem cu actele.",
+        alt: "Golful adăpostit La Cala de Finestrat, cu Benidorm în spate",
+        guests: [["O plajă mică și adăpostită", "Un golf cu nisip, cu propria faleză cu cafenele și restaurante."], ["Piscină și spațiu", "Multe clădiri au piscină comună, lucru căutat de familii."], ["Benidorm alături", "Destul de aproape pentru o seară în oraș, destul de departe pentru un somn bun."]],
+        run: [["Regulile piscinei, în ghid", "Programul și regulile complexului tău sunt în ghidul oaspetelui, în limba lui."], ["Gândit pentru familii", "Un pătuț, jucării de plajă și o mașină de spălat aduc recenzii bune aici."], ["Totaluri complete", "Oaspeții văd costul curățeniei în total înainte să rezerve."]],
+        legal: [["Înregistrările noi sunt suspendate", "În martie 2025, primăria din Finestrat a oprit emiterea raportului necesar pentru locuințe turistice noi, cât timp își scrie propriile reguli. Nu am găsit niciun anunț că suspendarea s-a încheiat."], ["Este deja înregistrată?", "Verificăm dacă înregistrarea este valabilă și pe numele tău, apoi putem începe."], ["Verifică în ce localitate ești", "Unele clădiri din jurul La Cala aparțin de Villajoyosa, care a suspendat în octombrie 2026 licențele noi pentru locuințe turistice într-o parte a localității."], ["Încă neînregistrată?", "O închiriere sezonieră de câteva luni, de exemplu pentru muncă sau studii, are alte reguli. Putem vedea dacă i se potrivește locuinței tale."]],
+        faq: [["Pot obține o licență turistică nouă în La Cala?", "Din ce știm, nu în acest moment. Finestrat a suspendat raportul primăriei în martie 2025, iar Villajoyosa a suspendat licențele noi într-o parte a localității în octombrie 2026. Trimite-ne adresa și verificăm situația actuală."], ["Cumpăr o locuință care are deja licență. O pot păstra?", "Nu te baza pe asta. Cere unui avocat să confirme înainte să semnezi, fiindcă depinde de înregistrare și de regulile localității din acel moment."]]
+      }
+    },
     calc: {
       title: "Calculator de venituri pentru proprietari | Domia Stays",
       desc: "Cât îți aduce o închiriere de vacanță în Benidorm pe Airbnb, Booking.com, VRBO sau direct, după TVA de 10%, platforme și comisionul nostru.",

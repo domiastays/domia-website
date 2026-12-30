@@ -196,6 +196,7 @@
       el.value = v;
       if (el.value !== v) el.value = '';
     });
+    var pins = $$('[data-pin]');
     var applyFilters = function (updateUrl) {
       var area = filters.elements.area.value, guests = +filters.elements.guests.value || 0,
           beds = +filters.elements.beds.value || 0, sort = filters.elements.sort.value, shown = 0;
@@ -210,6 +211,7 @@
         return a.dataset.order - b.dataset.order;
       }).forEach(function (c) { cardList.appendChild(c); });
       countEl.textContent = shown === 1 ? countEl.dataset.one : countEl.dataset.many.replace('{n}', shown);
+      pins.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pin === area)); });
       if (emptyBox) emptyBox.hidden = shown > 0;
       cardList.hidden = shown === 0;
       if (updateUrl) {
@@ -220,6 +222,12 @@
       }
     };
     filters.addEventListener('change', function () { applyFilters(true); });
+    pins.forEach(function (b) {
+      b.addEventListener('click', function () {
+        filters.elements.area.value = b.getAttribute('aria-pressed') === 'true' ? '' : b.dataset.pin;
+        applyFilters(true);
+      });
+    });
     filters.addEventListener('submit', function (e) { e.preventDefault(); });
     var clearBtn = $('[data-clear]');
     if (clearBtn) clearBtn.addEventListener('click', function () { filters.reset(); applyFilters(true); });

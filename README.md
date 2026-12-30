@@ -28,6 +28,12 @@ It is a plain static site. No server, no database, no monthly platform. GitHub P
 
 Nothing goes online until you publish, so you can experiment freely.
 
+### Bringing a home in from its onboarding form
+
+The **Homes** tab lists the onboarding forms (`tracker/form.html`). **Add to the website** fills in the home from the form: name, area, price, rooms, guests, licence, what's inside, photos and a plain first description in three languages. Check it, save, publish. When the form changes later, the home shows *The form has new answers* and **Review the changes** lists them. Text you wrote yourself is never overwritten.
+
+The manager uses the private tracker link, remembered in the browser. Only the answers named in `admin/from-form.js` can reach the website; owner details, addresses and codes are not among them.
+
 - **Hide** takes a home off the site but keeps its details and photos.
 - **Delete** removes the home and its photos for good.
 - The order of the list is the order on the site. The first six "show on the home page" homes appear on the home page.
@@ -77,6 +83,7 @@ These are separate pages, not part of the generated site. None is in the menu or
 - `guest/` and `team/`: the guest app and its team page (`guest/build/README.md`)
 - `tracker/`: the property tracker and onboarding form (needs the private team link)
 - `10-night-rule/`, `damage-deposits/`, `law-brief/`: guides, hidden from Google
+- `interview/`: questions and answers for influencers and press (EN/RO/ES, `#ro` or `#es` opens a language), hidden from Google
 - `launch-map/`: the launch map, encrypted; it opens only with the full private link
 
 The old addresses under `domiastays.github.io` (repository `domiastays.github.io`) send visitors here. Change these pages here, not there.
@@ -90,6 +97,7 @@ content/properties.json             every home: text, price, photos, licence
 content/site.json                   phone, email, web address, check-in times, company details
 content/reviews.json                guest reviews
 admin/index.html                    the property manager
+admin/from-form.js                  which onboarding form answers go to the website
 build/                              the page generator (lib, copy, templates, generate, cli)
 css/site.css, js/site.js            design and behaviour
 assets/properties/<home>/           photos of each home (large and -sm web sizes)

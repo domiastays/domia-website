@@ -33,6 +33,7 @@
     var reviews = ((data.reviews && data.reviews.reviews) || data.reviews || []).filter(function (r) { return r && r.author && L.tx(r.text, 'en'); });
     var areas = [];
     homes.forEach(function (h) { if (h.area && areas.indexOf(h.area) < 0) areas.push(h.area); });
+    areas.filter(function (a) { return !T.MAP[a]; }).forEach(function (a) { notes.push('The area "' + a + '" has no place on the map yet, so its homes show only in the list.'); });
     if (!site.url) notes.push('The website address is not set (Settings). Search engines and WhatsApp link previews work better once it is.');
 
     var files = {};
@@ -52,7 +53,7 @@
       pageKeys.forEach(function (key) {
         var alt = {};
         L.LANGS.forEach(function (l) { alt[l] = L.pageFile(key, l); });
-        var section = key === 'owner-calculator' ? 'owners' : key;
+        var section = key.indexOf('owner') === 0 ? 'owners' : key;
         files[L.pageFile(key, lang)] = T.pages[key](ctxFor(lang, key, L.pageFile(key, lang), alt, section));
       });
       homes.forEach(function (h) {

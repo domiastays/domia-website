@@ -1,0 +1,19 @@
+
+/* ---------- start: the example stay for partners. Made-up home, nothing is loaded or saved online ---------- */
+const X=(en,es,ro)=>({en,es,ro});
+S.homes={h:{name:"Casa Brisa",address:"Example Street 1, 2nd floor, door B, 03501 Benidorm",town:"Benidorm",lat:38.5365,lng:-.136,in:"15:00",out:"10:00",licence:"VT-000000-A",sleeps:4,bedrooms:2,bathrooms:1,size:85,extras:{},picks:[],photo:"",regUrl:"",reviewUrl:"",
+arrive:[X("Go to Example Street 1, the white building on the corner.","Ve a Example Street 1, el edificio blanco de la esquina.","Mergi la Example Street 1, clădirea albă din colț."),X("Open the street door with the code above and take the lift to the 2nd floor.","Abre el portal con el código de arriba y sube en ascensor a la 2.ª planta.","Deschide ușa blocului cu codul de mai sus și urcă cu liftul la etajul 2."),X("Your door is B. Type the door code and turn the handle.","Tu puerta es la B. Marca el código y gira la manilla.","Ușa ta este B. Tastează codul și apasă clanța.")],
+near:[{m:120,t:X("Supermarket","Supermercado","Supermarket")},{m:200,t:X("Pharmacy","Farmacia","Farmacie")},{m:350,t:X("Beach","Playa","Plajă")}],
+manual:[["home",X("Air conditioning","Aire acondicionado","Aer condiționat"),X("Use the remote by the sofa. Keep the windows closed while it is on.","Usa el mando junto al sofá. Mantén las ventanas cerradas mientras funciona.","Folosește telecomanda de lângă canapea. Ține ferestrele închise cât timp merge.")],["hob",X("Hob","Vitrocerámica","Plită"),X("Hold the power button for two seconds, choose the ring, then the heat.","Mantén pulsado el botón dos segundos, elige el fuego y luego la potencia.","Ține apăsat butonul două secunde, alege ochiul, apoi puterea.")],["tv",X("Smart TV","Smart TV","Smart TV"),X("Sign in with your own streaming account, and sign out before you leave.","Entra con tu propia cuenta de streaming y ciérrala antes de irte.","Conectează-te cu propriul cont de streaming și deconectează-te înainte să pleci.")],["bin",X("Rubbish","Basura","Gunoi"),X("The containers are on the corner, 50 m from the door.","Los contenedores están en la esquina, a 50 m del portal.","Containerele sunt în colț, la 50 m de intrare.")]].map(m=>({i:m[0],t:m[1],d:m[2],v:""})),
+parking:X("Free street parking nearby. In summer, arrive before 11:00 to find a space.","Aparcamiento gratuito en la calle. En verano, llega antes de las 11:00 para encontrar sitio.","Parcare gratuită pe stradă. Vara, vino înainte de 11:00 ca să găsești loc."),
+rules:[X("Quiet from 22:00 to 08:00. Neighbours live here all year.","Silencio de 22:00 a 08:00. Aquí viven vecinos todo el año.","Liniște între 22:00 și 08:00. Aici locuiesc vecini tot anul."),X("No smoking inside the home.","No se puede fumar dentro de la casa.","Fumatul în casă este interzis."),X("No parties or events.","Sin fiestas ni eventos.","Fără petreceri sau evenimente.")]}};
+S.access={h:{code:"2580",street:"1234",wifi:"CasaBrisa-Example",pass:"example-1234"}};
+/* booked through a platform, so the guest fees stay out until their wording is approved */
+const go=p=>{const n=today(),o={before:5,arrive:0,during:-2,leave:-5,after:-7}[p];S.stays=[{id:"s",home:"h",guest:"Ana",ch:"booking",from:plus(n,o),to:plus(n,o+5)}];S.stay="s";S.stage=p;S.rvOk=false;S.rv={n:0,txt:"",show:false}};
+const BAR=["Example stay","Estancia de ejemplo","Sejur exemplu"],PH5=["before","arrive","during","leave","after"];
+function draw(){document.documentElement.lang=S.lang;$("#demoT").textContent=BAR[li()];const s=$("#stage");s.setAttribute("aria-label",BAR[li()]);s.innerHTML=PH5.map(p=>`<option value="${p}" ${S.stage===p?"selected":""}>${t("p_"+p)}</option>`).join("");paint(guest(home()),S.tab)}
+$("#stage").addEventListener("change",e=>{go(e.target.value);S.tab="stay";S.play="in";draw();$("#scr").scrollTop=0});
+go(PH5.includes(location.hash.slice(1))?location.hash.slice(1):"arrive");draw();
+}
+</script>
+</body></html>

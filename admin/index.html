@@ -157,16 +157,17 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
 <script src="../build/copy.js"></script>
 <script src="../build/templates.js"></script>
 <script src="../build/generate.js"></script>
+<script src="from-form.js"></script>
 <script>
 (function () {
   'use strict';
-  var L = window.DomiaLib, Build = window.DomiaBuild;
+  var L = window.DomiaLib, Build = window.DomiaBuild, Form = window.DomiaForm;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var e = L.esc;
   var view = $('#view');
 
-  var state = { root: null, site: null, homes: [], reviews: [], texts: { en: {}, es: {}, ro: {} }, textsFile: false, textGroup: 'home', textFind: '', dirty: false, tab: 'homes', editing: null, draft: null, removedIds: [], urls: {}, errors: {} };
+  var state = { root: null, site: null, homes: [], reviews: [], texts: { en: {}, es: {}, ro: {} }, textsFile: false, textGroup: 'home', textFind: '', dirty: false, tab: 'homes', editing: null, draft: null, removedIds: [], urls: {}, errors: {}, forms: null, formsMsg: '', fromForm: null };
 
   /* ---------------- small helpers ---------------- */
   function toast(msg, bad) {
@@ -253,6 +254,81 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     state.dirty = false; state.removedIds = []; state.urls = {}; state.editing = null; state.draft = null; state.tab = 'homes';
     try { await idb('readwrite', function (s) { return s.put(handle, 'dir'); }); } catch (x) { /* remembering the folder is a convenience */ }
     render();
+    loadForms();
+  }
+
+  /* ---------------- onboarding forms (tracker/form.html), read from the team's Google Sheet ----------------
+     Uses the same saved key as the tracker, so a browser that opened the team link is already connected.
+     The answers stay in memory; admin/from-form.js decides which of them may reach the public website. */
+  var FORM_KEY = 'domia-key', FORM_SCRIPT = 'domia-script';
+  function formLogin() {
+    try { var k = JSON.parse(localStorage.getItem(FORM_KEY) || '""'), s = localStorage.getItem(FORM_SCRIPT); return k && s ? { k: k, s: s } : null; } catch (x) { return null; }
+  }
+  function saveFormLogin(link) {
+    var q; try { q = new URL(link.trim()).searchParams; } catch (x) { return false; }
+    var k = q.get('k'), s = q.get('s');
+    if (!k || !/^[\w-]{20,}$/.test(s || '')) return false;
+    localStorage.setItem(FORM_KEY, JSON.stringify(k)); localStorage.setItem(FORM_SCRIPT, s); return true;
+  }
+  async function loadForms() {
+    var login = formLogin(); if (!login) return;
+    state.formsMsg = 'Reading the onboarding forms…'; showForms();
+    try {
+      var r = await fetch('https://script.google.com/macros/s/' + login.s + '/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ k: login.k, op: 'list', c: 'forms' }) });
+      var j = await r.json();
+      if (j.error) throw new Error(j.error);
+      state.forms = j.docs; state.formsMsg = '';
+    } catch (x) {
+      state.forms = null;
+      state.formsMsg = x.message === 'wrong key' ? 'wrong key' : 'The onboarding forms could not be read. Check the internet connection and try again.';
+    }
+    showForms();
+  }
+  function showForms() { var box = $('#forms'); if (box) box.innerHTML = formsHtml(); }
+  function formsHtml() {
+    var h = '<div class="row between"><h2>Onboarding forms</h2>' + (formLogin() ? '<button class="btn btn--line btn--sm" type="button" data-act="forms-load">Check again</button>' : '') + '</div>';
+    if (!formLogin() || state.formsMsg === 'wrong key') {
+      return h + '<p class="muted">Bring a home in from its onboarding form instead of typing it again. Paste your private tracker link once (the long one with <code>?k=</code> in it).</p><form class="row" id="forms-login"><input type="password" id="forms-link" autocomplete="off" placeholder="https://…/tracker/?k=…&amp;s=…" style="flex:1;min-width:220px;min-height:44px" aria-label="Private tracker link"><button class="btn" type="submit">Connect</button></form>' + (state.formsMsg ? '<p class="err">The saved link no longer works. Paste the current one.</p>' : '');
+    }
+    if (state.formsMsg) return h + '<p class="muted">' + e(state.formsMsg) + '</p>';
+    var rows = (state.forms || []).map(function (f) {
+      var at = -1; state.homes.forEach(function (x, i) { if (x.form && x.form.id === f.id) at = i; });
+      return { id: f.id, name: f.data.name || 'New property', pct: f.data.pct || 0, at: at, changed: at >= 0 && Form.differs(state.homes[at], f.data) };
+    });
+    var todo = rows.filter(function (r) { return r.at < 0; }).sort(function (a, b) { return b.pct - a.pct; }), linked = rows.filter(function (r) { return r.at >= 0; });
+    function li(r, badge, label) { return '<li class="row between"><span><b>' + e(r.name) + '</b> <span class="small muted">form ' + r.pct + '% filled in</span>' + badge + '</span>' + (label ? '<button class="btn btn--sm" type="button" data-act="form-use" data-id="' + e(r.id) + '" data-i="' + r.at + '">' + label + '</button>' : '') + '</li>'; }
+    if (linked.length) h += '<ul class="stack">' + linked.map(function (r) { return li(r, r.changed ? ' <span class="badge badge--warn">The form has new answers</span>' : ' <span class="badge">Same as the website</span>', r.changed ? 'Review the changes' : ''); }).join('') + '</ul>';
+    h += '<details' + (linked.length ? '' : ' open') + '><summary><b>' + todo.length + '</b> not on the website yet</summary><ul class="stack" style="margin-top:12px">' + todo.map(function (r) { return li(r, '', 'Add to the website'); }).join('') + '</ul></details>';
+    return h;
+  }
+  async function useForm(id, i) {
+    var f = state.forms.filter(function (x) { return x.id === id; })[0]; if (!f) return;
+    startEdit(i);
+    var d = state.draft, r = Form.apply(d, id, f.data);
+    if (i < 0 && !d.licence) d.status = 'hidden'; // a home without its licence number does not go public by itself
+    state.fromForm = { name: f.data.name, isNew: i < 0, changes: r.changes, hints: r.hints, photos: r.photos.length, failed: 0, loading: r.photos.length > 0 };
+    markDirty(); render();
+    for (var n = 0; n < r.photos.length; n++) {
+      var ph = null;
+      try {
+        var res = await fetch('https://lh3.googleusercontent.com/d/' + encodeURIComponent(r.photos[n]) + '=w2000'), blob = await res.blob();
+        if (!res.ok || !/^image\//.test(blob.type)) throw new Error('not a photo');
+        ph = await processPhoto(blob);
+      } catch (x) { /* counted below */ }
+      if (state.draft !== d) return; // closed or saved meanwhile
+      if (ph) { d.photos.push(ph); renderPhotos(); } else state.fromForm.failed++;
+    }
+    state.fromForm.loading = false; showFromForm();
+  }
+  function showFromForm() { var box = $('#from-form'); if (box) box.innerHTML = fromFormHtml(); }
+  var FACT_NAMES = { name: 'Name', area: 'Area', town: 'Town', type: 'Type', priceFrom: 'Price from', bedrooms: 'Bedrooms', bathrooms: 'Bathrooms', guests: 'Guests', size: 'Size', licence: 'Licence', amenity: 'What\'s inside' };
+  function fromFormHtml() {
+    var f = state.fromForm, h = '<h2>From the onboarding form: ' + e(f.name || '') + '</h2>';
+    if (f.isNew) h += '<p>Everything the form knows is filled in below. Check it, then <b>Save this home</b>. Owner details, the address and codes stay in the form.</p>';
+    else h += '<p>These answers changed. Nothing is saved until you click <b>Save this home</b>.</p><ul class="small">' + f.changes.map(function (c) { return '<li><b>' + FACT_NAMES[c[0]] + '</b>: ' + (c[1] ? '<s>' + e(c[1]) + '</s> ' : '') + (c[2] ? e(c[2]) : 'removed') + '</li>'; }).join('') + '</ul>';
+    if (f.photos) h += '<p class="small">' + (f.loading ? 'Bringing in ' + f.photos + ' photos. Wait before saving…' : (f.photos - f.failed) + ' of ' + f.photos + ' photos brought in.' + (f.failed ? ' The others are videos or could not be read: add them by hand below.' : '') + ' Remove any that show damage, meters or papers.') + '</p>';
+    if (f.hints.length) h += '<p class="small"><b>For a nicer description</b> (the text below is a plain first version)</p><ul class="small">' + f.hints.map(function (x) { return '<li>' + e(x[0]) + ': ' + e(x[1]) + '</li>'; }).join('') + '</ul>';
+    return h;
   }
 
   /* ---------------- photos ---------------- */
@@ -551,7 +627,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     var h = '<div class="row between"><div><h1>Homes</h1><p class="muted">' + state.homes.filter(function (x) { return x.status === 'published'; }).length + ' on the website, ' + state.homes.filter(function (x) { return x.status !== 'published'; }).length + ' hidden. The order here is the order on the site.</p></div><button class="btn btn--gold" type="button" data-act="new">Add a home</button></div>';
     if (state.lastNotes && state.lastNotes.length) h += '<details class="note" style="margin-top:16px"><summary><b>' + state.lastNotes.length + ' things worth completing</b> (the site works without them)</summary><ul class="small" style="margin-top:8px;list-style:disc;padding-left:20px">' + state.lastNotes.map(function (n) { return '<li>' + e(n) + '</li>'; }).join('') + '</ul></details>';
     if (!state.homes.length) h += '<div class="card" style="margin-top:20px"><h2>No homes yet</h2><p class="muted">Add your first home. It appears on the website after you save and publish.</p></div>';
-    h += '<ul class="homes">';
+    h += '<section class="card stack" id="forms" style="margin-top:20px">' + formsHtml() + '</section><ul class="homes">';
     state.homes.forEach(function (x, i) {
       var prob = homeProblems(x);
       h += '<li class="home"><img class="home__img" alt="" data-thumb="' + i + '"><div><p class="home__name">' + e(x.name || 'Untitled home') + '</p><p class="muted small">' + e([x.area, x.town].filter(Boolean).join(', ') || 'No area yet') + (x.priceFrom ? ' · from ' + L.money(x.priceFrom) + ' / night' : '') + ' · ' + x.photos.length + (x.photos.length === 1 ? ' photo' : ' photos') + '</p><p style="margin-top:6px"><span class="badge' + (x.status === 'published' ? '' : ' badge--off') + '">' + (x.status === 'published' ? 'On the website' : 'Hidden') + '</span>' + prob.map(function (w) { return ' <span class="badge badge--warn">' + e(w) + '</span>'; }).join('') + '</p></div>';
@@ -581,6 +657,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     var areas = []; state.homes.forEach(function (x) { if (x.area && areas.indexOf(x.area) < 0) areas.push(x.area); });
     var extras = { en: (d.amenitiesExtra || []).map(function (x) { return x.en || ''; }).join('\n'), es: (d.amenitiesExtra || []).map(function (x) { return x.es || ''; }).join('\n'), ro: (d.amenitiesExtra || []).map(function (x) { return x.ro || ''; }).join('\n') };
     var h = '<form id="editor" class="stack" novalidate><div class="row between"><div><p><button class="btn btn--line btn--sm" type="button" data-act="back">← All homes</button></p><h1 style="margin-top:12px">' + (isNew ? 'Add a home' : e(d.name || 'Edit home')) + '</h1></div></div>';
+    if (state.fromForm) h += '<div class="note stack" id="from-form">' + fromFormHtml() + '</div>';
     if (Object.keys(state.errors).length) h += '<p class="note note--bad">Some fields need attention before this home can be saved. They are marked in red below.</p>';
 
     h += '<fieldset class="card stack"><legend>The basics</legend><div class="g2">' + field('Name of the home', 'name', { ph: 'e.g. Mirador del Levante' });
@@ -681,7 +758,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     ['home', 'Home page', ['home']],
     ['homes', 'Homes list', ['homes']],
     ['homePage', 'Each home’s page', ['homePage', 'facts', 'price']],
-    ['owners', 'For owners', ['owners']],
+    ['owners', 'For owners', ['owners', 'ownerAreas']],
     ['app', 'Guest and owner app', ['app']],
     ['calc', 'Earnings calculator', ['calc']],
     ['benidorm', 'Benidorm', ['benidorm']],
@@ -796,7 +873,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     else h += '<p>One-time setup so the <b>Publish</b> button can send your changes to GitHub:</p><ol><li><a class="btn btn--line btn--sm" href="' + TOKEN_URL + '" target="_blank" rel="noopener">Make a publishing key on GitHub</a> (sign in as domiastays if asked).</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>domia-website</b>. Everything else is already filled in.</li><li>Click <b>Generate token</b> and copy the key that starts with <code>github_pat_</code>.</li><li>Paste it here and click <b>Save the key</b>.</li></ol><form class="row" id="token-form"><input id="token-in" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px" aria-label="Publishing key"><button class="btn btn--gold" type="submit">Save the key</button></form><p class="small muted">The key only stays in this browser on this computer, and only works for the website. It lasts a year; the manager tells you when to make a new one.</p>';
     h += '<p class="small muted">GitHub Desktop still works too: Commit to main, then Push origin.</p></div>';
     h += '<h2>Add a home</h2><ol><li>Homes, then <b>Add a home</b>.</li><li>Fill in the name, area, price and how many guests it sleeps.</li><li>Drop in the photos and put the best one first.</li><li>Write the summary and description. Add the licence number.</li><li><b>Save this home</b>, then publish.</li></ol>';
-    h += '<h2>Change a price, a photo or a description</h2><p>Homes, then <b>Edit</b> on the home, change it, <b>Save this home</b>, publish.</p>';
+    h += '<h2>Add a home from its onboarding form</h2><ol><li>Fill in the form on your phone. The section <b>For the website</b> asks for the public name, area and price.</li><li>Here, in <b>Homes</b>, find it under <b>Onboarding forms</b> and click <b>Add to the website</b>.</li><li>Check the text and photos, <b>Save this home</b>, then publish.</li></ol><p>When an answer changes later, the home shows <b>The form has new answers</b>. Owner details, addresses and codes never leave the form.</p><h2>Change a price, a photo or a description</h2><p>Homes, then <b>Edit</b> on the home, change it, <b>Save this home</b>, publish.</p>';
     h += '<h2>Take a home off the website</h2><ul><li><b>Hide</b> keeps everything but removes the home from the site. Use it for homes that are paused.</li><li><b>Delete</b> removes the home and its photos for good.</li></ul>';
     h += '<h2>Good photos</h2><ul><li>Landscape and portrait both work. The site crops the previews and shows the whole photo when a guest opens it.</li><li>Use the originals from the camera or photographer. The manager makes the web sizes.</li><li>iPhone photos in HEIC format need exporting as JPG first (in Photos: File, Export, JPEG).</li></ul>';
     h += '<h2>If something looks wrong</h2><ul><li>Nothing is online until you publish, so you can always discard changes in GitHub Desktop.</li><li>Every published version is kept on GitHub. An older version can be restored.</li><li>Changed some wording and want the original back? In <b>Texts</b>, click <b>Back to the original text</b> on that sentence.</li></ul></div>';
@@ -808,7 +885,7 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
     return { id: '', status: 'published', featured: true, name: '', type: 'apartment', area: '', town: (state.site && state.site.locality) || 'Benidorm', priceFrom: 0, bedrooms: 0, bathrooms: 0, guests: 0, size: 0, minNights: 0, tag: { en: '', es: '', ro: '' }, summary: { en: '', es: '', ro: '' }, description: { en: '', es: '', ro: '' }, amenities: [], amenitiesExtra: [], photos: [], licence: '', bookingUrl: '', airbnbUrl: '', bookingComUrl: '' };
   }
   function startEdit(i) {
-    state.editing = i; state.errors = {};
+    state.editing = i; state.errors = {}; state.fromForm = null;
     if (i === -1) state.draft = blankHome();
     else { state.draft = clone(state.homes[i]); state.draft.photos = state.homes[i].photos.map(function (p) { var c = clone(p); ['_blob', '_blobSm', '_url'].forEach(function (k) { if (p[k]) c[k] = p[k]; }); return c; }); }
     render(); window.scrollTo(0, 0);
@@ -831,10 +908,12 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       }
       else if (act === 'new') startEdit(-1);
       else if (act === 'edit') startEdit(i);
+      else if (act === 'forms-load') await loadForms();
+      else if (act === 'form-use') await useForm(b.dataset.id, i);
       else if (act === 'back') { state.draft = null; state.editing = null; state.errors = {}; render(); }
       else if (act === 'toggle') { state.homes[i].status = state.homes[i].status === 'published' ? 'hidden' : 'published'; markDirty(); render(); }
       else if (act === 'up' || act === 'down') { var j = act === 'up' ? i - 1 : i + 1; var t = state.homes[i]; state.homes[i] = state.homes[j]; state.homes[j] = t; markDirty(); render(); }
-      else if (act === 'dup') { var c = clone(state.homes[i]); c.id = ''; c.name = 'Copy of ' + c.name; c.photos = []; c.status = 'hidden'; c.licence = ''; state.draft = c; state.editing = -1; state.errors = {}; render(); window.scrollTo(0, 0); }
+      else if (act === 'dup') { var c = clone(state.homes[i]); c.id = ''; c.name = 'Copy of ' + c.name; c.photos = []; c.status = 'hidden'; c.licence = ''; delete c.form; state.fromForm = null; state.draft = c; state.editing = -1; state.errors = {}; render(); window.scrollTo(0, 0); }
       else if (act === 'del') {
         var hm = state.homes[i];
         if (await confirmBox('Delete "' + hm.name + '"?', 'Its page and its photos are removed from the website folder when you save. To take it off the site but keep everything, use Hide instead.', 'Delete this home')) { state.removedIds.push(hm.id); state.homes.splice(i, 1); markDirty(); render(); }
@@ -883,8 +962,14 @@ code{padding:1px 6px;border-radius:6px;background:rgba(15,39,64,.08);font-size:.
       await setToken(tk); render(); toast('Publishing key saved. Click Publish whenever you are ready.');
       return;
     }
+    if (ev.target.id === 'forms-login') {
+      ev.preventDefault();
+      if (!saveFormLogin($('#forms-link').value)) { toast('That is not the private tracker link. The right one has ?k= and &s= in it.', true); return; }
+      await loadForms(); return;
+    }
     if (ev.target.id !== 'editor') return;
     ev.preventDefault();
+    if (state.fromForm && state.fromForm.loading) { toast('The photos are still coming in. Try again in a moment.', true); return; }
     state.errors = validateDraft();
     if (Object.keys(state.errors).length) { renderEditor(); var first = $('.err'); if (first) first.scrollIntoView({ block: 'center' }); return; }
     commitDraft();

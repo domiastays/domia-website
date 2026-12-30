@@ -739,6 +739,29 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:3px solid var(
   @keyframes rm-ring{from{--ring:0deg}to{--ring:360deg}}
   @keyframes rm-shine{0%,12%{background-position:100% 0}88%,100%{background-position:0 0}}
 }
+.homesmap{display:grid;gap:16px;margin-bottom:clamp(28px,3.4vw,44px)}
+.homesmap__txt p{margin-top:6px;max-width:44em}
+.map{position:relative;aspect-ratio:1;overflow:hidden;border-radius:18px;background:var(--navy)}
+.map__art{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.map__art path{vector-effect:non-scaling-stroke}
+.map__land{fill:#EDE4D3}
+.map__hill{fill:#DFCFAF}
+.map__sand{stroke:var(--gold);stroke-width:5}
+.map__isle{fill:#EDE4D3}
+.map__wave{stroke:var(--gold-light);stroke-width:1.5;opacity:.5}
+.map__isl{position:absolute;left:70%;top:91%;transform:translateY(-50%);font-size:.8125rem;color:var(--gold-light);max-width:24%;line-height:1.15}
+.pin{position:absolute;display:grid;place-items:center;width:max-content;min-width:44px;height:44px;padding:0;border:0;background:none;transform:translate(-50%,-50%);color:var(--navy);text-decoration:none}
+.pin__pill{display:grid;place-items:center;min-width:34px;height:32px;padding:0 11px;border:2px solid var(--white);border-radius:16px;background:var(--navy);color:var(--white);font-size:.9375rem;font-weight:600;line-height:1;transition:background-color .2s ease,color .2s ease}
+.pin__pill .ic{width:17px;height:17px}
+.pin__name{position:absolute;left:50%;transform:translateX(-50%);font-size:.875rem;font-weight:600;line-height:1.1;width:max-content;max-width:5rem;text-align:center;text-wrap:balance;pointer-events:none}
+.pin--up .pin__name{bottom:calc(100% - 1px)}
+.pin--down .pin__name{top:calc(100% + 1px);color:var(--white)}
+.pin[aria-pressed=true],.pin[aria-current]{z-index:1}
+.pin[aria-pressed=true] .pin__pill,.pin[aria-current] .pin__pill,.pin:hover .pin__pill{background:var(--gold-light);color:var(--navy)}
+@media (min-width:640px){.map{aspect-ratio:16/8}.homesmap .map{aspect-ratio:16/6.4}.pin__name{max-width:none;font-size:1rem}}
+@media (max-width:359px){.pin__name{max-width:4rem;font-size:.75rem}.pin__pill{padding:0 7px;font-size:.8125rem}}
+.p-oarea .crumbs{margin-bottom:clamp(20px,3vw,36px)}
+@media (min-width:900px){.p-oarea .story__media{justify-self:end}}
 @media print{.hdr,.ftr,.bar,.fab,.filters,.btns{display:none!important}body{background:#fff}}
 
 /* WhatsApp button fades in after scrolling (only when scripts run) */
