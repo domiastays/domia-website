@@ -18,6 +18,13 @@
     return /^https?:\/\/[^\s]+$/i.test(s) ? s : '';
   }
 
+  // The home's "Book online" link. A Lodgify checkout link is put in the guest's language, and js/site.js adds the chosen dates to it.
+  function bookingLink(home, lang) {
+    var m = /^https:\/\/checkout\.lodgify\.com\/[a-z]{2}\/([\w-]+)\/(\d+)(?:[/?#]|$)/i.exec(String(home.bookingUrl || '').trim());
+    if (m) return { url: 'https://checkout.lodgify.com/' + lang + '/' + m[1] + '/' + m[2] + '/reservation?currency=EUR', dates: true };
+    return { url: webUrl(home.bookingUrl), dates: false };
+  }
+
   // Text in a given language, falling back to English, then to any language that has it.
   function tx(v, lang) {
     if (v == null) return '';
@@ -234,7 +241,7 @@
     pageFile: pageFile, homeFile: homeFile, photoSmall: photoSmall, photoPath: photoPath,
     waLink: waLink, telLink: telLink, mapsLink: mapsLink, abs: abs, icon: icon,
     AMENITIES: AMENITIES, AMENITY_BY_KEY: AMENITY_BY_KEY, HOME_TYPES: HOME_TYPES,
-    amenityList: amenityList, cleanHome: cleanHome, webUrl: webUrl, checkHome: checkHome
+    amenityList: amenityList, cleanHome: cleanHome, webUrl: webUrl, bookingLink: bookingLink, checkHome: checkHome
   };
   g.DomiaLib = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

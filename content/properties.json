@@ -2,6 +2,389 @@
   "version": 1,
   "properties": [
     {
+      "id": "cala-esmeralda",
+      "status": "hidden",
+      "featured": true,
+      "name": "Cala Esmeralda",
+      "type": "apartment",
+      "area": "Cala de Finestrat",
+      "town": "La Vila Joiosa",
+      "priceFrom": 80,
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "guests": 6,
+      "size": 103,
+      "minNights": 0,
+      "tag": {
+        "en": "Shared pool",
+        "es": "Piscina comunitaria",
+        "ro": "Piscină comună"
+      },
+      "summary": {
+        "en": "A covered terrace above the pool, 450 metres from the beach.",
+        "es": "Una terraza cubierta sobre la piscina, a 450 metros de la playa.",
+        "ro": "O terasă acoperită deasupra piscinei, la 450 de metri de plajă."
+      },
+      "description": {
+        "en": "A bright 103 m² apartment on the third floor of the Cala Esmeralda complex. The living and dining area opens onto a covered terrace that looks over the community pool.\n\nIt sleeps six in two bedrooms: a double room, and a bunk room with two bunk beds. There are two bathrooms, one with a shower and one with a bathtub, and a full kitchen with oven, hob, microwave and dishwasher.\n\nCleaning costs €150 per stay. It is included in the total you see before you book.",
+        "es": "Un apartamento luminoso de 103 m² en la tercera planta del complejo Cala Esmeralda. El salón comedor se abre a una terraza cubierta con vistas a la piscina comunitaria.\n\nCaben seis personas en dos dormitorios: uno doble y otro con dos literas. Hay dos baños, uno con ducha y otro con bañera, y una cocina completa con horno, placa, microondas y lavavajillas.\n\nLa limpieza cuesta 150 € por estancia. Está incluida en el total que ves antes de reservar.",
+        "ro": "Un apartament luminos de 103 m², la etajul trei al complexului Cala Esmeralda. Livingul cu loc de luat masa se deschide spre o terasă acoperită, cu vedere la piscina complexului.\n\nPot dormi șase persoane în două dormitoare: unul dublu și unul cu două paturi supraetajate. Sunt două băi, una cu duș și una cu cadă, și o bucătărie completă cu cuptor, plită, microunde și mașină de spălat vase.\n\nCurățenia costă 150 € pe sejur. Este inclusă în totalul pe care îl vezi înainte să rezervi."
+      },
+      "amenities": [
+        "terrace",
+        "pool-shared",
+        "ac",
+        "heating",
+        "kitchen",
+        "coffee",
+        "dishwasher",
+        "washer",
+        "tv"
+      ],
+      "amenitiesExtra": [
+        {
+          "en": "Wi-Fi",
+          "es": "Wi-Fi",
+          "ro": "Wi-Fi"
+        }
+      ],
+      "photos": [
+        {
+          "file": "cala-esmeralda-01.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Covered terrace overlooking the community pool",
+            "es": "Terraza cubierta con vistas a la piscina comunitaria",
+            "ro": "Terasă acoperită cu vedere la piscina complexului"
+          }
+        },
+        {
+          "file": "cala-esmeralda-02.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Living room with sofa, Smart TV and terrace doors",
+            "es": "Salón con sofá, Smart TV y salida a la terraza",
+            "ro": "Living cu canapea, Smart TV și ieșire la terasă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-03.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Double bedroom with ceiling fan",
+            "es": "Dormitorio doble con ventilador de techo",
+            "ro": "Dormitor dublu cu ventilator de tavan"
+          }
+        },
+        {
+          "file": "cala-esmeralda-04.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Dining area for six with terrace access",
+            "es": "Comedor para seis con salida a la terraza",
+            "ro": "Loc de luat masa pentru șase, cu ieșire la terasă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-05.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Fully equipped kitchen",
+            "es": "Cocina totalmente equipada",
+            "ro": "Bucătărie complet utilată"
+          }
+        },
+        {
+          "file": "cala-esmeralda-06.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bunk room with two bunk beds",
+            "es": "Habitación con dos literas",
+            "ro": "Cameră cu două paturi supraetajate"
+          }
+        },
+        {
+          "file": "cala-esmeralda-07.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Terrace dining table with the blinds down",
+            "es": "Mesa de la terraza con los toldos bajados",
+            "ro": "Masa de pe terasă, cu storurile coborâte"
+          }
+        },
+        {
+          "file": "cala-esmeralda-08.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Open-plan living and dining area",
+            "es": "Salón comedor de planta abierta",
+            "ro": "Living și loc de luat masa, spațiu deschis"
+          }
+        },
+        {
+          "file": "cala-esmeralda-09.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Dining table and hallway",
+            "es": "Mesa de comedor y pasillo",
+            "ro": "Masa și holul"
+          }
+        },
+        {
+          "file": "cala-esmeralda-10.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Kitchen open to the dining area",
+            "es": "Cocina abierta al comedor",
+            "ro": "Bucătărie deschisă spre locul de luat masa"
+          }
+        },
+        {
+          "file": "cala-esmeralda-11.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Kitchen with sliding glass doors",
+            "es": "Cocina con puertas correderas de cristal",
+            "ro": "Bucătărie cu uși glisante din sticlă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-12.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Double bedroom with terrace access",
+            "es": "Dormitorio doble con salida a la terraza",
+            "ro": "Dormitor dublu cu ieșire la terasă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-13.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bunk beds with fresh linen and towels",
+            "es": "Literas con ropa de cama y toallas limpias",
+            "ro": "Paturi supraetajate cu lenjerie și prosoape curate"
+          }
+        },
+        {
+          "file": "cala-esmeralda-14.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bathroom with walk-in shower",
+            "es": "Baño con ducha",
+            "ro": "Baie cu duș"
+          }
+        },
+        {
+          "file": "cala-esmeralda-15.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Bathroom with bathtub",
+            "es": "Baño con bañera",
+            "ro": "Baie cu cadă"
+          }
+        },
+        {
+          "file": "cala-esmeralda-16.jpg",
+          "w": 1448,
+          "h": 1086,
+          "alt": {
+            "en": "Terrace with sliding doors to the living room",
+            "es": "Terraza con puertas correderas al salón",
+            "ro": "Terasă cu uși glisante spre living"
+          }
+        }
+      ],
+      "licence": "VT-503517-A",
+      "bookingUrl": "https://checkout.lodgify.com/en/valentin-olar/861014/reservation",
+      "airbnbUrl": "https://www.airbnb.com/rooms/1805072994919745240",
+      "bookingComUrl": ""
+    },
+    {
+      "id": "edificio-coruna",
+      "status": "published",
+      "featured": true,
+      "name": "Edificio Coruña",
+      "type": "apartment",
+      "area": "Cala de Finestrat",
+      "town": "La Vila Joiosa",
+      "priceFrom": 79,
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "guests": 2,
+      "size": 52,
+      "minNights": 0,
+      "tag": {
+        "en": "Sea view",
+        "es": "Vistas al mar",
+        "ro": "Vedere la mare"
+      },
+      "summary": {
+        "en": "A glazed ninth-floor terrace with sea views, and a pool downstairs.",
+        "es": "Terraza acristalada en la novena planta, vistas al mar y piscina.",
+        "ro": "Terasă închisă la etajul nouă, cu vedere la mare, și piscină jos."
+      },
+      "description": {
+        "en": "A one-bedroom apartment for two on the ninth floor, with a lift. The glazed terrace has a sofa, a ceiling fan and a dining table for four, and looks out between the buildings to the sea and Benidorm island.\n\nThe bedroom has a 160 x 200 cm bed and blackout blinds. The living room has a sofa and a Smart TV, and opens onto the terrace. The kitchen has an oven, hob, microwave, dishwasher and coffee machine, and the bathroom has a shower. There is air conditioning in the living room and the bedroom.\n\nDownstairs you share the community pools, a paddle court and the garden. One parking space comes with the apartment.\n\nCleaning costs €150 per stay. It is included in the total you see before you book.",
+        "es": "Un apartamento de un dormitorio para dos personas en la novena planta, con ascensor. La terraza acristalada tiene sofá, ventilador de techo y mesa para cuatro, y mira al mar y a la isla de Benidorm entre los edificios.\n\nEl dormitorio tiene una cama de 160 x 200 cm y persianas que oscurecen la habitación. El salón tiene sofá y Smart TV y se abre a la terraza. La cocina tiene horno, placa, microondas, lavavajillas y cafetera, y el baño tiene ducha. Hay aire acondicionado en el salón y en el dormitorio.\n\nAbajo compartes las piscinas comunitarias, una pista de pádel y el jardín. El apartamento incluye una plaza de aparcamiento.\n\nLa limpieza cuesta 150 € por estancia. Está incluida en el total que ves antes de reservar.",
+        "ro": "Un apartament cu un dormitor pentru două persoane, la etajul nouă, cu lift. Terasa închisă cu geam are canapea, ventilator de tavan și masă pentru patru și dă spre mare și insula Benidorm, printre clădiri.\n\nDormitorul are un pat de 160 x 200 cm și jaluzele opace. Livingul are canapea și Smart TV și se deschide spre terasă. Bucătăria are cuptor, plită, microunde, mașină de spălat vase și espressor, iar baia are duș. Este aer condiționat în living și în dormitor.\n\nJos folosești, împreună cu ceilalți rezidenți, piscinele complexului, un teren de padel și grădina. Apartamentul include un loc de parcare.\n\nCurățenia costă 150 € pe sejur. Este inclusă în totalul pe care îl vezi înainte să rezervi."
+      },
+      "amenities": [
+        "sea-view",
+        "terrace",
+        "pool-shared",
+        "garden",
+        "wifi",
+        "ac",
+        "heating",
+        "lift",
+        "parking",
+        "kitchen",
+        "coffee",
+        "dishwasher",
+        "washer",
+        "tv"
+      ],
+      "amenitiesExtra": [
+        {
+          "en": "Paddle court",
+          "es": "Pista de pádel",
+          "ro": "Teren de padel"
+        }
+      ],
+      "photos": [
+        {
+          "file": "edificio-coruna-01.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Sea and Benidorm island seen from the terrace",
+            "es": "El mar y la isla de Benidorm desde la terraza",
+            "ro": "Marea și insula Benidorm văzute de pe terasă"
+          }
+        },
+        {
+          "file": "edificio-coruna-02.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Glazed terrace with sofa and ceiling fan",
+            "es": "Terraza acristalada con sofá y ventilador de techo",
+            "ro": "Terasă închisă cu geam, cu canapea și ventilator de tavan"
+          }
+        },
+        {
+          "file": "edificio-coruna-03.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Terrace dining table for four with a view over the skyline",
+            "es": "Mesa para cuatro en la terraza con vistas a los edificios",
+            "ro": "Masă pentru patru pe terasă, cu vedere spre oraș"
+          }
+        },
+        {
+          "file": "edificio-coruna-04.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Living room with sofa, Smart TV and kitchen bar",
+            "es": "Salón con sofá, Smart TV y barra de cocina",
+            "ro": "Living cu canapea, Smart TV și bar de bucătărie"
+          }
+        },
+        {
+          "file": "edificio-coruna-05.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Kitchen with oven, hob, microwave and coffee machine",
+            "es": "Cocina con horno, placa, microondas y cafetera",
+            "ro": "Bucătărie cu cuptor, plită, microunde și espressor"
+          }
+        },
+        {
+          "file": "edificio-coruna-06.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "View to the sea through the living room doors",
+            "es": "Vistas al mar desde la puerta del salón",
+            "ro": "Vedere la mare prin ușile livingului"
+          }
+        },
+        {
+          "file": "edificio-coruna-07.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Terrace corner with sofa and a glimpse of the sea",
+            "es": "Rincón de la terraza con sofá y el mar al fondo",
+            "ro": "Colț de terasă cu canapea și marea în depărtare"
+          }
+        },
+        {
+          "file": "edificio-coruna-08.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Bathroom with shower and washbasin",
+            "es": "Baño con ducha y lavabo",
+            "ro": "Baie cu duș și lavoar"
+          }
+        },
+        {
+          "file": "edificio-coruna-09.jpg",
+          "w": 1085,
+          "h": 1450,
+          "alt": {
+            "en": "Bathroom with shower, toilet and bidet",
+            "es": "Baño con ducha, inodoro y bidé",
+            "ro": "Baie cu duș, toaletă și bideu"
+          }
+        },
+        {
+          "file": "edificio-coruna-10.jpg",
+          "w": 1086,
+          "h": 768,
+          "alt": {
+            "en": "Community pools, paddle court and garden from above",
+            "es": "Piscinas comunitarias, pista de pádel y jardín desde arriba",
+            "ro": "Piscinele complexului, terenul de padel și grădina, de sus"
+          }
+        },
+        {
+          "file": "edificio-coruna-11.jpg",
+          "w": 1086,
+          "h": 1448,
+          "alt": {
+            "en": "Pools, paddle court and garden between the buildings",
+            "es": "Piscinas, pista de pádel y jardín entre los edificios",
+            "ro": "Piscinele, terenul de padel și grădina dintre clădiri"
+          }
+        }
+      ],
+      "licence": "CV-VUT0523673-A",
+      "bookingUrl": "https://checkout.lodgify.com/en/valentin-olar/820889/reservation",
+      "airbnbUrl": "https://www.airbnb.com/rooms/1850011217684397229",
+      "bookingComUrl": ""
+    },
+    {
       "id": "mirador-del-levante",
       "status": "published",
       "featured": true,

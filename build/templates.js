@@ -7,7 +7,7 @@
   var L = g.DomiaLib, esc = L.esc, tx = L.tx, icon = L.icon, fill = L.fill, money = L.money;
 
   // Bump when css/site.css or js/site.js change, so browsers fetch the new files.
-  var ASSET_VERSION = '20261229a';
+  var ASSET_VERSION = '20261230a';
 
   // Site photography in assets/img (name: [width, height] of the large file).
   var IMG = {
@@ -461,17 +461,19 @@
     if (revs.length) s += '<h2 class="h3">' + esc(p.reviews) + '</h2>\n' + reviewList(ctx, revs) + '\n';
     s += '</div>\n';
 
-    // enquiry card
+    // enquiry card: dates and guests feed both the Lodgify booking page and the WhatsApp message
+    var book = L.bookingLink(home, ctx.lang);
     s += '<aside class="enq" id="enquire" aria-label="' + esc(p.enquire) + '">\n' + priceHtml(ctx, home, 'enq__price') + '\n';
-    if (L.webUrl(home.bookingUrl)) s += '<a class="btn btn--gold btn--block" href="' + esc(L.webUrl(home.bookingUrl)) + '" target="_blank" rel="noopener">' + esc(p.book) + icon('external') + '</a>\n<p class="enq__or">' + esc(p.orAsk) + '</p>\n';
     s += '<form class="enq__form" action="' + esc(L.waLink(site, '')) + '" method="get" target="_blank" data-enquiry data-wa="' + esc(L.waLink(site, '')) + '" data-msg="' + esc(fill(p.msg, { name: home.name, area: home.area })) + '" data-msg-dates="' + esc(p.msgDates) + '" data-msg-guests="' + esc(p.msgGuests) + '" data-msg-end="' + esc(p.msgEnd) + '" data-error="' + esc(p.dateError) + '" data-locale="' + loc(ctx).date + '">\n';
     s += '<input type="hidden" name="text" value="' + esc(waText) + '">\n';
     s += '<div class="enq__dates"><label><span>' + esc(p.arrive) + '</span><input type="date" name="in" data-skip></label><label><span>' + esc(p.depart) + '</span><input type="date" name="out" data-skip></label></div>\n';
     s += '<label><span>' + esc(p.guests) + '</span><select name="guests" data-skip>';
     for (var gI = 1; gI <= Math.max(1, home.guests); gI++) s += '<option value="' + gI + '"' + (gI === Math.min(2, home.guests) ? ' selected' : '') + '>' + esc(fill(gI === 1 ? p.guest1 : p.guestN, { n: gI })) + '</option>';
     s += '</select></label>\n<p class="enq__err" data-err role="alert" hidden></p>\n';
-    s += '<button class="btn ' + (home.bookingUrl ? 'btn--ghost' : 'btn--gold') + ' btn--block" type="submit">' + icon('whatsapp') + esc(p.ask) + '</button>\n</form>\n';
-    s += '<p class="enq__note">' + esc(p.note) + ' ' + privacyLine(ctx) + '</p>\n<p class="enq__note">' + esc(p.rate) + '</p>\n';
+    if (book.dates) s += '<a class="btn btn--gold btn--block" href="' + esc(book.url) + '" data-book>' + esc(p.bookDates) + icon('arrow') + '</a>\n<p class="enq__note">' + esc(p.bookNote) + '</p>\n<p class="enq__or">' + esc(p.orAsk) + '</p>\n';
+    else if (book.url) s += '<a class="btn btn--gold btn--block" href="' + esc(book.url) + '" target="_blank" rel="noopener">' + esc(p.book) + icon('external') + '</a>\n<p class="enq__or">' + esc(p.orAsk) + '</p>\n';
+    s += '<button class="btn ' + (book.url ? 'btn--ghost' : 'btn--gold') + ' btn--block" type="submit">' + icon('whatsapp') + esc(p.ask) + '</button>\n</form>\n';
+    s += '<p class="enq__note">' + esc(p.note) + ' ' + privacyLine(ctx) + '</p>\n' + (book.dates ? '' : '<p class="enq__note">' + esc(p.rate) + '</p>\n');
     s += '<ul class="enq__alt">';
     s += '<li><a href="mailto:' + esc(site.email) + '?subject=' + encodeURIComponent(fill(p.emailSubject, { name: home.name })) + '">' + esc(p.email) + '</a></li>';
     if (L.webUrl(home.airbnbUrl)) s += '<li><a href="' + esc(L.webUrl(home.airbnbUrl)) + '" target="_blank" rel="noopener">' + esc(p.onAirbnb) + icon('external') + '</a></li>';
@@ -489,7 +491,7 @@
     // full-screen photo viewer (filled in by js/site.js)
     s += '<dialog class="lb" data-lightbox aria-label="' + esc(fill(p.photos, { name: home.name })) + '">\n<button class="lb__close" type="button" data-lb-close aria-label="' + esc(p.closeGallery) + '">' + icon('close') + '</button>\n<button class="lb__nav lb__nav--prev" type="button" data-lb-prev aria-label="' + esc(p.prev) + '">' + icon('chev-l') + '</button>\n<figure class="lb__fig"><img alt="" data-lb-img><figcaption><span data-lb-cap></span><span data-lb-n></span></figcaption></figure>\n<button class="lb__nav lb__nav--next" type="button" data-lb-next aria-label="' + esc(p.next) + '">' + icon('chev-r') + '</button>\n</dialog>\n';
 
-    var bar = '<div class="bar" data-bar data-watch="#enquire">' + (priceHtml(ctx, home, 'bar__price') || '<span></span>') + '<a class="btn btn--gold" href="#enquire">' + esc(home.bookingUrl ? p.bookShort : p.askShort) + '</a></div>\n';
+    var bar = '<div class="bar" data-bar data-watch="#enquire">' + (priceHtml(ctx, home, 'bar__price') || '<span></span>') + '<a class="btn btn--gold" href="#enquire">' + esc(book.url ? p.bookShort : p.askShort) + '</a></div>\n';
 
     var title = fill(p.title, { name: home.name, area: home.area });
     // Google shows about 160 characters: where it is and its size first, then as many amenities as fit, then the price

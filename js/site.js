@@ -294,12 +294,27 @@
       dOut.min = iso(next);
       if (dOut.value && dOut.value <= dIn.value) dOut.value = '';
     });
+    var wrongDates = function () {
+      errEl.hidden = true;
+      if (!dIn.value || !dOut.value || dOut.value > dIn.value) return false;
+      errEl.textContent = enq.dataset.error; errEl.hidden = false; dOut.focus();
+      return true;
+    };
+    // "Book": open the Lodgify booking page with the chosen dates. Without dates, the guest picks them there.
+    var bookBtn = $('[data-book]', enq);
+    if (bookBtn) bookBtn.addEventListener('click', function (e) {
+      if (wrongDates()) { e.preventDefault(); return; }
+      var u = new URL(bookBtn.href), both = dIn.value && dOut.value;
+      [['arrival', both && dIn.value], ['departure', both && dOut.value], ['adults', enq.elements.guests.value]].forEach(function (p) {
+        if (p[1]) u.searchParams.set(p[0], p[1]); else u.searchParams.delete(p[0]);
+      });
+      bookBtn.href = u.href;
+    });
     enq.addEventListener('submit', function (e) {
       e.preventDefault();
-      errEl.hidden = true;
+      if (wrongDates()) return;
       var d = enq.dataset, parts = [d.msg];
       if (dIn.value && dOut.value) {
-        if (dOut.value <= dIn.value) { errEl.textContent = d.error; errEl.hidden = false; dOut.focus(); return; }
         var nice = function (v) { return new Date(v + 'T00:00:00').toLocaleDateString(d.locale, { day: 'numeric', month: 'short', year: 'numeric' }); };
         parts.push(d.msgDates.replace('{in}', nice(dIn.value)).replace('{out}', nice(dOut.value)));
       }

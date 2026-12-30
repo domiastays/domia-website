@@ -202,6 +202,18 @@ for (const h of data) {
   const u = await lastUrl(D), text = u ? decodeURIComponent(u.split('?text=')[1]) : '';
   ok(`${h.name}: the enquiry opens WhatsApp with the home, dates and guests filled in`, u && u.startsWith('https://wa.me/' + site.whatsapp + '?text=') && text.includes('"' + h.name + '"') && text.includes('12 Aug 2027') && text.includes('19 Aug 2027') && text.includes('We are ' + Math.min(h.guests, 3) + '.'), text);
   ok(`${h.name}: email link carries the home name`, decodeURIComponent(await D.getAttribute('.enq__alt a[href^="mailto:"]', 'href')).includes('Enquiry: ' + h.name));
+  const lodgify = /^https:\/\/checkout\.lodgify\.com\/\w\w\/([\w-]+\/\d+)/.exec(h.bookingUrl || '');
+  ok(`${h.name}: the Lodgify booking button is there only when the home has a Lodgify link`, (await D.locator('[data-book]').count()) === (lodgify ? 1 : 0));
+  if (lodgify) {
+    const click = () => D.evaluate(() => { const a = document.querySelector('[data-book]'); let stopped; window.addEventListener('click', e => { stopped = e.defaultPrevented; e.preventDefault(); }, { once: true }); a.click(); return stopped ? 'stopped' : a.href; });
+    const base = `https://checkout.lodgify.com/en/${lodgify[1]}/reservation?currency=EUR`, n = Math.min(h.guests, 3);
+    ok(`${h.name}: the booking button takes the dates and guests to Lodgify`, (await click()) === `${base}&arrival=2027-08-12&departure=2027-08-19&adults=${n}`);
+    await D.evaluate(() => { const o = document.querySelector('.enq input[name=out]'); o.removeAttribute('min'); o.value = '2027-08-10'; });
+    ok(`${h.name}: the booking button refuses a departure before the arrival`, (await click()) === 'stopped' && await D.locator('[data-err]').isVisible());
+    await D.evaluate(() => { document.querySelector('.enq input[name=out]').value = ''; });
+    ok(`${h.name}: without dates the guest picks them on Lodgify`, (await click()) === `${base}&adults=${n}`);
+    ok(`${h.name}: the booking page opens in the visitor's language`, ['es', 'ro'].every(l => fs.readFileSync(path.join(ROOT, `properties_${h.id}.${l}.html`), 'utf8').includes(`https://checkout.lodgify.com/${l}/${lodgify[1]}/reservation`)));
+  }
   ok(`${h.name}: "More homes" never lists the home itself`, !(await D.locator('.sec--line .card__name').allTextContents()).includes(h.name));
 }
 await D.goto(BASE + `properties_${data[0].id}.html`, { waitUntil: 'load' });
