@@ -83,6 +83,7 @@ These are separate pages, not part of the generated site. None is in the menu or
 - `guest/` and `team/`: the guest app and its team page (`guest/build/README.md`)
 - `tracker/`: the property tracker and onboarding form (needs the private team link)
 - `10-night-rule/`, `damage-deposits/`, `law-brief/`: guides, hidden from Google
+- `interview/`: questions and answers for influencers and press (EN/RO/ES, `#ro` or `#es` opens a language), hidden from Google
 - `launch-map/`: the launch map, encrypted; it opens only with the full private link
 
 The old addresses under `domiastays.github.io` (repository `domiastays.github.io`) send visitors here. Change these pages here, not there.
