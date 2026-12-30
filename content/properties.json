@@ -3,7 +3,7 @@
   "properties": [
     {
       "id": "cala-esmeralda",
-      "status": "published",
+      "status": "hidden",
       "featured": true,
       "name": "Cala Esmeralda",
       "type": "apartment",

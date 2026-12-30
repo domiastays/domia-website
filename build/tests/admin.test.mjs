@@ -29,14 +29,14 @@ const seeded = await page.evaluate(async (BASE) => {
   const props = await (await fetch(BASE + 'content/properties.json')).json();
   const files = ['content/properties.json', 'content/site.json', 'content/reviews.json', 'index.html', 'properties.html', 'sitemap.xml'];
   for (const h of props.properties) {
-    files.push('properties_' + h.id + '.html', 'properties_' + h.id + '.es.html', 'properties_' + h.id + '.ro.html');
+    if (h.status !== 'hidden') files.push('properties_' + h.id + '.html', 'properties_' + h.id + '.es.html', 'properties_' + h.id + '.ro.html');
     for (const p of h.photos) { files.push('assets/properties/' + h.id + '/' + p.file, 'assets/properties/' + h.id + '/' + p.file.replace('.jpg', '-sm.jpg')); }
   }
   for (const f of files) await put(f, await (await fetch(BASE + f)).blob());
   window.showDirectoryPicker = async () => navigator.storage.getDirectory();
-  return { count: files.length, homes: props.properties.map(h => ({ id: h.id, name: h.name, photos: h.photos.length })) };
+  return { count: files.length, homes: props.properties.map(h => ({ id: h.id, name: h.name, status: h.status, photos: h.photos.length })) };
 }, BASE);
-const P = seeded.homes, LAST = P.length;
+const P = seeded.homes, LAST = P.length, SHOWN = P.filter(h => h.status !== 'hidden');
 ok('seeded the test folder', seeded.count > 10 && P.length >= 2, seeded.count + ' files, ' + P.length + ' homes');
 
 const read = (path) => page.evaluate(async (path) => {
@@ -107,7 +107,7 @@ const pgEs = await read('properties_casa-azul-test.es.html');
 ok('its Spanish page exists and falls back to English where Spanish is missing', pgEs && pgEs.includes('lang="es"') && pgEs.includes('Un alojamiento de prueba') && pgEs.includes('First paragraph of the test home.') && pgEs.includes('Toallas de playa'));
 const pgRo = await read('properties_casa-azul-test.ro.html');
 ok('its Romanian page exists with the Romanian text', pgRo && pgRo.includes('lang="ro"') && pgRo.includes('O locuință de test') && pgRo.includes('Prosoape de plajă') && JSON.parse(await read('content/properties.json')).properties.find(h => h.id === 'casa-azul-test').summary.ro === 'O locuință de test la două străzi de plajă.');
-ok('the collection lists one more home', ((await read('properties.html')).match(/class="card"/g) || []).length === P.length + 1);
+ok('the collection lists one more home', ((await read('properties.html')).match(/class="card"/g) || []).length === SHOWN.length + 1);
 ok('the sitemap includes the new home', (await read('sitemap.xml')).includes('properties_casa-azul-test.html'));
 
 // 3. edit: change the price and the cover photo
@@ -163,7 +163,7 @@ await page.click('[data-tab=settings]');
 await page.fill('[data-s=checkOutBy]', '11:00');
 await shot('05-settings.png', { fullPage: true });
 await page.click('#save-all'); await saved();
-ok('settings change reaches the pages', (await read(`properties_${P[0].id}.html`)).includes('by 11:00') && JSON.parse(await read('content/site.json')).checkOutBy === '11:00');
+ok('settings change reaches the pages', (await read(`properties_${SHOWN[0].id}.html`)).includes('by 11:00') && JSON.parse(await read('content/site.json')).checkOutBy === '11:00');
 await page.fill('[data-s=checkOutBy]', '10:00'); await page.click('#save-all'); await saved();
 
 // 8b. texts: change a sentence, find one by its words, put both back
